@@ -1,0 +1,754 @@
+# Red Sun Shining on Stalliongrad - new national ideas.
+# All pictures reuse existing Equestria at War idea sprites (placeholders where noted).
+ideas = {
+	country = {
+		# --- Palace of the Soviets ---
+		rss_palace_of_the_soviets = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_palace_constructed
+			modifier = {
+				political_power_gain = 0.15
+				stability_factor = 0.08
+				stability_weekly = 0.001
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = -0.05
+				global_building_slots_factor = 0.05
+			}
+		}
+
+		# --- Shared education / culture branch ---
+		rss_workers_education = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_workers_culture
+			modifier = {
+				research_speed_factor = 0.03
+				stability_factor = 0.02
+			}
+		}
+		rss_higher_education = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_socialist_culture
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+		rss_cadet_corps = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_pioneers
+			modifier = {
+				experience_gain_army_factor = 0.1
+				war_support_factor = 0.03
+			}
+		}
+
+		# --- Altidiya - Cultural Revolution ---
+		rss_cultural_renaissance = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.05
+			}
+		}
+		rss_party_of_the_people = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_progressive_leader
+			modifier = {
+				stability_factor = 0.08
+				political_power_gain = 0.08
+				communism_drift = 0.01
+			}
+		}
+
+		# --- Dark Wing - Pact with the Sun ---
+		rss_pact_with_the_sun = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_trade_relations_with_stalliongrad
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+		rss_equestrian_trade = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_trade_relations_with_stalliongrad
+			modifier = {
+				consumer_goods_factor = -0.08
+				industrial_capacity_factory = 0.05
+			}
+		}
+		rss_democratic_socialism = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_progressive_leader
+			modifier = {
+				stability_factor = 0.08
+				political_power_gain = 0.1
+			}
+		}
+		rss_socialist_interdependence = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		# --- Sinister - Permanent Revolution ---
+		rss_streamlined_commissariats = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_less_bureaucracy
+			modifier = {
+				political_power_gain = 0.15
+				consumer_goods_factor = -0.05
+			}
+		}
+		rss_hegemonic_doctrine = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		rss_grain_surplus = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_sinnie_food_subsidies
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.03
+				industrial_capacity_factory = 0.03
+			}
+		}
+		rss_liquid_magic_program = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_materialist_manifesto
+			modifier = {
+				research_speed_factor = 0.05
+				war_support_factor = 0.03
+			}
+		}
+		rss_war_to_end_disorder = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_war_communism
+			modifier = {
+				war_support_factor = 0.08
+				conscription_factor = 0.05
+				army_attack_factor = 0.05
+			}
+		}
+		rss_sinister_line = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_sinister_conscription_law
+			modifier = {
+				army_defence_factor = 0.1
+				army_core_defence_factor = 0.05
+				stability_factor = 0.03
+			}
+		}
+
+		# --- Vasiliy - Socialism in One Country ---
+		rss_gosplan = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.1
+			}
+		}
+		rss_collectivization_campaign = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_collectivization_effort
+			modifier = {
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.03
+				stability_factor = -0.03
+			}
+		}
+		rss_collectivized_agriculture = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_collectivization_effort
+			modifier = {
+				consumer_goods_factor = -0.08
+				industrial_capacity_factory = 0.05
+				stability_factor = -0.04
+			}
+		}
+		rss_electrified_north = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_industry_funds
+			modifier = {
+				research_speed_factor = 0.04
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		rss_abundant_harvest = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_food_market
+			modifier = {
+				consumer_goods_factor = -0.1
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.04
+			}
+		}
+		rss_bread_and_boots = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_sinnie_food_subsidies
+			modifier = {
+				consumer_goods_factor = -0.08
+				stability_factor = 0.05
+				political_power_gain = 0.05
+			}
+		}
+		rss_technological_revolution = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_materialist_manifesto
+			modifier = {
+				research_speed_factor = 0.08
+			}
+		}
+		rss_rocket_program = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_materialist_manifesto
+			modifier = {
+				research_speed_factor = 0.03
+				war_support_factor = 0.02
+			}
+		}
+		rss_new_military_plan = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				planning_speed = 0.1
+			}
+		}
+
+		# --- Party unity ---
+		rss_party_united = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.05
+				war_support_factor = 0.03
+			}
+		}
+
+		# --- Heavy industrialization path ---
+		rss_heavy_industry_drive = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = -0.15
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
+		rss_heavy_industry_triumph_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.10
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		# --- Agrarian path ---
+		rss_agrarian_prosperity = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_collectivization_effort
+			modifier = {
+				stability_factor = 0.06
+				political_power_gain = 0.12
+				consumer_goods_factor = -0.05
+			}
+		}
+		rss_agrarian_abundance_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_sinnie_food_subsidies
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.02
+			}
+		}
+
+		# --- Army: infantry branch ---
+		rss_army_infantry_doctrine = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_infantry_attack_factor = 0.10
+				army_infantry_defence_factor = 0.10
+				army_artillery_attack_factor = 0.10
+				army_artillery_defence_factor = 0.05
+				experience_loss_factor = 0.15
+			}
+		}
+		rss_infantry_mass_assault_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+				army_org_factor = 0.05
+				experience_loss_factor = 0.05
+			}
+		}
+		rss_infantry_superior_firepower_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_artillery_attack_factor = 0.10
+				army_artillery_defence_factor = 0.05
+				army_infantry_defence_factor = 0.05
+			}
+		}
+
+		# --- Army: tank branch ---
+		rss_army_tank_doctrine = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			equipment_bonus = {
+				light_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				medium_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				heavy_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+			modifier = {
+				army_armor_attack_factor = 0.10
+				army_armor_defence_factor = 0.10
+				supply_consumption_factor = -0.10
+			}
+		}
+		rss_tank_mobile_warfare_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.05
+				army_armor_speed_factor = 0.10
+				supply_consumption_factor = -0.05
+			}
+		}
+		rss_tank_grand_battleplan_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.10
+				planning_speed = 0.10
+			}
+		}
+
+		# --- Army: balanced branch ---
+		rss_army_balanced_doctrine = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.05
+			}
+		}
+		rss_balanced_grand_battleplan_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				planning_speed = 0.15
+				army_defence_factor = 0.05
+				army_org_factor = 0.05
+			}
+		}
+
+		# --- Navy ---
+		rss_navy_expansion_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_dockyard = 0.15
+				naval_speed_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		rss_navy_large_fleet_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				navy_capital_ship_attack_factor = 0.10
+				navy_capital_ship_defence_factor = 0.10
+				navy_screen_defence_factor = 0.05
+			}
+		}
+		rss_navy_battleship_doctrine_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				navy_capital_ship_attack_factor = 0.10
+				navy_capital_ship_defence_factor = 0.10
+				navy_anti_air_attack_factor = 0.10
+			}
+		}
+		rss_navy_carrier_doctrine_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				navy_carrier_air_attack_factor = 0.15
+				navy_carrier_air_agility_factor = 0.10
+				navy_org_factor = 0.05
+			}
+		}
+		rss_navy_submarines_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_war_communism
+			modifier = {
+				navy_submarine_attack_factor = 0.10
+				navy_submarine_defence_factor = 0.10
+				convoy_raiding_efficiency_factor = 0.15
+			}
+		}
+		rss_submarine_warfare = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_war_communism
+			modifier = {
+				navy_submarine_attack_factor = 0.10
+				navy_submarine_defence_factor = 0.10
+				convoy_raiding_efficiency_factor = 0.10
+				naval_torpedo_screen_penetration_factor = 0.10
+			}
+		}
+
+		# --- Air force ---
+		rss_air_force_doctrine = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				air_attack_factor = 0.08
+				air_defence_factor = 0.08
+				air_agility_factor = 0.05
+			}
+		}
+		rss_air_superiority_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				air_attack_factor = 0.05
+				air_agility_factor = 0.10
+				air_superiority_efficiency = 0.10
+			}
+		}
+
+		# --- Foreign policy ---
+		rss_arctic_solidarity = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+				war_support_factor = 0.02
+			}
+		}
+	}
+}

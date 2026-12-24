@@ -1,0 +1,101 @@
+# Red Sun Shining on Stalliongrad
+# Shadow of Equestria at War's common/on_actions/eaw_STG_on_actions.txt.
+# The old Stalliongrad startup event chain (stalliongrad.0/12/13/24/2/139) is replaced by
+# the reworked Party Line chain in the rss namespace. The other hooks are kept as in EaW.
+on_actions = {
+	on_startup = {
+		effect = {
+			STG = {
+				country_event = { id = rss.0 days = 1 }
+				country_event = { id = rss.1 days = 10 }
+				# Long-term Stalliongrad flavour events that remain self-contained:
+				country_event = { id = stalliongrad.115 days = 545 random_hours = 960 } #days to hours applied
+			}
+		}
+	}
+
+	on_peace = {
+		effect = {
+			if = {
+				limit = { tag = STG }
+				country_event = { id = stalliongrad.151 hours = 1 }
+			}
+		}
+	}
+
+	on_leave_faction = {
+		effect = {
+			if = {
+				limit = { tag = STG }
+				country_event = { id = stalliongrad.151 hours = 1 }
+			}
+		}
+	}
+
+	on_government_change = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = STG
+					is_subject = no
+				}
+				drop_cosmetic_tag = yes
+				reapply_secondary_cosmetic_tags = yes
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			# PUT EVERYTHING IN THE IF BELOW
+			# THE bypass_on_peaceconference_ended FLAG **HAS** TO BE SET BEFORE CALLING THE white_peace COMMAND AND CLEARED AFTERWARDS
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = bypass_on_peaceconference_ended
+						FROM = { has_country_flag = bypass_on_peaceconference_ended }
+					}
+				}
+				log = "[GetDateText]: ROOT: [Root.GetName] FROM: [From.GetName] on_peaceconference_ended"
+				if = { # workaround to hopefully fix the weird GRF behavior
+					limit = {
+						original_tag = STG
+						FROM = { original_tag = GRF }
+						any_country_with_original_tag = {
+							original_tag_to_check = GRF
+							is_subject_of = ROOT
+						}
+					}
+					random_country_with_original_tag = {
+						original_tag_to_check = GRF
+						limit = {
+							is_subject_of = STG
+						}
+						country_event = { id = griffons.142 days = 5 }
+					}
+				}
+				else_if = {
+					limit = {
+						tag = STG
+						is_ai = yes
+						has_government = communism
+						FROM = {
+							tag = PLB
+							PLB = { is_subject_of = ROOT }
+						}
+					}
+					every_owned_state = {
+						limit = {
+							is_core_of = PLB
+							NOT = {
+								is_core_of = ROOT
+								is_claimed_by = ROOT
+							}
+						}
+						transfer_state_to = PLB
+					}
+				}
+			}
+		}
+	}
+}

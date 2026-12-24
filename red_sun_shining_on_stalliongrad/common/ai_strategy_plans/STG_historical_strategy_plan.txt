@@ -1,0 +1,111 @@
+# Red Sun Shining on Stalliongrad - historical AI plan (Vasiliy Wheatin's heavy industry path).
+STG_historical = {
+	name = "Stalliongradian Historical Plan"
+	desc = ""
+
+	allowed = {
+		original_tag = STG
+	}
+
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = STG_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = STG_AI_HISTORICAL
+			has_game_rule = {
+				rule = STG_ai_behavior
+				option = HISTORICAL
+			}
+		}
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+		the_palace
+		rss_party_line
+		pioneer_movement
+		vasya_1
+		rss_party_congress
+		vasya_leader
+		rss_five_year_plan
+		manifesto_of_materialism
+		stg_factory_production
+		STG_workers_education
+		STG_colleges_and_universities
+		STG_militarized_schools
+		vasya_2
+		rss_heavy_industrialization
+		STG_steel
+		STG_oil
+		expand_the_plan
+		industrialize_the_north
+		new_factories_in_konzan
+		military_factories_in_STG
+		rss_heavy_mil_2
+		rss_heavy_mil_3
+		STG_steel2
+		STG_oil2
+		steel_production
+		STG_aluminum
+		Improve_logistics
+		peterhoof_academy
+		konzan_research_facility
+		complete_electrification
+		new_radar_technologies
+		technological_revolution
+		rocket_technology
+		nuclear_research_f
+		rss_heavy_industry_triumph
+		new_military_plan
+		nestor_plan
+		army_reorganization
+		rss_army_tanks
+		armor_of_revolution
+		iron_curtain_project
+		total_motorization
+		rss_tank_mobile_warfare
+		experimental_fleet
+		rss_navy_expansion
+		rss_navy_large_fleet
+		rss_navy_battleship_doctrine
+		rss_air_force_expansion
+		rss_air_superiority
+		stallion_falcons
+		red_sky_project
+		end_food_problem1
+		rss_consumer_goods
+		STG_advisors
+		griffon_colony
+		red_frozen_birbs
+		yak_yakistan
+		EQS_lend_lease
+		fighting_for_victory
+		world_revolution
+	}
+	focus_factors = {
+	}
+
+	research = {
+	}
+
+	ideas = {
+		all_adults_serve = 80.0
+		war_economy = 70.0
+		partial_economic_mobilisation = 60.0
+		extensive_conscription = 50.0
+		limited_conscription = 45.0
+	}
+
+	weight = {
+		factor = 1
+		modifier = {
+			factor = 1.0
+		}
+	}
+}

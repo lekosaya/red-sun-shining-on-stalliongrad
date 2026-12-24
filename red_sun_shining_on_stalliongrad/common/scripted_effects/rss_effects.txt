@@ -1,0 +1,183 @@
+# Red Sun Shining on Stalliongrad - shared scripted effects.
+
+# --- THE PARTY LINE: four-line balance of support -------------------------------
+# Supports are stored in country variables and always sum to 100.
+# A line can be chosen at the Party Congress if it holds at least 25 support.
+
+rss_party_line_normalize = {
+	if = {
+		limit = { check_variable = { var = rss_support_vasya value = 0 compare = less_than } }
+		set_variable = { var = rss_support_vasya value = 0 }
+	}
+	if = {
+		limit = { check_variable = { var = rss_support_altidiya value = 0 compare = less_than } }
+		set_variable = { var = rss_support_altidiya value = 0 }
+	}
+	if = {
+		limit = { check_variable = { var = rss_support_sinister value = 0 compare = less_than } }
+		set_variable = { var = rss_support_sinister value = 0 }
+	}
+	if = {
+		limit = { check_variable = { var = rss_support_darkwing value = 0 compare = less_than } }
+		set_variable = { var = rss_support_darkwing value = 0 }
+	}
+}
+
+rss_party_line_shift_vasya = {
+	add_to_variable = { var = rss_support_vasya value = 6 }
+	add_to_variable = { var = rss_support_altidiya value = -2 }
+	add_to_variable = { var = rss_support_sinister value = -2 }
+	add_to_variable = { var = rss_support_darkwing value = -2 }
+	rss_party_line_normalize = yes
+}
+
+rss_party_line_shift_altidiya = {
+	add_to_variable = { var = rss_support_altidiya value = 6 }
+	add_to_variable = { var = rss_support_vasya value = -2 }
+	add_to_variable = { var = rss_support_sinister value = -2 }
+	add_to_variable = { var = rss_support_darkwing value = -2 }
+	rss_party_line_normalize = yes
+}
+
+rss_party_line_shift_sinister = {
+	add_to_variable = { var = rss_support_sinister value = 6 }
+	add_to_variable = { var = rss_support_vasya value = -2 }
+	add_to_variable = { var = rss_support_altidiya value = -2 }
+	add_to_variable = { var = rss_support_darkwing value = -2 }
+	rss_party_line_normalize = yes
+}
+
+rss_party_line_shift_darkwing = {
+	add_to_variable = { var = rss_support_darkwing value = 6 }
+	add_to_variable = { var = rss_support_vasya value = -2 }
+	add_to_variable = { var = rss_support_altidiya value = -2 }
+	add_to_variable = { var = rss_support_sinister value = -2 }
+	rss_party_line_normalize = yes
+}
+
+# --- THE PARTY LINE: permanent commitment to a single line ---------------------
+rss_party_line_commit_vasya = {
+	add_to_variable = { var = rss_support_vasya value = 10 }
+	add_to_variable = { var = rss_support_altidiya value = -4 }
+	add_to_variable = { var = rss_support_sinister value = -3 }
+	add_to_variable = { var = rss_support_darkwing value = -3 }
+	rss_party_line_normalize = yes
+}
+
+rss_party_line_commit_altidiya = {
+	add_to_variable = { var = rss_support_altidiya value = 10 }
+	add_to_variable = { var = rss_support_vasya value = -4 }
+	add_to_variable = { var = rss_support_sinister value = -3 }
+	add_to_variable = { var = rss_support_darkwing value = -3 }
+	rss_party_line_normalize = yes
+}
+
+rss_party_line_commit_sinister = {
+	add_to_variable = { var = rss_support_sinister value = 10 }
+	add_to_variable = { var = rss_support_vasya value = -4 }
+	add_to_variable = { var = rss_support_altidiya value = -3 }
+	add_to_variable = { var = rss_support_darkwing value = -3 }
+	rss_party_line_normalize = yes
+}
+
+rss_party_line_commit_darkwing = {
+	add_to_variable = { var = rss_support_darkwing value = 10 }
+	add_to_variable = { var = rss_support_vasya value = -4 }
+	add_to_variable = { var = rss_support_altidiya value = -3 }
+	add_to_variable = { var = rss_support_sinister value = -3 }
+	rss_party_line_normalize = yes
+}
+
+# --- POST-ELECTION: check whether all defeated candidates have been dealt with --
+rss_check_opposition_resolved = {
+	if = {
+		limit = { has_country_flag = rss_opposition_cleared }
+		# already rewarded
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rss_path_vasya
+			has_country_flag = rss_opposition_altidiya_resolved
+			has_country_flag = rss_opposition_sinister_resolved
+			has_country_flag = rss_opposition_darkwing_resolved
+		}
+		set_country_flag = rss_opposition_cleared
+		add_ideas = rss_party_united
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rss_path_altidiya
+			has_country_flag = rss_opposition_vasya_resolved
+			has_country_flag = rss_opposition_sinister_resolved
+			has_country_flag = rss_opposition_darkwing_resolved
+		}
+		set_country_flag = rss_opposition_cleared
+		add_ideas = rss_party_united
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rss_path_sinister
+			has_country_flag = rss_opposition_vasya_resolved
+			has_country_flag = rss_opposition_altidiya_resolved
+			has_country_flag = rss_opposition_darkwing_resolved
+		}
+		set_country_flag = rss_opposition_cleared
+		add_ideas = rss_party_united
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rss_path_darkwing
+			has_country_flag = rss_opposition_vasya_resolved
+			has_country_flag = rss_opposition_altidiya_resolved
+			has_country_flag = rss_opposition_sinister_resolved
+		}
+		set_country_flag = rss_opposition_cleared
+		add_ideas = rss_party_united
+	}
+}
+
+# --- THE FAMINE: advance one step along EaW's severe_famine chain -> removal -----
+# Heavy industrialisation diverts resources and slows relief (needs two efforts per step).
+# Agrarian development speeds relief (each effort advances two steps).
+rss_famine_advance = {
+	if = {
+		limit = { has_country_flag = rss_heavy_industry_path }
+		add_to_variable = { var = rss_famine_drag value = 1 }
+		if = {
+			limit = {
+				check_variable = { var = rss_famine_drag value = 2 compare = greater_than_or_equals }
+			}
+			set_variable = { var = rss_famine_drag value = 0 }
+			remove_hunger_effect = yes
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = rss_agrarian_path }
+		remove_hunger_effect = yes
+		remove_hunger_effect = yes
+	}
+	else = {
+		remove_hunger_effect = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_food_shortages_STG = yes }
+			NOT = { has_country_flag = rss_famine_over }
+		}
+		set_country_flag = rss_famine_over
+		country_event = { id = rss.60 days = 1 }
+	}
+}
+
+# --- GOSPLAN: five-year plan progress -------------------------------------------
+rss_plan_add_progress = {
+	add_to_variable = { var = rss_plan_progress value = 1 }
+	if = {
+		limit = {
+			check_variable = { var = rss_plan_progress value = 5 compare = greater_than_or_equals }
+			NOT = { has_country_flag = rss_plan_completed }
+		}
+		set_country_flag = rss_plan_completed
+		country_event = { id = rss.41 days = 1 }
+	}
+}

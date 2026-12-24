@@ -1,0 +1,3617 @@
+# Red Sun Shining on Stalliongrad
+# Reworked Stalliongrad focus tree (replaces Equestria at War's common/national_focus/STG.txt).
+# Legacy focus IDs referenced by EaW events and other countries are intentionally preserved.
+# Layout: compact vertical branches with wide gaps between the major clusters.
+
+focus_tree = {
+	id = stalliongrad
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = STG
+		}
+	}
+	continuous_focus_position = { x = 1850 y = 1150 }
+	default = no
+
+	####################################################################
+	## OPENING: THE PALACE AND THE PARTY LINE
+	####################################################################
+
+	focus = {
+		id = the_palace
+		icon = GFX_goal_stg_palace
+		cost = 10
+		x = 28
+		y = 0
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus the_palace"
+			add_political_power = 100
+			set_country_flag = rss_palace_approved
+			country_event = { id = rss.2 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_party_line
+		icon = GFX_goal_stg_socialist_flagwave
+		cost = 8
+		prerequisite = {
+			focus = the_palace
+		}
+		x = 28
+		y = 1
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_party_line"
+			add_political_power = 50
+			set_country_flag = rss_party_line_open
+			country_event = { id = rss.3 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_party_congress
+		icon = GFX_goal_elections
+		cost = 12
+		prerequisite = {
+			focus = rss_party_line
+		}
+		available = {
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+		}
+		x = 28
+		y = 2
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_party_congress"
+			country_event = { id = rss.10 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	####################################################################
+	## SHARED EDUCATION AND SOCIETY BRANCH
+	####################################################################
+
+	focus = {
+		id = pioneer_movement
+		icon = GFX_goal_pioneer_movement
+		cost = 6
+		prerequisite = {
+			focus = rss_party_line
+		}
+		x = 12
+		y = 3
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus pioneer_movement"
+			add_stability = 0.03
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = stg_factory_production
+		icon = GFX_goal_stg_factory_production
+		cost = 8
+		prerequisite = {
+			focus = pioneer_movement
+		}
+		x = 12
+		y = 4
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus stg_factory_production"
+			153 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = industry_bonus
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = STG_workers_education
+		icon = GFX_goal_stg_bulb
+		cost = 8
+		prerequisite = {
+			focus = pioneer_movement
+		}
+		x = 16
+		y = 4
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_workers_education"
+			add_ideas = rss_workers_education
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = STG_colleges_and_universities
+		icon = GFX_goal_stg_universities
+		cost = 8
+		prerequisite = {
+			focus = STG_workers_education
+		}
+		x = 16
+		y = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_colleges_and_universities"
+			add_research_slot = 1
+			add_ideas = rss_higher_education
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = STG_militarized_schools
+		icon = GFX_goal_GTO
+		cost = 8
+		prerequisite = {
+			focus = stg_factory_production
+		}
+		x = 16
+		y = 3
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_militarized_schools"
+			add_ideas = rss_cadet_corps
+			army_experience = 25
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	####################################################################
+	## THE PARTY CONGRESS: FOUR LEADERS, FOUR ROADS
+	####################################################################
+
+	focus = {
+		id = vasya_leader
+		icon = GFX_goal_vasya
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_party_congress
+		}
+		available = {
+			has_country_flag = rss_path_vasya
+			has_government = communism
+			is_subject = no
+		}
+		mutually_exclusive = {
+			focus = rss_altidiya_leader
+			focus = sinister_leader
+			focus = darkwing_leader
+		}
+		x = 4
+		y = 3
+		ai_will_do = {
+			factor = 60
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus vasya_leader"
+			add_political_power = 100
+			country_event = { id = rss.20 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_altidiya_leader
+		icon = GFX_goal_vote_alty
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_party_congress
+		}
+		available = {
+			has_country_flag = rss_path_altidiya
+			has_government = communism
+			is_subject = no
+		}
+		mutually_exclusive = {
+			focus = vasya_leader
+			focus = sinister_leader
+			focus = darkwing_leader
+		}
+		x = 40
+		y = 3
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_altidiya_leader"
+			add_political_power = 100
+			country_event = { id = rss.21 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = sinister_leader
+		icon = GFX_goal_sinister_focus
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_party_congress
+		}
+		available = {
+			has_country_flag = rss_path_sinister
+			has_government = communism
+			is_subject = no
+		}
+		mutually_exclusive = {
+			focus = vasya_leader
+			focus = rss_altidiya_leader
+			focus = darkwing_leader
+		}
+		x = 48
+		y = 3
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus sinister_leader"
+			add_political_power = 100
+			country_event = { id = rss.22 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = darkwing_leader
+		icon = GFX_goal_darkwing
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+		}
+		prerequisite = {
+			focus = rss_party_congress
+		}
+		available = {
+			has_country_flag = rss_path_darkwing
+			has_government = communism
+			is_subject = no
+		}
+		mutually_exclusive = {
+			focus = vasya_leader
+			focus = rss_altidiya_leader
+			focus = sinister_leader
+		}
+		x = 56
+		y = 3
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus darkwing_leader"
+			add_political_power = 100
+			country_event = { id = rss.23 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	####################################################################
+	## ALTIDIYA REVOLTSOVA - THE CULTURAL ROAD
+	####################################################################
+
+	focus = {
+		id = new_leaders
+		icon = GFX_goal_new_leaders
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_altidiya_leader
+		}
+		x = 40
+		y = 4
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus new_leaders"
+			add_political_power = 50
+			add_stability = 0.03
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_altidiya_culture
+		icon = GFX_goal_culture_fest
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_altidiya_leader
+		}
+		x = 44
+		y = 4
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_altidiya_culture"
+			add_ideas = rss_cultural_renaissance
+			add_stability = 0.03
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = polya_1
+		icon = GFX_goal_stg_propaganda
+		cost = 6
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_altidiya_leader
+		}
+		x = 40
+		y = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus polya_1"
+			add_timed_idea = { idea = propaganda days = 365 }
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = polya_2
+		icon = GFX_goal_stg_tank_factories
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_altidiya_leader
+		}
+		prerequisite = {
+			focus = polya_1
+		}
+		x = 44
+		y = 5
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus polya_2"
+			153 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+			mio:STG_stalliongrad_tractor_factory_organization = {
+				add_mio_funds = 500
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = conditions
+		icon = GFX_goal_conditions
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = new_leaders
+		}
+		x = 40
+		y = 6
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus conditions"
+			add_political_power = 75
+			add_stability = 0.03
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = elections
+		icon = GFX_goal_elections
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = new_leaders
+		}
+		x = 44
+		y = 6
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus elections"
+			add_political_power = 50
+			add_stability = 0.05
+			set_country_flag = rss_elections_held
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_altidiya_republic
+		icon = GFX_goal_stg_socialist_justice
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = rss_altidiya_culture
+		}
+		prerequisite = {
+			focus = elections
+		}
+		x = 42
+		y = 7
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_altidiya_republic"
+			add_political_power = 100
+			add_ideas = rss_party_of_the_people
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	####################################################################
+	## DARK WING - THE PACT WITH THE SUN
+	####################################################################
+
+	focus = {
+		id = improve_relations_EQS
+		icon = GFX_goal_eqs_stg_relations
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+		}
+		prerequisite = {
+			focus = darkwing_leader
+		}
+		x = 56
+		y = 4
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus improve_relations_EQS"
+			add_political_power = 100
+			set_country_flag = rss_eqs_detente
+			add_opinion_modifier = { target = EQS modifier = promote_equality }
+			EQS = { add_opinion_modifier = { target = STG modifier = friendly_government } }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = humanitarian_help
+		icon = GFX_goal_stg_eqs_friendship
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+		}
+		prerequisite = {
+			focus = improve_relations_EQS
+		}
+		x = 56
+		y = 5
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus humanitarian_help"
+			rss_famine_advance = yes
+			add_stability = 0.03
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_darkwing_trade
+		icon = GFX_goal_market
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+		}
+		prerequisite = {
+			focus = improve_relations_EQS
+		}
+		x = 60
+		y = 5
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_darkwing_trade"
+			add_political_power = 25
+			add_ideas = rss_equestrian_trade
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = a_pact_with_the_sun
+		icon = GFX_goal_stg_celestia_sun
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+		}
+		prerequisite = {
+			focus = humanitarian_help
+		}
+		available = {
+			NOT = { has_war_with = EQS }
+		}
+		x = 56
+		y = 6
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus a_pact_with_the_sun"
+			add_political_power = 100
+			add_ideas = rss_pact_with_the_sun
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_darkwing_reforms
+		icon = GFX_goal_stg_socialist_progress
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+		}
+		prerequisite = {
+			focus = humanitarian_help
+		}
+		x = 60
+		y = 6
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_darkwing_reforms"
+			add_stability = 0.05
+			add_ideas = rss_democratic_socialism
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_darkwing_federation
+		icon = GFX_goal_stg_socialist_cooperation
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+		}
+		prerequisite = {
+			focus = a_pact_with_the_sun
+		}
+		x = 56
+		y = 7
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_darkwing_federation"
+			add_political_power = 150
+			add_ideas = rss_socialist_interdependence
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	####################################################################
+	## SINISTER SEROV - PERMANENT REVOLUTION
+	####################################################################
+
+	focus = {
+		id = STG_food_market
+		icon = GFX_goal_food_market
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = sinister_leader
+		}
+		x = 48
+		y = 4
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_food_market"
+			add_ideas = food_market
+			165 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			234 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			rss_famine_advance = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = simplify_bureaucracy
+		icon = GFX_goal_continuous_naval_production
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = sinister_leader
+		}
+		x = 52
+		y = 4
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus simplify_bureaucracy"
+			add_political_power = 50
+			add_ideas = rss_streamlined_commissariats
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = hegemonic_doctrine
+		icon = GFX_goal_step_on_skull
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = sinister_leader
+		}
+		x = 48
+		y = 5
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus hegemonic_doctrine"
+			land_infantry_mastery_doctrine_50 = yes
+			land_armor_mastery_doctrine_50 = yes
+			add_mastery_bonus = {
+				bonus = 0.2
+				days = 180
+				folder = land
+				name = hegemonic_doctrine
+			}
+			naval_subs_mastery_doctrine_50 = yes
+			add_mastery_bonus = {
+				bonus = 0.2
+				days = 180
+				folder = naval
+				name = hegemonic_doctrine
+			}
+			add_tech_bonus = {
+				bonus = 3.0
+				uses = 1
+				category = mot_rockets
+			}
+			add_ideas = rss_hegemonic_doctrine
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	focus = {
+		id = the_secret_police
+		icon = GFX_goal_demand_sudetenland
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = sinister_leader
+		}
+		x = 52
+		y = 5
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus the_secret_police"
+			add_ideas = stg_secret_police
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESISTANCE }
+	}
+
+	focus = {
+		id = end_food_problem2
+		icon = GFX_goal_food_problem2
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = STG_food_market
+		}
+		available = {
+			has_country_flag = rss_famine_over
+		}
+		x = 48
+		y = 6
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus end_food_problem2"
+			add_political_power = 75
+			add_ideas = rss_grain_surplus
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = take_down_STL
+		icon = GFX_goal_stg_stl
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = simplify_bureaucracy
+		}
+		x = 52
+		y = 6
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus take_down_STL"
+			if = {
+				limit = {
+					STL = {
+						is_subject = no
+						exists = yes
+					}
+				}
+				add_political_power = 75
+				set_country_flag = rss_stl_ultimatum
+			}
+			else = {
+				add_state_core = 57
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = STG_liquid_magic
+		icon = GFX_goal_stg_magic
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = hegemonic_doctrine
+		}
+		x = 48
+		y = 7
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_liquid_magic"
+			custom_effect_tooltip = {
+				localization_key = magical_facility_construction_tt
+				temp_facility_state_loc = "[678.GetName]"
+				temp_facility_province_loc = "[678.GetCapitalVictoryPointName]"
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						678 = {
+							is_fully_controlled_by = ROOT
+							can_build_facility_here = yes
+						}
+					}
+					678 = {
+						add_building_construction = {
+							type = magical_facility
+							level = 1
+							instant_build = yes
+							province = 3069
+						}
+					}
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_magical
+				value = 0.9
+			}
+			add_tech_bonus = {
+				name = magical_bonus
+				bonus = 1.0
+				uses = 2
+				category = magical_tech
+			}
+			add_ideas = rss_liquid_magic_program
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = STG_sinister_law
+		icon = GFX_goal_sinister_focus
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = the_secret_police
+		}
+		x = 52
+		y = 7
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_sinister_law"
+			add_ideas = sinister_conscription_law
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = strike_GRF
+		icon = GFX_goal_stg_grf
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = hegemonic_doctrine
+		}
+		available = {
+			country_exists = GRF
+		}
+		x = 48
+		y = 8
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus strike_GRF"
+			add_political_power = 50
+			add_war_support = 0.05
+			set_country_flag = rss_grf_expedition
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	focus = {
+		id = STG_attack_yaks
+		icon = GFX_goal_stg_yak
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = hegemonic_doctrine
+		}
+		available = {
+			country_exists = YAK
+		}
+		x = 52
+		y = 8
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_attack_yaks"
+			if = {
+				limit = {
+					YAK = {
+						exists = yes
+						NOT = {
+							has_country_leader = {
+								ruling_only = yes
+								character = YAK_karsak_sukhbataar
+							}
+						}
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = YAK
+				}
+			}
+			else_if = {
+				limit = {
+					YAK = {
+						exists = yes
+						has_country_leader = {
+							ruling_only = yes
+							character = YAK_karsak_sukhbataar
+						}
+					}
+				}
+				YAK = {
+					country_event = generic.5
+				}
+			}
+			if = {
+				limit = { JAK = { exists = yes } }
+				create_wargoal = {
+					type = annex_everything
+					target = JAK
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = STG_attack_PNG
+		icon = GFX_goal_support_communism
+		cost = 6
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = hegemonic_doctrine
+		}
+		available = {
+			country_exists = PNG
+		}
+		x = 48
+		y = 9
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_attack_PNG"
+			create_wargoal = {
+				type = annex_everything
+				target = PNG
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = the_war_to_end_disorder
+		icon = GFX_goal_stg_sinister_war_on_eqs
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = hegemonic_doctrine
+		}
+		available = {
+			has_war = yes
+		}
+		x = 52
+		y = 9
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus the_war_to_end_disorder"
+			if = {
+				limit = { EQS = { exists = yes } }
+				create_wargoal = {
+					target = EQS
+					type = annex_everything
+				}
+			}
+			else_if = {
+				limit = { event_target:equestria = { exists = yes } }
+				create_wargoal = {
+					target = event_target:equestria
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = { NLR = { exists = yes } }
+				create_wargoal = {
+					target = NLR
+					type = annex_everything
+				}
+			}
+			add_ideas = rss_war_to_end_disorder
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	focus = {
+		id = sinister_line
+		icon = GFX_goal_stg_sinister_line
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = STG_sinister_law
+		}
+		x = 52
+		y = 10
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus sinister_line"
+			add_ideas = rss_sinister_line
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = changeling_liberation
+		icon = GFX_goal_stg_chn
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = sinister_line
+		}
+		x = 52
+		y = 11
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus changeling_liberation"
+			if = {
+				limit = { country_exists = CHN }
+				create_wargoal = { type = puppet_wargoal_focus target = CHN }
+			}
+			if = {
+				limit = { country_exists = CCN }
+				create_wargoal = { type = puppet_wargoal_focus target = CCN }
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = prepare_for_the_crusade
+		icon = GFX_goal_stg_worst_case
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = changeling_liberation
+		}
+		x = 52
+		y = 12
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus prepare_for_the_crusade"
+			add_war_support = 0.10
+			army_experience = 50
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	####################################################################
+	## FOREIGN POLICY AND WORLD REVOLUTION
+	####################################################################
+
+	focus = {
+		id = STG_advisors
+		icon = GFX_goal_socialist_union
+		cost = 6
+		prerequisite = {
+			focus = rss_party_congress
+		}
+		x = 44
+		y = 14
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_advisors"
+			set_rule = { can_create_factions = yes }
+			add_ideas = STG_progressive_leader
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = griffon_colony
+		icon = GFX_goal_stg_grf
+		cost = 8
+		prerequisite = {
+			focus = STG_advisors
+		}
+		available = {
+			has_global_flag = GRF_civil_war_begun
+			GRA = { exists = yes }
+		}
+		x = 40
+		y = 15
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus griffon_colony"
+			add_political_power = 50
+			add_war_support = 0.05
+			set_country_flag = rss_griffon_colony
+			custom_effect_tooltip = rss_nova_intervention_unlock_tt
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = red_frozen_birbs
+		icon = GFX_goal_support_communism
+		cost = 6
+		prerequisite = {
+			focus = STG_advisors
+		}
+		x = 44
+		y = 15
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus red_frozen_birbs"
+			add_political_power = 50
+			add_war_support = 0.03
+			add_ideas = rss_arctic_solidarity
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = yak_yakistan
+		icon = GFX_goal_stg_yak
+		cost = 8
+		prerequisite = {
+			focus = STG_advisors
+		}
+		x = 48
+		y = 15
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus yak_yakistan"
+			add_political_power = 50
+			add_war_support = 0.03
+			set_country_flag = rss_yak_mission
+			if = {
+				limit = { YAK = { exists = yes } }
+				YAK = { add_opinion_modifier = { target = STG modifier = friendly_government } }
+			}
+			if = {
+				limit = { JAK = { exists = yes } }
+				JAK = { add_opinion_modifier = { target = STG modifier = friendly_government } }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = EQS_lend_lease
+		icon = GFX_goal_stg_celestia
+		cost = 6
+		prerequisite = {
+			focus = STG_advisors
+		}
+		available = {
+			country_exists = EQS
+			NOT = { has_war_with = EQS }
+		}
+		x = 52
+		y = 15
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus EQS_lend_lease"
+			add_political_power = 75
+			add_war_support = 0.03
+			EQS = { add_opinion_modifier = { target = STG modifier = friendly_government } }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = world_revolution
+		icon = GFX_goal_world_revolution
+		cost = 10
+		prerequisite = {
+			focus = yak_yakistan
+		}
+		x = 48
+		y = 16
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus world_revolution"
+			add_ideas = world_revolution
+			add_political_power = 50
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = fighting_for_victory
+		icon = GFX_goal_stg_forwards
+		cost = 10
+		prerequisite = {
+			focus = EQS_lend_lease
+		}
+		available = {
+			has_war = yes
+		}
+		x = 52
+		y = 16
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus fighting_for_victory"
+			land_infantry_mastery_doctrine_50 = yes
+			add_mastery = {
+				amount = 10
+				folder = land
+			}
+			add_ideas = together_for_victory
+			every_other_country = {
+				limit = { is_in_faction_with = ROOT }
+				add_ideas = together_for_victory
+			}
+			add_war_support = 0.05
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = equestrian_cores
+		icon = GFX_goal_stg_eqs
+		cost = 10
+		prerequisite = {
+			focus = world_revolution
+		}
+		available = {
+			has_war = yes
+		}
+		x = 48
+		y = 17
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus equestrian_cores"
+			add_political_power = 100
+			add_war_support = 0.05
+			set_country_flag = rss_equestrian_cores_claimed
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	focus = {
+		id = equestrian_cores2
+		icon = GFX_goal_stg_eqs
+		cost = 8
+		prerequisite = {
+			focus = equestrian_cores
+		}
+		x = 48
+		y = 18
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus equestrian_cores2"
+			add_political_power = 50
+			add_war_support = 0.05
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	####################################################################
+	## VASILIY WHEATIN - ECONOMY: RESEARCH AND SHARED FOUNDATIONS
+	####################################################################
+
+	focus = {
+		id = manifesto_of_materialism
+		icon = GFX_goal_socialist_science
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = vasya_leader
+		}
+		x = 0
+		y = 4
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus manifesto_of_materialism"
+			add_ideas = materialist_manifesto
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_five_year_plan
+		icon = GFX_goal_stg_socialist_construction
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = vasya_leader
+		}
+		x = 4
+		y = 4
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_five_year_plan"
+			add_political_power = 50
+			set_country_flag = rss_gosplan_open
+			add_ideas = rss_gosplan
+			country_event = { id = rss.40 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = vasya_1
+		icon = GFX_goal_industry_stg
+		cost = 6
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = vasya_leader
+		}
+		x = 8
+		y = 4
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus vasya_1"
+			add_timed_idea = { idea = industry_funds days = 365 }
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = new_radar_technologies
+		icon = GFX_goal_stg_radio
+		cost = 6
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = manifesto_of_materialism
+		}
+		x = 0
+		y = 5
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus new_radar_technologies"
+			add_tech_bonus = {
+				name = electronics_bonus
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = vasya_2
+		icon = GFX_goal_railway_stg
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = vasya_1
+		}
+		prerequisite = {
+			focus = rss_five_year_plan
+		}
+		x = 4
+		y = 5
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus vasya_2"
+			build_railway = {
+				level = 2
+				path = { 337 11287 4861 11471 6268 9332 }
+			}
+			build_railway = {
+				level = 2
+				path = { 9405 3311 6313 3159 }
+			}
+			332 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			225 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			233 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = peterhoof_academy
+		icon = GFX_goal_stg_petershoof
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = manifesto_of_materialism
+		}
+		x = 0
+		y = 6
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus peterhoof_academy"
+			swap_ideas = {
+				remove_idea = materialist_manifesto
+				add_idea = materialist_manifesto2
+			}
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = petershoof_institute
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = konzan_research_facility
+		icon = GFX_goal_stg_konzan_university
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = manifesto_of_materialism
+		}
+		x = 0
+		y = 7
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus konzan_research_facility"
+			add_research_slot = 1
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = konzan_university
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = complete_electrification
+		icon = GFX_goal_stg_electricity
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = manifesto_of_materialism
+		}
+		x = 0
+		y = 8
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus complete_electrification"
+			remove_ideas = incomplete_industrialization
+			153 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = rss_electrified_north
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = technological_revolution
+		icon = GFX_focus_research
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = peterhoof_academy
+		}
+		prerequisite = {
+			focus = konzan_research_facility
+		}
+		x = 0
+		y = 9
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus technological_revolution"
+			add_ideas = rss_technological_revolution
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rocket_technology
+		icon = GFX_goal_stg_rocketry
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = technological_revolution
+		}
+		x = 0
+		y = 10
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rocket_technology"
+			add_tech_bonus = {
+				name = rocketry_bonus
+				bonus = 1.0
+				uses = 1
+				category = rocketry
+			}
+			add_ideas = rss_rocket_program
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = nuclear_research_f
+		icon = GFX_goal_stg_nukes
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+		}
+		prerequisite = {
+			focus = technological_revolution
+		}
+		x = 0
+		y = 11
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus nuclear_research_f"
+			add_tech_bonus = {
+				name = nuclear_bonus
+				bonus = 1.0
+				uses = 1
+				category = nuclear
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_magical
+				value = 0.2
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	####################################################################
+	## VASILIY WHEATIN - TWO INDUSTRIAL PATHS
+	####################################################################
+
+	focus = {
+		id = rss_heavy_industrialization
+		icon = GFX_goal_stg_socialist_industry
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = rss_five_year_plan
+		}
+		mutually_exclusive = {
+			focus = rss_agrarian_reform
+		}
+		x = 8
+		y = 5
+		ai_will_do = {
+			factor = 35
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_heavy_industrialization"
+			set_country_flag = rss_heavy_industry_path
+			set_variable = { var = rss_famine_drag value = 0 }
+			add_ideas = rss_heavy_industry_drive
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_agrarian_reform
+		icon = GFX_focus_generic_modernizing_agriculture
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_five_year_plan
+		}
+		mutually_exclusive = {
+			focus = rss_heavy_industrialization
+		}
+		x = 12
+		y = 5
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_agrarian_reform"
+			set_country_flag = rss_agrarian_path
+			add_ideas = rss_agrarian_prosperity
+			add_political_power = 50
+			add_stability = 0.03
+			161 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			163 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = expand_the_plan
+		icon = GFX_goal_generic_soviet_construction
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = rss_heavy_industrialization
+		}
+		available = {
+			check_variable = { var = rss_plan_progress value = 1 compare = greater_than_or_equals }
+		}
+		x = 4
+		y = 6
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus expand_the_plan"
+			153 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			163 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			225 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			233 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			161 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			168 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			166 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			rss_plan_add_progress = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = STG_steel
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = rss_heavy_industrialization
+		}
+		x = 8
+		y = 6
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_steel"
+			168 = {
+				add_extra_state_shared_building_slots = 2
+				improve_state_category = yes
+				add_manpower = 55000
+			}
+			add_resource = {
+				type = steel
+				amount = 15
+				state = 168
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = STG_oil
+		icon = GFX_goal_generic_oil_refinery
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = rss_heavy_industrialization
+		}
+		x = 4
+		y = 7
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_oil"
+			235 = {
+				add_extra_state_shared_building_slots = 2
+				improve_state_category = yes
+				add_manpower = 85000
+			}
+			add_resource = {
+				type = oil
+				amount = 8
+				state = 235
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = STG_steel2
+		icon = GFX_goal_generic_construction2
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = STG_steel
+		}
+		x = 8
+		y = 7
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_steel2"
+			168 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_resource = {
+				type = steel
+				amount = 8
+				state = 168
+			}
+			if = {
+				limit = { NOT = { has_tech = synth_oil_experiments } }
+				set_technology = { synth_oil_experiments = 1 }
+			}
+			165 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+				improve_state_category = yes
+				add_manpower = 65000
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = industrialize_the_north
+		icon = GFX_goal_generic_construct_civilian
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = expand_the_plan
+		}
+		available = {
+			check_variable = { var = rss_plan_progress value = 2 compare = greater_than_or_equals }
+		}
+		x = 4
+		y = 8
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus industrialize_the_north"
+			225 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			233 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			163 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 50
+			rss_plan_add_progress = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = steel_production
+		icon = GFX_goal_generic_construction2
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = STG_steel
+		}
+		x = 8
+		y = 8
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus steel_production"
+			166 = {
+				add_extra_state_shared_building_slots = 2
+			}
+			add_resource = {
+				type = steel
+				amount = 21
+				state = 166
+			}
+			add_resource = {
+				type = tungsten
+				amount = 20
+				state = 166
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = new_factories_in_konzan
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = expand_the_plan
+		}
+		x = 4
+		y = 9
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus new_factories_in_konzan"
+			161 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = STG_aluminum
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 6
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = STG_steel
+		}
+		x = 8
+		y = 9
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_aluminum"
+			add_resource = {
+				type = aluminium
+				amount = 15
+				state = 153
+			}
+			mio:STG_prolet_airfleet_organization = {
+				add_mio_funds = 500
+			}
+			mio:STG_voskhod_organization = {
+				add_mio_funds = 500
+			}
+			mio:STG_zarya_organization = {
+				add_mio_funds = 500
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = Improve_logistics
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 6
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = industrialize_the_north
+		}
+		x = 4
+		y = 10
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus Improve_logistics"
+			225 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			233 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			332 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = STG_oil2
+		icon = GFX_goal_generic_oil_refinery
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = STG_oil
+		}
+		x = 8
+		y = 10
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus STG_oil2"
+			235 = {
+				add_extra_state_shared_building_slots = 2
+			}
+			add_resource = {
+				type = oil
+				amount = 18
+				state = 235
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = military_factories_in_STG
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = rss_heavy_industrialization
+		}
+		x = 4
+		y = 11
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus military_factories_in_STG"
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			153 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			166 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_heavy_mil_2
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = military_factories_in_STG
+		}
+		x = 4
+		y = 12
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_heavy_mil_2"
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			225 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			332 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_heavy_mil_3
+		icon = GFX_focus_generic_military_industry
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = rss_heavy_mil_2
+		}
+		x = 4
+		y = 13
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_heavy_mil_3"
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			235 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			166 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_heavy_industry_triumph
+		icon = GFX_goal_stg_socialist_progress
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_agrarian_path }
+		}
+		prerequisite = {
+			focus = STG_steel2
+		}
+		prerequisite = {
+			focus = STG_oil2
+		}
+		prerequisite = {
+			focus = industrialize_the_north
+		}
+		prerequisite = {
+			focus = rss_heavy_mil_3
+		}
+		x = 4
+		y = 14
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_heavy_industry_triumph"
+			remove_ideas = rss_heavy_industry_drive
+			add_ideas = rss_heavy_industry_triumph_idea
+			add_political_power = 75
+			add_stability = 0.03
+			set_country_flag = rss_heavy_industry_complete
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_collectivization
+		icon = GFX_goal_collectivization
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_agrarian_reform
+		}
+		x = 12
+		y = 6
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_collectivization"
+			set_country_flag = rss_collectivization_open
+			add_ideas = rss_collectivization_campaign
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = strenghten_collectivization
+		icon = GFX_goal_collectivization
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_collectivization
+		}
+		x = 12
+		y = 7
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus strenghten_collectivization"
+			swap_ideas = {
+				remove_idea = rss_collectivization_campaign
+				add_idea = rss_collectivized_agriculture
+			}
+			rss_famine_advance = yes
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_agrarian_tractors
+		icon = GFX_goal_SOV_tractors
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_agrarian_reform
+		}
+		x = 12
+		y = 8
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_agrarian_tractors"
+			add_political_power = 25
+			161 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			rss_famine_advance = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_agrarian_granaries
+		icon = GFX_focus_generic_farmland
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_agrarian_tractors
+		}
+		x = 12
+		y = 9
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_agrarian_granaries"
+			add_stability = 0.03
+			163 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			rss_famine_advance = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = end_food_problem1
+		icon = GFX_goal_food_problem1
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = strenghten_collectivization
+		}
+		available = {
+			has_country_flag = rss_famine_over
+		}
+		x = 12
+		y = 10
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus end_food_problem1"
+			add_ideas = rss_abundant_harvest
+			add_political_power = 75
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_consumer_goods
+		icon = GFX_goal_generic_consumer_goods
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = end_food_problem1
+		}
+		x = 12
+		y = 11
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_consumer_goods"
+			add_ideas = rss_bread_and_boots
+			add_stability = 0.03
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_agrarian_abundance
+		icon = GFX_goal_stg_nourishing_the_revolution
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_consumer_goods
+		}
+		prerequisite = {
+			focus = rss_agrarian_granaries
+		}
+		x = 12
+		y = 12
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_agrarian_abundance"
+			add_ideas = rss_agrarian_abundance_idea
+			add_political_power = 75
+			add_stability = 0.03
+			161 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_agrarian_mil_1
+		icon = GFX_focus_generic_military_industry
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_agrarian_reform
+		}
+		x = 12
+		y = 13
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_agrarian_mil_1"
+			225 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			161 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			163 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_agrarian_mil_2
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_heavy_industry_path }
+		}
+		prerequisite = {
+			focus = rss_agrarian_mil_1
+		}
+		x = 12
+		y = 14
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_agrarian_mil_2"
+			233 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			161 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			163 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	####################################################################
+	## NEW MILITARY TREE: ARMY, NAVY AND AIR FORCE
+	####################################################################
+
+	focus = {
+		id = new_military_plan
+		icon = GFX_focus_NZL_bob_semple_tank
+		cost = 10
+		prerequisite = {
+			focus = rss_party_congress
+		}
+		x = 24
+		y = 3
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus new_military_plan"
+			land_infantry_mastery_doctrine_50 = yes
+			land_armor_mastery_doctrine_50 = yes
+			add_mastery_bonus = {
+				bonus = 0.2
+				days = 180
+				folder = land
+				name = new_military_plan
+			}
+			add_ideas = rss_new_military_plan
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = nestor_plan
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		prerequisite = {
+			focus = new_military_plan
+		}
+		x = 24
+		y = 4
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus nestor_plan"
+			land_operations_mastery_doctrine_50 = yes
+			add_mastery = {
+				amount = 10
+				folder = land
+			}
+			add_ideas = STG_Nestor_Administration
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = army_reorganization
+		icon = GFX_focus_generic_license_production
+		cost = 10
+		prerequisite = {
+			focus = nestor_plan
+		}
+		x = 24
+		y = 5
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus army_reorganization"
+			add_ideas = STG_army_reorganization
+			land_support_mastery_doctrine_50 = yes
+			153 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_army_infantry
+		icon = GFX_goal_generic_pony_soldier
+		cost = 10
+		prerequisite = {
+			focus = army_reorganization
+		}
+		mutually_exclusive = {
+			focus = rss_army_tanks
+			focus = rss_army_balanced
+		}
+		x = 16
+		y = 6
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_infantry"
+			add_ideas = rss_army_infantry_doctrine
+			army_experience = 25
+			168 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = heavy_artillery_projects
+		icon = GFX_goal_generic_army_artillery
+		cost = 10
+		prerequisite = {
+			focus = rss_army_infantry
+		}
+		x = 16
+		y = 7
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus heavy_artillery_projects"
+			add_tech_bonus = {
+				name = infantry_weapons_bonus
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = infantry_weapons_bonus
+				bonus = 1.0
+				uses = 1
+				category = mot_rockets
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_infantry_mass_assault
+		icon = GFX_focus_generic_army_doctrines_2
+		cost = 10
+		prerequisite = {
+			focus = rss_army_infantry
+		}
+		mutually_exclusive = {
+			focus = rss_infantry_superior_firepower
+		}
+		x = 16
+		y = 8
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_mass_assault"
+			add_ideas = rss_infantry_mass_assault_idea
+			if = {
+				limit = { NOT = { has_doctrine = mass_assault } }
+				set_grand_doctrine = mass_assault
+			}
+			land_infantry_mastery_doctrine_50 = yes
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_infantry_superior_firepower
+		icon = GFX_goal_generic_army_artillery2
+		cost = 10
+		prerequisite = {
+			focus = rss_army_infantry
+		}
+		mutually_exclusive = {
+			focus = rss_infantry_mass_assault
+		}
+		x = 20
+		y = 8
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_superior_firepower"
+			add_ideas = rss_infantry_superior_firepower_idea
+			if = {
+				limit = { NOT = { has_doctrine = superior_firepower } }
+				set_grand_doctrine = superior_firepower
+			}
+			land_support_mastery_doctrine_50 = yes
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_army_tanks
+		icon = GFX_goal_generic_army_tanks
+		cost = 10
+		prerequisite = {
+			focus = army_reorganization
+		}
+		mutually_exclusive = {
+			focus = rss_army_infantry
+			focus = rss_army_balanced
+		}
+		x = 24
+		y = 6
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_tanks"
+			add_ideas = rss_army_tank_doctrine
+			army_experience = 25
+			225 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = armor_of_revolution
+		icon = GFX_goal_stalliongrad_tractor
+		cost = 10
+		prerequisite = {
+			focus = rss_army_tanks
+		}
+		x = 24
+		y = 7
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus armor_of_revolution"
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.5
+				uses = 1
+				category = cat_light_armor
+			}
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.0
+				uses = 1
+				category = cat_medium_armor
+			}
+			if = {
+				limit = {
+					AND = {
+						has_tech = improved_medium_tank_chassis
+						has_dlc = "No Step Back"
+						OR = {
+							has_tech = artillery4
+							has_tech = antitank3
+						}
+					}
+				}
+				create_equipment_variant = {
+					name = "T-34-85"
+					type = medium_tank_chassis_2
+					design_team = mio:STG_stalliongrad_tractor_factory_organization
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_medium_cannon_2
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_christie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_2
+						special_type_slot_2 = additional_machine_guns
+						special_type_slot_3 = sloped_armor
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 12
+						tank_nsb_armor_upgrade = 4
+					}
+					icon = "gfx/interface/technologies/armour_folder/stalliongrad_2d/STG_T3485.dds"
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = iron_curtain_project
+		icon = GFX_focus_generic_tank_production
+		cost = 10
+		prerequisite = {
+			focus = armor_of_revolution
+		}
+		x = 24
+		y = 8
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus iron_curtain_project"
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.0
+				uses = 2
+				category = cat_heavy_armor
+			}
+			if = {
+				limit = {
+					AND = {
+						has_tech = advanced_heavy_tank_chassis
+						has_dlc = "No Step Back"
+						OR = {
+							has_tech = antiair5
+							has_tech = antitank5
+						}
+					}
+				}
+				create_equipment_variant = {
+					name = "AR-2"
+					type = heavy_tank_chassis_3
+					design_team = mio:STG_PegAz_organization
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_heavy_cannon_3
+						turret_type_slot = tank_heavy_three_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_3
+						special_type_slot_2 = sloped_armor
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 14
+						tank_nsb_armor_upgrade = 11
+					}
+					icon = "gfx/interface/technologies/armour_folder/stalliongrad_2d/STG_IS2.dds"
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = total_motorization
+		icon = GFX_goal_generic_army_motorized
+		cost = 10
+		prerequisite = {
+			focus = rss_army_tanks
+		}
+		x = 28
+		y = 8
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus total_motorization"
+			add_tech_bonus = {
+				name = motorized_bonus
+				bonus = 1.0
+				uses = 1
+				category = motorized_equipment
+			}
+			add_tech_bonus = {
+				bonus = 3.0
+				uses = 1
+				category = mot_rockets
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_tank_mobile_warfare
+		icon = GFX_focus_generic_army_tanks2
+		cost = 10
+		prerequisite = {
+			focus = rss_army_tanks
+		}
+		mutually_exclusive = {
+			focus = rss_tank_grand_battleplan
+		}
+		x = 24
+		y = 9
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_mobile_warfare"
+			add_ideas = rss_tank_mobile_warfare_idea
+			if = {
+				limit = { NOT = { has_doctrine = new_mobile_warfare } }
+				set_grand_doctrine = new_mobile_warfare
+			}
+			land_armor_mastery_doctrine_50 = yes
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_tank_grand_battleplan
+		icon = GFX_focus_generic_army_doctrines_2
+		cost = 10
+		prerequisite = {
+			focus = rss_army_tanks
+		}
+		mutually_exclusive = {
+			focus = rss_tank_mobile_warfare
+		}
+		x = 28
+		y = 9
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_grand_battleplan"
+			add_ideas = rss_tank_grand_battleplan_idea
+			if = {
+				limit = { NOT = { has_doctrine = grand_battleplan } }
+				set_grand_doctrine = grand_battleplan
+			}
+			land_armor_mastery_doctrine_50 = yes
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_army_balanced
+		icon = GFX_goal_generic_military_equipment
+		cost = 10
+		prerequisite = {
+			focus = army_reorganization
+		}
+		mutually_exclusive = {
+			focus = rss_army_infantry
+			focus = rss_army_tanks
+		}
+		x = 32
+		y = 6
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_balanced"
+			add_ideas = rss_army_balanced_doctrine
+			army_experience = 15
+			235 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_balanced_grand_battleplan
+		icon = GFX_goal_EQS_ED_combined_arms_doctrine
+		cost = 10
+		prerequisite = {
+			focus = rss_army_balanced
+		}
+		x = 32
+		y = 7
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_balanced_grand_battleplan"
+			add_ideas = rss_balanced_grand_battleplan_idea
+			if = {
+				limit = { NOT = { has_doctrine = grand_battleplan } }
+				set_grand_doctrine = grand_battleplan
+			}
+			land_infantry_mastery_doctrine_50 = yes
+			land_armor_mastery_doctrine_50 = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = experimental_fleet
+		icon = GFX_goal_generic_navy_battleship
+		cost = 10
+		prerequisite = {
+			focus = new_military_plan
+		}
+		x = 20
+		y = 11
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus experimental_fleet"
+			naval_capships_mastery_doctrine_50 = yes
+			add_mastery = {
+				amount = 10
+				folder = naval
+			}
+			naval_subs_mastery_doctrine_50 = yes
+			add_tech_bonus = {
+				name = ss_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = ss_tech
+			}
+			332 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_navy_expansion
+		icon = GFX_goal_generic_construct_naval_dockyard
+		cost = 8
+		prerequisite = {
+			focus = experimental_fleet
+		}
+		x = 20
+		y = 12
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_expansion"
+			add_ideas = rss_navy_expansion_idea
+			add_political_power = 25
+			332 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_navy_large_fleet
+		icon = GFX_focus_generic_large_navy
+		cost = 10
+		prerequisite = {
+			focus = rss_navy_expansion
+		}
+		mutually_exclusive = {
+			focus = rss_navy_submarines
+		}
+		x = 16
+		y = 13
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_large_fleet"
+			add_ideas = rss_navy_large_fleet_idea
+			add_political_power = 25
+			166 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_navy_battleship_doctrine
+		icon = GFX_focus_generic_navy_battleship2
+		cost = 10
+		prerequisite = {
+			focus = rss_navy_large_fleet
+		}
+		mutually_exclusive = {
+			focus = rss_navy_carrier_doctrine
+		}
+		x = 16
+		y = 14
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_battleship_doctrine"
+			add_ideas = rss_navy_battleship_doctrine_idea
+			naval_capships_mastery_doctrine_50 = yes
+			166 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_navy_carrier_doctrine
+		icon = GFX_goal_generic_navy_carrier
+		cost = 10
+		prerequisite = {
+			focus = rss_navy_large_fleet
+		}
+		mutually_exclusive = {
+			focus = rss_navy_battleship_doctrine
+		}
+		x = 20
+		y = 14
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_carrier_doctrine"
+			add_ideas = rss_navy_carrier_doctrine_idea
+			naval_carrier_mastery_doctrine_50 = yes
+			166 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_navy_submarines
+		icon = GFX_goal_generic_navy_submarine
+		cost = 10
+		prerequisite = {
+			focus = rss_navy_expansion
+		}
+		mutually_exclusive = {
+			focus = rss_navy_large_fleet
+		}
+		x = 24
+		y = 13
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_submarines"
+			add_ideas = rss_navy_submarines_idea
+			naval_subs_mastery_doctrine_50 = yes
+			332 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_submarine_doctrine
+		icon = GFX_focus_generic_torpedo_production
+		cost = 10
+		prerequisite = {
+			focus = rss_navy_submarines
+		}
+		x = 24
+		y = 14
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_submarine_doctrine"
+			add_ideas = rss_submarine_warfare
+			add_mastery_bonus = {
+				bonus = 0.2
+				days = 180
+				folder = naval
+				name = rss_submarine_doctrine
+			}
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_air_force_expansion
+		icon = GFX_goal_generic_build_airforce
+		cost = 8
+		prerequisite = {
+			focus = new_military_plan
+		}
+		x = 20
+		y = 15
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_air_force_expansion"
+			add_ideas = rss_air_force_doctrine
+			air_experience = 25
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_air_superiority
+		icon = GFX_goal_generic_air_doctrine
+		cost = 8
+		prerequisite = {
+			focus = rss_air_force_expansion
+		}
+		x = 20
+		y = 16
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_air_superiority"
+			add_ideas = rss_air_superiority_idea
+			air_experience = 25
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = stallion_falcons
+		icon = GFX_goal_generic_air_fighter2
+		cost = 10
+		prerequisite = {
+			focus = rss_air_force_expansion
+		}
+		x = 24
+		y = 16
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus stallion_falcons"
+			air_fighter_mastery_doctrine_50 = yes
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_tech_bonus = {
+					name = fighter_bonus
+					bonus = 1.0
+					uses = 2
+					category = light_air
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = fighter_bonus
+					bonus = 1.0
+					uses = 2
+					category = light_fighter
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = red_sky_project
+		icon = GFX_focus_generic_air_defense
+		cost = 10
+		prerequisite = {
+			focus = rss_air_force_expansion
+		}
+		x = 28
+		y = 16
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus red_sky_project"
+			air_cas_mastery_doctrine_50 = yes
+			add_mastery = {
+				amount = 25
+				folder = air
+			}
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				if = {
+					limit = { has_tech = modern_small_airframe }
+					create_equipment_variant = {
+						name = "MiG-9"
+						type = small_plane_airframe_4
+						modules = {
+							fixed_main_weapon_slot = aircraft_cannon_2_2x
+							fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_1x
+							engine_type_slot = jet_engine_2x
+							special_type_slot_1 = self_sealing_fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+						}
+						icon = "GFX_SOV_modern_small_airframe_medium"
+					}
+					create_equipment_variant = {
+						name = "IL-28"
+						type = small_plane_cas_airframe_4
+						modules = {
+							fixed_main_weapon_slot = small_bomb_bay
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							fixed_auxiliary_weapon_slot_2 = tank_buster_2
+							engine_type_slot = jet_engine_2x
+							special_type_slot_1 = hmg_defense_turret
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+						icon = "GFX_stalliongrad_2d_jet_tactical_bomber1_medium"
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	}
+}

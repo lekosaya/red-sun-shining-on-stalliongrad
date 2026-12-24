@@ -1,0 +1,7 @@
+# Red Sun Shining on Stalliongrad - custom GUI embedded in the Party Line decision tab.
+scripted_gui = {
+	rss_party_line_gui = {
+		window_name = rss_party_line_panel
+		context_type = decision_category
+	}
+}

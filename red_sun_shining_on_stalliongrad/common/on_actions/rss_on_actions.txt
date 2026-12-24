@@ -1,0 +1,17 @@
+# Red Sun Shining on Stalliongrad - additional on_actions.
+# Watches the EaW famine idea chain and marks Stalliongrad as famine-free once all stages are gone.
+on_actions = {
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = STG
+					NOT = { has_country_flag = rss_famine_over }
+					NOT = { has_food_shortages_STG = yes }
+				}
+				set_country_flag = rss_famine_over
+				country_event = { id = rss.60 days = 1 }
+			}
+		}
+	}
+}

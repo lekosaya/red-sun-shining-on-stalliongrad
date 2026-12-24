@@ -1,0 +1,176 @@
+# Red Sun Shining on Stalliongrad - alternate AI plans (Sinister Serov and Dark Wing).
+STG_sinister_alternate_path = {
+	name = "Stalliongrad Sinister Path"
+	desc = ""
+
+	allowed = {
+		original_tag = STG
+	}
+
+	enable = {
+		OR = {
+			has_country_flag = STG_AI_SINISTER_ALTERNATE
+			has_game_rule = {
+				rule = STG_ai_behavior
+				option = SINISTER_ALTERNATE
+			}
+		}
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+		the_palace
+		rss_party_line
+		vasya_1
+		rss_party_congress
+		sinister_leader
+		STG_food_market
+		simplify_bureaucracy
+		the_secret_police
+		STG_sinister_law
+		sinister_line
+		manifesto_of_materialism
+		new_radar_technologies
+		konzan_research_facility
+		hegemonic_doctrine
+		STG_liquid_magic
+		strike_GRF
+		STG_attack_yaks
+		STG_attack_PNG
+		the_war_to_end_disorder
+		changeling_liberation
+		prepare_for_the_crusade
+		take_down_STL
+		end_food_problem2
+		new_military_plan
+		nestor_plan
+		army_reorganization
+		rss_army_infantry
+		heavy_artillery_projects
+		rss_infantry_mass_assault
+		experimental_fleet
+		rss_navy_expansion
+		rss_navy_submarines
+		rss_submarine_doctrine
+		rss_air_force_expansion
+		stallion_falcons
+		pioneer_movement
+		stg_factory_production
+		STG_militarized_schools
+		STG_workers_education
+		STG_colleges_and_universities
+		complete_electrification
+		rss_agrarian_reform
+		rss_collectivization
+		strenghten_collectivization
+		rss_agrarian_tractors
+		rss_agrarian_granaries
+		rss_agrarian_mil_1
+		rss_agrarian_mil_2
+		end_food_problem1
+		rss_consumer_goods
+		STG_advisors
+		griffon_colony
+		red_frozen_birbs
+		yak_yakistan
+		world_revolution
+	}
+	focus_factors = {
+	}
+
+	research = {
+	}
+
+	ideas = {
+		all_adults_serve = 80.0
+		war_economy = 70.0
+		partial_economic_mobilisation = 60.0
+		extensive_conscription = 50.0
+		limited_conscription = 45.0
+	}
+
+	weight = {
+		factor = 1
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+STG_darkwing_alternate_path = {
+	name = "Stalliongrad Dark Wing Path"
+	desc = ""
+
+	allowed = {
+		original_tag = STG
+	}
+
+	enable = {
+		OR = {
+			has_country_flag = STG_AI_DARKWING_ALTERNATE
+			has_game_rule = {
+				rule = STG_ai_behavior
+				option = DARKWING_ALTERNATE
+			}
+		}
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+		the_palace
+		rss_party_line
+		pioneer_movement
+		rss_party_congress
+		darkwing_leader
+		improve_relations_EQS
+		humanitarian_help
+		a_pact_with_the_sun
+		rss_darkwing_trade
+		rss_darkwing_reforms
+		rss_darkwing_federation
+		STG_advisors
+		EQS_lend_lease
+		world_revolution
+		manifesto_of_materialism
+		konzan_research_facility
+		complete_electrification
+		rss_agrarian_reform
+		rss_agrarian_tractors
+		rss_agrarian_granaries
+		rss_agrarian_mil_1
+		rss_agrarian_mil_2
+		end_food_problem2
+		stg_factory_production
+		STG_militarized_schools
+		STG_workers_education
+		STG_colleges_and_universities
+		new_military_plan
+		nestor_plan
+		army_reorganization
+		rss_army_balanced
+		rss_balanced_grand_battleplan
+		experimental_fleet
+		rss_navy_expansion
+		rss_navy_large_fleet
+		rss_navy_carrier_doctrine
+		rss_air_force_expansion
+		rss_air_superiority
+		stallion_falcons
+	}
+	focus_factors = {
+	}
+
+	research = {
+	}
+
+	ideas = {
+	}
+
+	weight = {
+		factor = 1
+		modifier = {
+			factor = 1.0
+		}
+	}
+}

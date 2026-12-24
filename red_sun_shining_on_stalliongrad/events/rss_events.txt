@@ -1,0 +1,437 @@
+# Red Sun Shining on Stalliongrad - events (namespace rss).
+add_namespace = rss
+
+####################################################################
+## STARTUP AND INTRO
+####################################################################
+
+country_event = {
+	id = rss.0
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event rss.0"
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = rss_initialized } }
+				set_country_flag = rss_initialized
+				set_variable = { var = rss_support_vasya value = 25 }
+				set_variable = { var = rss_support_altidiya value = 25 }
+				set_variable = { var = rss_support_sinister value = 25 }
+				set_variable = { var = rss_support_darkwing value = 25 }
+				set_variable = { var = rss_plan_progress value = 0 }
+				set_variable = { var = rss_famine_drag value = 0 }
+				if = {
+					limit = { is_ai = yes }
+					set_variable = { var = rss_support_vasya value = 0 }
+					set_variable = { var = rss_support_altidiya value = 0 }
+					set_variable = { var = rss_support_sinister value = 0 }
+					set_variable = { var = rss_support_darkwing value = 0 }
+					if = {
+						limit = {
+							OR = {
+								has_country_flag = STG_AI_DARKWING_ALTERNATE
+								has_game_rule = { rule = STG_ai_behavior option = DARKWING_ALTERNATE }
+							}
+						}
+						set_variable = { var = rss_support_darkwing value = 100 }
+					}
+					else_if = {
+						limit = {
+							OR = {
+								has_country_flag = STG_AI_SINISTER_ALTERNATE
+								has_game_rule = { rule = STG_ai_behavior option = SINISTER_ALTERNATE }
+							}
+						}
+						set_variable = { var = rss_support_sinister value = 100 }
+					}
+					else = {
+						set_variable = { var = rss_support_vasya value = 100 }
+					}
+				}
+			}
+		}
+	}
+	title = rss.0.t
+	desc = rss.0.d
+	picture = GFX_event_stalliongrad
+	is_triggered_only = yes
+	option = {
+		name = rss.0.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rss.1
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.1" }
+	title = rss.1.t
+	desc = rss.1.d
+	picture = GFX_event_stalliongrad_tower
+	is_triggered_only = yes
+	option = {
+		name = rss.1.a
+		add_political_power = 25
+	}
+}
+
+####################################################################
+## THE PALACE OF THE SOVIETS
+####################################################################
+
+country_event = {
+	id = rss.2
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.2" }
+	title = rss.2.t
+	desc = rss.2.d
+	picture = GFX_event_stalliongrad_tower
+	is_triggered_only = yes
+	option = {
+		name = rss.2.a
+		153 = {
+			add_extra_state_shared_building_slots = 1
+		}
+		hidden_effect = {
+			set_country_flag = construction_of_the_palace_began
+		}
+		unlock_decision_tooltip = STG_palace_construction_effort
+	}
+}
+
+country_event = {
+	id = rss.30
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.30" }
+	title = rss.30.t
+	desc = rss.30.d
+	picture = GFX_event_stalliongrad_tower
+	is_triggered_only = yes
+	option = {
+		name = rss.30.a
+		add_ideas = rss_palace_of_the_soviets
+		add_political_power = 100
+		add_stability = 0.05
+	}
+}
+
+####################################################################
+## THE PARTY LINE AND THE PARTY CONGRESS
+####################################################################
+
+country_event = {
+	id = rss.3
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.3" }
+	title = rss.3.t
+	desc = rss.3.d
+	picture = GFX_event_stg_pairlament
+	is_triggered_only = yes
+	option = {
+		name = rss.3.a
+	}
+}
+
+country_event = {
+	id = rss.10
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.10" }
+	title = rss.10.t
+	desc = rss.10.d
+	picture = GFX_event_stg_pairlament2
+	is_triggered_only = yes
+	option = {
+		name = rss.10.vasya
+		trigger = {
+			OR = {
+				check_variable = { var = rss_support_vasya value = 25 compare = greater_than_or_equals }
+				has_country_flag = rss_committed_vasya
+			}
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		set_country_flag = rss_path_vasya
+		set_country_flag = rss_congress_held
+		add_political_power = 50
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = rss.10.altidiya
+		trigger = {
+			OR = {
+				check_variable = { var = rss_support_altidiya value = 25 compare = greater_than_or_equals }
+				has_country_flag = rss_committed_altidiya
+			}
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		set_country_flag = rss_path_altidiya
+		set_country_flag = rss_congress_held
+		add_political_power = 50
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = rss.10.sinister
+		trigger = {
+			OR = {
+				check_variable = { var = rss_support_sinister value = 25 compare = greater_than_or_equals }
+				has_country_flag = rss_committed_sinister
+			}
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		set_country_flag = rss_path_sinister
+		set_country_flag = rss_congress_held
+		add_political_power = 50
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = rss.10.darkwing
+		trigger = {
+			OR = {
+				check_variable = { var = rss_support_darkwing value = 25 compare = greater_than_or_equals }
+				has_country_flag = rss_committed_darkwing
+			}
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+		}
+		set_country_flag = rss_path_darkwing
+		set_country_flag = rss_congress_held
+		add_political_power = 50
+		ai_chance = { factor = 100 }
+	}
+}
+
+####################################################################
+## THE FOUR LEADERS
+####################################################################
+
+country_event = { ## Vasiliy Wheatin
+	id = rss.20
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.20" }
+	title = rss.20.t
+	desc = rss.20.d
+	picture = GFX_event_vasya_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.20.a
+		add_political_power = 50
+		hidden_effect = {
+			set_country_flag = vasya_elected
+			retire_country_leader = yes
+			promote_character = {
+				character = STG_vasiliy_wheatin
+				ideology = leninism
+			}
+		}
+	}
+}
+
+country_event = { ## Altidiya Revoltsova
+	id = rss.21
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.21" }
+	title = rss.21.t
+	desc = rss.21.d
+	picture = GFX_event_altidiya_retires
+	is_triggered_only = yes
+	option = {
+		name = rss.21.a
+		add_political_power = 50
+		add_stability = 0.03
+		hidden_effect = {
+			set_country_flag = rss_leader_altidiya
+		}
+	}
+}
+
+country_event = { ## Sinister Serov
+	id = rss.22
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.22" }
+	title = rss.22.t
+	desc = rss.22.d
+	picture = GFX_event_sinister_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.22.a
+		add_political_power = 50
+		hidden_effect = {
+			set_country_flag = sinister_elected
+			set_cosmetic_tag = STG_SIN
+			retire_country_leader = yes
+			promote_character = {
+				character = STG_sinister_serov
+				ideology = stalinism
+			}
+		}
+	}
+}
+
+country_event = { ## Dark Wing
+	id = rss.23
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.23" }
+	title = rss.23.t
+	desc = rss.23.d
+	picture = GFX_event_darkwing_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.23.a
+		add_political_power = 50
+		hidden_effect = {
+			set_country_flag = darkwing_elected
+			retire_country_leader = yes
+			promote_character = {
+				character = STG_dark_wing
+				ideology = leninism
+			}
+		}
+	}
+}
+
+####################################################################
+## GOSPLAN AND THE FIVE-YEAR PLANS
+####################################################################
+
+country_event = {
+	id = rss.40
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.40" }
+	title = rss.40.t
+	desc = rss.40.d
+	picture = GFX_event_stg_red_army
+	is_triggered_only = yes
+	option = {
+		name = rss.40.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rss.41
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.41" }
+	title = rss.41.t
+	desc = rss.41.d
+	picture = GFX_event_stg_techno_magic
+	is_triggered_only = yes
+	option = {
+		name = rss.41.a
+		add_political_power = 100
+		add_stability = 0.05
+	}
+}
+
+####################################################################
+## NOVA GRIFFONIA: INTERVENTION AT THE 50% CAPITULATION MARK
+####################################################################
+
+country_event = {
+	id = rss.70
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.70" }
+	title = rss.70.t
+	desc = rss.70.d
+	picture = GFX_event_stg_pairlament
+	is_triggered_only = yes
+	option = { ## Claimed land: annex claims, puppet the socialists and join the war
+		name = rss.70.claimed
+		trigger = {
+			OR = {
+				58 = { is_claimed_by = STG }
+				338 = { is_claimed_by = STG }
+				222 = { is_claimed_by = STG }
+			}
+		}
+		ai_chance = { factor = 100 }
+		hidden_effect = {
+			set_country_flag = rss_nova_intervention_resolved
+			set_country_flag = rss_nova_intervened
+		}
+		add_war_support = 0.10
+		add_political_power = 30
+		if = {
+			limit = { 58 = { is_claimed_by = STG } }
+			58 = { transfer_state_to = ROOT }
+			add_state_core = 58
+			remove_state_claim = 58
+		}
+		if = {
+			limit = { 338 = { is_claimed_by = STG } }
+			338 = { transfer_state_to = ROOT }
+			add_state_core = 338
+			remove_state_claim = 338
+		}
+		if = {
+			limit = { 222 = { is_claimed_by = STG } }
+			222 = { transfer_state_to = ROOT }
+			add_state_core = 222
+			remove_state_claim = 222
+		}
+		if = {
+			limit = { GRA = { is_subject = no } }
+			set_autonomy = {
+				target = GRA
+				autonomy_state = autonomy_integrated_puppet
+				end_wars = no
+				end_civil_wars = no
+			}
+		}
+		GRB = {
+			STG = {
+				add_to_war = {
+					targeted_alliance = GRA
+					enemy = PREV
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+	}
+	option = { ## No claimed land: join the war only, with no other gain
+		name = rss.70.no_claim_join
+		trigger = {
+			NOT = {
+				OR = {
+					58 = { is_claimed_by = STG }
+					338 = { is_claimed_by = STG }
+					222 = { is_claimed_by = STG }
+				}
+			}
+		}
+		ai_chance = { factor = 80 }
+		hidden_effect = {
+			set_country_flag = rss_nova_intervention_resolved
+			set_country_flag = rss_nova_intervened
+		}
+		GRB = {
+			STG = {
+				add_to_war = {
+					targeted_alliance = GRA
+					enemy = PREV
+					hostility_reason = asked_to_join
+				}
+			}
+		}
+	}
+	option = { ## Stay out of the northern war
+		name = rss.70.decline
+		trigger = { always = yes }
+		ai_chance = { factor = 0 }
+		hidden_effect = {
+			set_country_flag = rss_nova_intervention_resolved
+			set_country_flag = rss_nova_declined
+		}
+	}
+}
+
+####################################################################
+## THE FAMINE IS OVER
+####################################################################
+
+country_event = {
+	id = rss.60
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.60" }
+	title = rss.60.t
+	desc = rss.60.d
+	picture = GFX_event_stg_red_army
+	is_triggered_only = yes
+	option = {
+		name = rss.60.a
+		add_political_power = 75
+		add_stability = 0.06
+		add_war_support = 0.03
+	}
+}

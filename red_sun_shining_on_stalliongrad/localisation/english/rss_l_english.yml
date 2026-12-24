@@ -1,0 +1,533 @@
+﻿l_english:
+ # Red Sun Shining on Stalliongrad - English localisation
+
+ ####################################################################
+ ## FOCUS TREE - OPENING AND THE PARTY LINE
+ ####################################################################
+
+
+ rss_party_line:0 "The Party Line"
+ rss_party_line_desc:0 "The old guard is gone and the party is split between four competing visions for the revolution. We must open the debate, let the cadres organise, and see which line carries the day."
+
+ rss_party_congress:0 "Convene the Party Congress"
+ rss_party_congress_desc:0 "Delegates from every province will gather in Stalliongrad to hear the four platforms and decide who will lead the party, and the nation, forward. Only a line with real support among the cadres can win the Congress."
+
+
+
+
+
+
+ rss_altidiya_leader:0 "General Secretary Altidiya"
+ rss_altidiya_leader_desc:0 "The Congress has confirmed Altidiya Revoltsova. She will carry the revolution into every school, workshop and family with a great Cultural Revolution."
+
+
+
+
+
+
+
+ ####################################################################
+ ## ALTIDIYA REVOLTSOVA - THE CULTURAL ROAD
+ ####################################################################
+
+
+
+
+ rss_altidiya_culture:0 "The Cultural Revolution"
+ rss_altidiya_culture_desc:0 "Altidiya's great campaign will remake the culture of Stalliongrad itself: schools, literature, festivals and even the names we carry."
+
+ rss_altidiya_republic:0 "The People's Republic"
+ rss_altidiya_republic_desc:0 "With the Cultural Revolution firmly rooted, the party can proclaim the People's Republic of Stalliongrad, a society built on socialist culture and popular power."
+
+ ####################################################################
+ ## DARK WING - THE PACT WITH THE SUN
+ ####################################################################
+
+
+
+
+ rss_darkwing_trade:0 "Equestrian Trade Deals"
+ rss_darkwing_trade_desc:0 "Opening our markets to Equestrian goods will bring cheap machinery, grain and investment to the north."
+
+ rss_darkwing_reforms:0 "Democratic Socialism"
+ rss_darkwing_reforms_desc:0 "Dark Wing wants to soften the harshest edges of the one-party state and build a gentler democratic socialism within the communist framework."
+
+ rss_darkwing_federation:0 "Socialist Interdependence"
+ rss_darkwing_federation_desc:0 "A lasting federation of mutual aid between Stalliongrad and Equestria will guarantee peace and prosperity for both nations."
+
+ ####################################################################
+ ## SINISTER SEROV - PERMANENT REVOLUTION
+ ####################################################################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ####################################################################
+ ## VASILIY WHEATIN - SOCIALISM IN ONE COUNTRY
+ ####################################################################
+
+ rss_five_year_plan:0 "The First Five-Year Plan"
+ rss_five_year_plan_desc:0 "Gosplan has drawn up a comprehensive plan for the national economy. Every factory, railway and farm will receive targets, and the whole country will be mobilised to meet them."
+
+ rss_collectivization:0 "Collectivization Campaign"
+ rss_collectivization_desc:0 "Large collective farms will replace the scattered peasant holdings, allowing us to mechanise agriculture and secure the grain supply of the cities."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ rss_consumer_goods:0 "Bread and Boots"
+ rss_consumer_goods_desc:0 "After years of sacrifice, the workers deserve to see the fruits of their labour. More consumer goods will raise the standard of living and cement support for the regime."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ####################################################################
+ ## VASILIY WHEATIN - NEW INDUSTRIAL, ARMY, NAVY AND AIR FOCUSES
+ ####################################################################
+
+ rss_heavy_industrialization:0 "Heavy Industrialization"
+ rss_heavy_industrialization_desc:0 "Vasiliy's first great choice is to pour the nation's resources into steel, coal, machines and arms. The workers will go without and the party will tighten its belt, but in return Stalliongrad will become an industrial giant."
+
+ rss_agrarian_reform:0 "Agrarian Reform"
+ rss_agrarian_reform_desc:0 "Instead of sacrificing everything to heavy industry, Vasiliy can turn first to the land. Modern farms, tractors and granaries will feed the people, steady the mood of the country and leave more room for civilian production."
+
+ rss_heavy_mil_2:0 "Northern Armoury Expansion"
+ rss_heavy_mil_2_desc:0 "The military industry subtree is expanded with new arms factories in the northern cities and a new dockyard on the coast. More civilian factories are converted to feed the war machine."
+
+ rss_heavy_mil_3:0 "Arms for the Frozen Front"
+ rss_heavy_mil_3_desc:0 "A final great push turns the heavy industrial base into an arsenal for the Red Army, with additional arms works and dockyards at the cost of civilian production."
+
+ rss_heavy_industry_triumph:0 "Triumph of Socialist Industry"
+ rss_heavy_industry_triumph_desc:0 "The heavy industry programme has fulfilled its promise. The shortages and belt-tightening are over, and Stalliongrad's industrial machine now pays back the workers' sacrifice with growing stability and political strength."
+
+ rss_agrarian_tractors:0 "Tractor Stations"
+ rss_agrarian_tractors_desc:0 "State tractor stations will bring machinery to the countryside, raise harvests and speed the recovery from the famine."
+
+ rss_agrarian_granaries:0 "State Granaries"
+ rss_agrarian_granaries_desc:0 "New granaries and storage depots will protect the harvest from spoilage and guarantee that the cities never again face empty shelves."
+
+ rss_agrarian_abundance:0 "The Breadbasket of the North"
+ rss_agrarian_abundance_desc:0 "The agrarian path has given Stalliongrad a surplus of grain and a prosperous countryside. The republic can enjoy the fruits of its labour and a steadier political life."
+
+ rss_agrarian_mil_1:0 "People's Militia Workshops"
+ rss_agrarian_mil_1_desc:0 "The agrarian path supports only a modest military industry. Small arms workshops and new civilian factories will meet the basic needs of the militia."
+
+ rss_agrarian_mil_2:0 "Rural Defence Industry"
+ rss_agrarian_mil_2_desc:0 "A second, limited military expansion builds arms workshops in the countryside while continuing to invest in civilian factories."
+
+ rss_army_infantry:0 "The Infantry Army"
+ rss_army_infantry_desc:0 "The Red Army will be built around the infantryman and his field gun. The soldier remains the core of the revolutionary army, though this focus on mass infantry will make our divisions costlier in experience."
+
+ rss_infantry_mass_assault:0 "Mass Assault"
+ rss_infantry_mass_assault_desc:0 "Adopt Mass Assault as the grand doctrine of the Red Army, overwhelming the enemy with numbers, deep reserves and relentless pressure."
+
+ rss_infantry_superior_firepower:0 "Superior Firepower"
+ rss_infantry_superior_firepower_desc:0 "Adopt Superior Firepower as the grand doctrine of the Red Army, using concentrated artillery and fire support to break the enemy before the infantry advances."
+
+ rss_army_tanks:0 "The Armoured Fist"
+ rss_army_tanks_desc:0 "Tanks, motorised infantry and self-propelled guns will spearhead our offensives. The armoured branch will receive the best equipment, new factories and a doctrine built for breakthrough battles."
+
+ rss_tank_mobile_warfare:0 "Mobile Warfare"
+ rss_tank_mobile_warfare_desc:0 "Adopt Mobile Warfare as the grand doctrine of the Red Army, using speed, manoeuvre and armoured exploitation to defeat the enemy."
+
+ rss_tank_grand_battleplan:0 "Grand Battleplan"
+ rss_tank_grand_battleplan_desc:0 "Adopt Grand Battleplan as the grand doctrine of the Red Army, preparing deliberate, carefully planned offensives supported by massed armour."
+
+ rss_army_balanced:0 "Combined Arms"
+ rss_army_balanced_desc:0 "Rather than favouring infantry or armour alone, the Red Army will combine both into balanced formations. The rewards are smaller, but the army will be flexible enough to face any enemy."
+
+ rss_balanced_grand_battleplan:0 "Balanced Battleplan"
+ rss_balanced_grand_battleplan_desc:0 "The combined-arms army will adopt the Grand Battleplan doctrine, coordinating infantry and tanks in deliberate, carefully prepared operations."
+
+ rss_navy_expansion:0 "Expand the Red Fleet"
+ rss_navy_expansion_desc:0 "Stalliongrad's coasts need protection. New dockyards and an expanded naval programme will lay the foundation of a modern Red Fleet."
+
+ rss_navy_large_fleet:0 "A Fleet for the Open Sea"
+ rss_navy_large_fleet_desc:0 "The Red Fleet will be built around large warships capable of challenging the great navies of the world. The path splits between battleship supremacy and carrier warfare."
+
+ rss_navy_battleship_doctrine:0 "Battleship Supremacy"
+ rss_navy_battleship_doctrine_desc:0 "Capital ships are the backbone of sea power. Our dockyards will build battleships and heavy cruisers capable of dominating the ocean."
+
+ rss_navy_carrier_doctrine:0 "Carrier Warfare"
+ rss_navy_carrier_doctrine_desc:0 "The future of naval war belongs to the aircraft carrier. We will build a carrier fleet and train its air groups to strike far beyond the horizon."
+
+ rss_navy_submarines:0 "The Silent Service"
+ rss_navy_submarines_desc:0 "Instead of expensive capital ships, Stalliongrad will build a large submarine fleet to raid enemy convoys and defend our coasts from the shadows."
+
+ rss_submarine_doctrine:0 "Wolfpacks of the Revolution"
+ rss_submarine_doctrine_desc:0 "Our submarines will hunt in coordinated packs, cutting the enemy's supply lines and giving the Red Fleet a lethal striking arm."
+
+ rss_air_force_expansion:0 "Expand the Red Air Fleet"
+ rss_air_force_expansion_desc:0 "The air force will be expanded into a modern fighting arm capable of contesting the skies. This is only the beginning of a larger air programme."
+
+ rss_air_superiority:0 "Air Superiority Doctrine"
+ rss_air_superiority_desc:0 "Our pilots and aircraft will be trained to win control of the air, protecting our armies and cities from enemy bombers."
+
+ ####################################################################
+ ## DECISIONS - CATEGORIES
+ ####################################################################
+
+ rss_party_line_category:0 "The Party Line"
+ rss_party_line_category_desc:0 "The four lines compete for the support of the party cadres ahead of the Congress."
+
+ rss_famine_relief_category:0 "Famine Relief"
+ rss_famine_relief_category_desc:0 "Emergency measures to fight the famine that grips Stalliongrad."
+
+ rss_gosplan_category:0 "Gosplan Projects"
+ rss_gosplan_category_desc:0 "The state planning commission's first five-year plan projects."
+
+ rss_griffon_intervention_category:0 "The Nova Griffonian Civil War"
+ rss_griffon_intervention_category_desc:0 "The civil war in Nova Griffonia gives Stalliongrad a chance to intervene on behalf of the socialist republicans when they near capitulation."
+
+ rss_intervene_nova:0 "Intervene in Nova Griffonia"
+ rss_intervene_nova_desc:0 "The socialist republicans are close to capitulation. We can decide whether to enter the war against the Junta, and what price we demand for our aid."
+ rss_nova_intervention_unlock_tt:0 "Unlocks the decision to intervene in Nova Griffonia once the socialist republicans fall below 50% capitulation progress."
+
+ ####################################################################
+ ## DECISIONS
+ ####################################################################
+
+ RSS_party_line_panel_title:0 "Party Support Analysis"
+ RSS_party_line_vasya_support:0 "Vasiliy Wheatin: [?rss_support_vasya|0]%"
+ RSS_party_line_altidiya_support:0 "Altidiya Revoltsova: [?rss_support_altidiya|0]%"
+ RSS_party_line_sinister_support:0 "Sinister Serov: [?rss_support_sinister|0]%"
+ RSS_party_line_darkwing_support:0 "Dark Wing: [?rss_support_darkwing|0]%"
+ RSS_party_line_threshold:0 "A line needs at least 25% support to carry the Party Congress."
+ RSS_party_line_congress_vasya:0 "The Party Congress has chosen Vasiliy Wheatin. Official line: Socialism in One Country."
+ RSS_party_line_congress_altidiya:0 "The Party Congress has chosen Altidiya Revoltsova. Official line: The Cultural Revolution."
+ RSS_party_line_congress_sinister:0 "The Party Congress has chosen Sinister Serov. Official line: Permanent Revolution."
+ RSS_party_line_congress_darkwing:0 "The Party Congress has chosen Dark Wing. Official line: A Pact with the Sun."
+ RSS_party_line_committed_vasya:0 "You are publicly committed to Vasiliy Wheatin's line until the Congress."
+ RSS_party_line_committed_altidiya:0 "You are publicly committed to Altidiya Revoltsova's line until the Congress."
+ RSS_party_line_committed_sinister:0 "You are publicly committed to Sinister Serov's line until the Congress."
+ RSS_party_line_committed_darkwing:0 "You are publicly committed to Dark Wing's line until the Congress."
+ RSS_party_line_uncommitted:0 "You have not yet committed to any line. Once you commit, you cannot campaign for or commit to another candidate."
+ rss_party_line_campaign_tt:0 "This line gains 6 support and each rival line loses 2 support."
+ rss_party_line_commit_tt:0 "Publicly commits you to this line: the candidate gains 10 support and each rival loses 3 or 4. You cannot campaign for or commit to another candidate afterward."
+ rss_party_line_commit_vasya:0 "Commit to Vasiliy's Line"
+ rss_party_line_commit_vasya_desc:0 "Publicly throw the party organisation behind Vasiliy Wheatin and lock in our support for Socialism in One Country."
+ rss_party_line_commit_altidiya:0 "Commit to Altidiya's Line"
+ rss_party_line_commit_altidiya_desc:0 "Publicly throw the party organisation behind Altidiya Revoltsova and lock in our support for the Cultural Revolution."
+ rss_party_line_commit_sinister:0 "Commit to Sinister's Line"
+ rss_party_line_commit_sinister_desc:0 "Publicly throw the party organisation behind Sinister Serov and lock in our support for Permanent Revolution."
+ rss_party_line_commit_darkwing:0 "Commit to Dark Wing's Line"
+ rss_party_line_commit_darkwing_desc:0 "Publicly throw the party organisation behind Dark Wing and lock in our support for a Pact with the Sun."
+ rss_party_line_vasya_dominant:0 "Vasiliy Wheatin's line dominates the party."
+ rss_party_line_altidiya_dominant:0 "Altidiya Revoltsova's line dominates the party."
+ rss_party_line_sinister_dominant:0 "Sinister Serov's line dominates the party."
+ rss_party_line_darkwing_dominant:0 "Dark Wing's line dominates the party."
+ rss_party_line_vasya_leading:0 "Vasiliy Wheatin's line is leading the party."
+ rss_party_line_altidiya_leading:0 "Altidiya Revoltsova's line is leading the party."
+ rss_party_line_sinister_leading:0 "Sinister Serov's line is leading the party."
+ rss_party_line_darkwing_leading:0 "Dark Wing's line is leading the party."
+ rss_party_line_deadlock:0 "No line holds a clear majority among the cadres."
+
+ rss_commit_vasya:0 "Commit to Vasiliy Wheatin"
+ rss_commit_vasya_desc:0 "Publicly back Vasiliy Wheatin's line and bind the party organisation to his candidacy before the Congress."
+ rss_commit_altidiya:0 "Commit to Altidiya Revoltsova"
+ rss_commit_altidiya_desc:0 "Publicly back Altidiya Revoltsova's line and bind the party organisation to her candidacy before the Congress."
+ rss_commit_sinister:0 "Commit to Sinister Serov"
+ rss_commit_sinister_desc:0 "Publicly back Sinister Serov's line and bind the party organisation to his candidacy before the Congress."
+ rss_commit_darkwing:0 "Commit to Dark Wing"
+ rss_commit_darkwing_desc:0 "Publicly back Dark Wing's line and bind the party organisation to his candidacy before the Congress."
+
+ rss_skvd_empower:0 "Empower the SKVD"
+ rss_skvd_empower_desc:0 "Give the Secret Police broad powers to investigate and suppress counter-revolutionaries. This unlocks the option to convict defeated political opponents after the Congress."
+
+ rss_convict_vasya:0 "Convict Vasiliy Wheatin"
+ rss_convict_vasya_desc:0 "Use the SKVD to build a case against Vasiliy Wheatin and remove the defeated candidate from political life."
+ rss_marginalize_vasya:0 "Marginalize Vasiliy Wheatin"
+ rss_marginalize_vasya_desc:0 "Strip Vasiliy Wheatin of his party offices and reduce him to a harmless figurehead."
+ rss_convict_altidiya:0 "Convict Altidiya Revoltsova"
+ rss_convict_altidiya_desc:0 "Use the SKVD to build a case against Altidiya Revoltsova and remove the defeated candidate from political life."
+ rss_marginalize_altidiya:0 "Marginalize Altidiya Revoltsova"
+ rss_marginalize_altidiya_desc:0 "Strip Altidiya Revoltsova of her party offices and reduce her to a harmless figurehead."
+ rss_convict_sinister:0 "Convict Sinister Serov"
+ rss_convict_sinister_desc:0 "Use the SKVD to build a case against Sinister Serov and remove the defeated candidate from political life."
+ rss_marginalize_sinister:0 "Marginalize Sinister Serov"
+ rss_marginalize_sinister_desc:0 "Strip Sinister Serov of his party offices and reduce him to a harmless figurehead."
+ rss_convict_darkwing:0 "Convict Dark Wing"
+ rss_convict_darkwing_desc:0 "Use the SKVD to build a case against Dark Wing and remove the defeated candidate from political life."
+ rss_marginalize_darkwing:0 "Marginalize Dark Wing"
+ rss_marginalize_darkwing_desc:0 "Strip Dark Wing of his party offices and reduce him to a harmless figurehead."
+
+ rss_campaign_vasya:0 "Campaign for Vasiliy's Line"
+ rss_campaign_vasya_desc:0 "Deploy our organisers to win party cadres over to Vasiliy Wheatin's programme of Socialism in One Country."
+ rss_campaign_altidiya:0 "Campaign for Altidiya's Line"
+ rss_campaign_altidiya_desc:0 "Deploy our organisers to win party cadres over to Altidiya Revoltsova's programme of Cultural Revolution."
+ rss_campaign_sinister:0 "Campaign for Sinister's Line"
+ rss_campaign_sinister_desc:0 "Deploy our organisers to win party cadres over to Sinister Serov's programme of Permanent Revolution."
+ rss_campaign_darkwing:0 "Campaign for Dark Wing's Line"
+ rss_campaign_darkwing_desc:0 "Deploy our organisers to win party cadres over to Dark Wing's programme of a Pact with the Sun."
+
+ rss_famine_rationing:0 "Introduce Rationing"
+ rss_famine_rationing_desc:0 "Strict rationing of bread, grain and fuel will stretch our dwindling stocks a little further and buy time for the harvest."
+ rss_famine_foreign_aid:0 "Request Foreign Aid"
+ rss_famine_foreign_aid_desc:0 "Neutral and friendly nations may be willing to send food and medicine to ease the suffering of our people."
+ rss_famine_requisitions:0 "Grain Requisitions"
+ rss_famine_requisitions_desc:0 "Armed detachments will collect grain from the countryside by quota, whatever the cost to the peasantry."
+
+ rss_plan_heavy_industry:0 "Heavy Industry Project"
+ rss_plan_heavy_industry_desc:0 "A new combine of factories in Stalliongrad will be built under Gosplan's first five-year plan."
+ rss_plan_agriculture:0 "Agricultural Mechanisation Project"
+ rss_plan_agriculture_desc:0 "Gosplan will provide tractors, fertiliser and modern techniques to the collective farms to raise grain yields."
+ rss_plan_infrastructure:0 "Northern Infrastructure Project"
+ rss_plan_infrastructure_desc:0 "Gosplan will expand roads and rail connections between the northern industrial centres."
+
+ ####################################################################
+ ## IDEAS
+ ####################################################################
+
+ rss_palace_of_the_soviets:0 "Palace of the Soviets"
+ rss_palace_of_the_soviets_desc:0 "The completed Palace of the Soviets stands as a monument to the workers' state, housing the Supreme Soviet and the people's assemblies. Its presence heartens the nation and focuses the energies of the republic."
+
+ rss_workers_education:0 "Workers' Education"
+ rss_workers_education_desc:0 "Lenin's literacy campaigns and technical study circles have given the working class the skills to build and run a modern economy."
+
+ rss_higher_education:0 "Higher Education"
+ rss_higher_education_desc:0 "Colleges and universities across Stalliongrad train the engineers, doctors and scientists of the future."
+
+ rss_cadet_corps:0 "Cadet Corps"
+ rss_cadet_corps_desc:0 "Militarised schools and cadet training prepare the young to serve the Red Army with discipline and loyalty."
+
+ rss_cultural_renaissance:0 "Cultural Renaissance"
+ rss_cultural_renaissance_desc:0 "A great campaign of literature, art, festivals and education is remaking Stalliongradian culture around the socialist ideal."
+
+ rss_party_of_the_people:0 "Party of the People"
+ rss_party_of_the_people_desc:0 "Altidiya's popular assembly and consultative councils give the workers a direct voice in the running of the republic."
+
+ rss_pact_with_the_sun:0 "Pact with the Sun"
+ rss_pact_with_the_sun_desc:0 "The treaty with Princess Celestia secures Stalliongrad's southern border and opens the way to peaceful coexistence with Equestria."
+
+ rss_equestrian_trade:0 "Equestrian Trade"
+ rss_equestrian_trade_desc:0 "Open trade with Equestria brings cheap goods, machinery and investment to Stalliongrad's cities."
+
+ rss_democratic_socialism:0 "Democratic Socialism"
+ rss_democratic_socialism_desc:0 "Dark Wing's reforms have softened the one-party state, creating a milder, more consultative socialism."
+
+ rss_socialist_interdependence:0 "Socialist Interdependence"
+ rss_socialist_interdependence_desc:0 "Stalliongrad and Equestria are bound together by treaty, trade and mutual aid, creating a durable peace."
+
+ rss_streamlined_commissariats:0 "Streamlined Commissariats"
+ rss_streamlined_commissariats_desc:0 "Redundant offices have been abolished and the remaining commissariats run with military efficiency."
+
+ rss_hegemonic_doctrine:0 "Hegemonic Doctrine"
+ rss_hegemonic_doctrine_desc:0 "The Red Army has adopted a doctrine designed to dominate every battlefield of the coming revolutionary wars."
+
+ rss_grain_surplus:0 "Grain Surplus"
+ rss_grain_surplus_desc:0 "State granaries are full and the cities are fed. The food crisis is finally behind us."
+
+ rss_liquid_magic_program:0 "Liquid Magic Programme"
+ rss_liquid_magic_program_desc:0 "State laboratories are investigating the military applications of liquid magic."
+
+ rss_war_to_end_disorder:0 "The War to End Disorder"
+ rss_war_to_end_disorder_desc:0 "The whole nation is mobilised for the final revolutionary war against the old monarchies."
+
+ rss_sinister_line:0 "The Sinister Line"
+ rss_sinister_line_desc:0 "A chain of fortified lines and loyal party cadres guards the republic against its enemies."
+
+ rss_gosplan:0 "Gosplan"
+ rss_gosplan_desc:0 "The State Planning Commission coordinates every factory, mine and farm in Stalliongrad towards the targets of the five-year plan."
+
+ rss_collectivization_campaign:0 "Collectivization Campaign"
+ rss_collectivization_campaign_desc:0 "Peasant holdings are being merged into collective farms, with all the disruption and promise that brings."
+
+ rss_collectivized_agriculture:0 "Collectivized Agriculture"
+ rss_collectivized_agriculture_desc:0 "The collective farms are established, and with state tractors and support they are beginning to produce a surplus for the cities."
+
+ rss_electrified_north:0 "Electrified North"
+ rss_electrified_north_desc:0 "Electric light and power have reached the towns and villages of northern Stalliongrad, transforming both daily life and industry."
+
+ rss_abundant_harvest:0 "Abundant Harvest"
+ rss_abundant_harvest_desc:0 "The granaries overflow and bread is plentiful again. The long famine has at last been defeated."
+
+ rss_bread_and_boots:0 "Bread and Boots"
+ rss_bread_and_boots_desc:0 "For the first time in years the shops are full of food, clothing and household goods."
+
+ rss_technological_revolution:0 "Technological Revolution"
+ rss_technological_revolution_desc:0 "Stalliongrad's academies, institutes and laboratories are producing a wave of inventions and technical advances."
+
+ rss_rocket_program:0 "Rocketry Programme"
+ rss_rocket_program_desc:0 "A state rocket design bureau is developing missiles and rockets for the Red Army."
+
+ rss_new_military_plan:0 "New Military Plan"
+ rss_new_military_plan_desc:0 "The Red Army has a modern structure, improved training and a clear plan for the wars to come."
+
+ rss_party_united:0 "Party United"
+ rss_party_united_desc:0 "All rival candidates have been dealt with and the party now speaks with one voice behind the General Secretary."
+
+ rss_heavy_industry_drive:0 "Drive for Heavy Industry"
+ rss_heavy_industry_drive_desc:0 "The heavy industry path produces more factory output and faster construction, but the strain on the population lowers stability and the party's political authority."
+
+ rss_heavy_industry_triumph_idea:0 "Triumph of Socialist Industry"
+ rss_heavy_industry_triumph_idea_desc:0 "The heavy industry programme has matured. Production remains high while stability and political power gain recover and improve."
+
+ rss_agrarian_prosperity:0 "Agrarian Prosperity"
+ rss_agrarian_prosperity_desc:0 "The agrarian path raises stability and political power gain while easing the burden of consumer goods, though it builds less heavy industry."
+
+ rss_agrarian_abundance_idea:0 "Agrarian Abundance"
+ rss_agrarian_abundance_idea_desc:0 "A thriving countryside gives Stalliongrad plentiful food, steadier politics and a modest boost to civilian production."
+
+ rss_army_infantry_doctrine:0 "Infantry Army Doctrine"
+ rss_army_infantry_doctrine_desc:0 "The Red Army concentrates on infantry and artillery. Infantry and artillery attack and defence are strengthened, at the cost of higher experience loss in combat."
+
+ rss_infantry_mass_assault_idea:0 "Mass Assault Doctrine"
+ rss_infantry_mass_assault_idea_desc:0 "Mass Assault emphasizes numbers and deep reserves, improving infantry combat and organization."
+
+ rss_infantry_superior_firepower_idea:0 "Superior Firepower Doctrine"
+ rss_infantry_superior_firepower_idea_desc:0 "Superior Firepower concentrates on artillery and fire support to shatter enemy positions."
+
+ rss_army_tank_doctrine:0 "Armoured Fist Doctrine"
+ rss_army_tank_doctrine_desc:0 "Tanks receive priority in production and doctrine. Tank production cost, attack and defence improve, and the army uses less supply."
+
+ rss_tank_mobile_warfare_idea:0 "Mobile Warfare Doctrine"
+ rss_tank_mobile_warfare_idea_desc:0 "Mobile Warfare emphasizes speed and manoeuvre, improving tank speed, attack and supply usage."
+
+ rss_tank_grand_battleplan_idea:0 "Grand Battleplan Doctrine"
+ rss_tank_grand_battleplan_idea_desc:0 "Grand Battleplan emphasizes preparation and massed armoured strikes, improving tank defence and planning speed."
+
+ rss_army_balanced_doctrine:0 "Combined Arms Doctrine"
+ rss_army_balanced_doctrine_desc:0 "The army balances infantry and armour, giving smaller but broader bonuses to both branches."
+
+ rss_balanced_grand_battleplan_idea:0 "Balanced Battleplan Doctrine"
+ rss_balanced_grand_battleplan_idea_desc:0 "The balanced army adopts Grand Battleplan, improving planning speed, defence and organization."
+
+ rss_navy_expansion_idea:0 "Expanded Red Fleet"
+ rss_navy_expansion_idea_desc:0 "New dockyards and a larger naval programme increase dockyard output and shipbuilding capacity."
+
+ rss_navy_large_fleet_idea:0 "Large Fleet Programme"
+ rss_navy_large_fleet_idea_desc:0 "The Red Fleet is built around capital ships, strengthening battleships and their screens while increasing dockyard output."
+
+ rss_navy_battleship_doctrine_idea:0 "Battleship Doctrine"
+ rss_navy_battleship_doctrine_idea_desc:0 "Battleship Supremacy strengthens capital ship attack and defence as well as anti-aircraft fire."
+
+ rss_navy_carrier_doctrine_idea:0 "Carrier Doctrine"
+ rss_navy_carrier_doctrine_idea_desc:0 "Carrier Warfare strengthens carrier air attack and agility and improves naval organization."
+
+ rss_navy_submarines_idea:0 "Submarine Fleet Programme"
+ rss_navy_submarines_idea_desc:0 "The Red Fleet invests in submarines, improving submarine attack and defence and convoy raiding."
+
+ rss_submarine_warfare:0 "Submarine Warfare Doctrine"
+ rss_submarine_warfare_desc:0 "Coordinated wolfpack tactics improve submarine attack, defence, convoy raiding and torpedo penetration."
+
+ rss_air_force_doctrine:0 "Red Air Fleet Doctrine"
+ rss_air_force_doctrine_desc:0 "A general air doctrine improves aircraft attack, defence and agility, preparing the air force for later expansion."
+
+ rss_air_superiority_idea:0 "Air Superiority Doctrine"
+ rss_air_superiority_idea_desc:0 "The air force trains to win control of the skies, improving air attack, agility and air superiority efficiency."
+
+ rss_arctic_solidarity:0 "Arctic Solidarity"
+ rss_arctic_solidarity_desc:0 "Ties with the peoples of the frozen south bring stability, political strength and a measure of war support."
+
+ ####################################################################
+ ## EVENTS
+ ####################################################################
+
+ rss.0.t:0 "The Northern Revolution"
+ rss.0.d:0 "The old regime is gone, and Stalliongrad stands alone among the great powers as a socialist republic. The famine still grips our cities and our industry is backward, but the party is alive with debate over how to build the future. Four figures command the loyalty of the cadres: Altidiya Revoltsova, Vasiliy Wheatin, Sinister Serov and Dark Wing. Each offers a different road for the Revolution."
+ rss.0.a:0 "The Revolution will find a way."
+
+ rss.1.t:0 "The Palace Project"
+ rss.1.d:0 "Across the river, the site chosen for the Palace of the Soviets lies empty. Many in the party argue that a monument of such scale is an extravagance while the people go hungry. Others insist that the Palace will inspire the nation and prove to the world that Stalliongrad is a great power. The debate will not be settled in the Politburo alone."
+ rss.1.a:0 "We will decide when the time is right."
+
+ rss.2.t:0 "The Palace is Approved"
+ rss.2.d:0 "The Supreme Soviet has approved the construction of the Palace of the Soviets. A massive shared complex will be cleared in the capital and the first works will begin at once. The Palace will be built in stages, each demanding resources, labour and political will."
+ rss.2.a:0 "Let the foundations be laid."
+
+ rss.30.t:0 "The Palace of the Soviets Stands"
+ rss.30.d:0 "After years of labour, the Palace of the Soviets has been completed. Its radiant spire rises over Stalliongrad as a symbol of the workers' state, and within its halls the Supreme Soviet and the people's assemblies will govern the republic. The whole nation celebrates, and the prestige of the government has never been higher."
+ rss.30.a:0 "A monument to the Revolution."
+
+ rss.3.t:0 "The Party Line Opens"
+ rss.3.d:0 "With the old quarrels set aside, the party has opened a formal debate on the future of the Revolution. Cadres across the country are organising around four competing lines: Socialism in One Country, the Cultural Revolution, Permanent Revolution, and a Pact with the Sun. When the Party Congress is convened, the line with the strongest support will carry the day."
+ rss.3.a:0 "Let the debate begin."
+
+ rss.10.t:0 "The Party Congress"
+ rss.10.d:0 "Delegates from every province have gathered in Stalliongrad for the Party Congress. The four lines have spent months organising, debating and campaigning, and the composition of the Congress will determine which road the republic takes."
+ rss.10.vasya:0 "The Congress chooses Vasiliy Wheatin."
+ rss.10.altidiya:0 "The Congress chooses Altidiya Revoltsova."
+ rss.10.sinister:0 "The Congress chooses Sinister Serov."
+ rss.10.darkwing:0 "The Congress chooses Dark Wing."
+
+ rss.20.t:0 "General Secretary Vasiliy Wheatin"
+ rss.20.d:0 "The Congress has spoken: Vasiliy Wheatin will lead the party and the state. A practical pony of industry and planning, he calls for Socialism in One Country, the consolidation of the revolution at home and the building of a mighty industrial base before any adventures abroad."
+ rss.20.a:0 "Long live General Secretary Vasiliy!"
+
+ rss.21.t:0 "General Secretary Altidiya Revoltsova"
+ rss.21.d:0 "The Congress has confirmed Altidiya Revoltsova as General Secretary. She calls for a great Cultural Revolution to transform the hearts and minds of the people, and for the party to open its ranks to a new generation of revolutionaries."
+ rss.21.a:0 "Long live General Secretary Altidiya!"
+
+ rss.22.t:0 "General Secretary Sinister Serov"
+ rss.22.d:0 "The Congress has chosen Sinister Serov. A ruthless and ambitious revolutionary, he declares that the Revolution must be permanent and international, and that Stalliongrad will not rest until the old order is swept from the world."
+ rss.22.a:0 "Long live General Secretary Sinister!"
+
+ rss.23.t:0 "General Secretary Dark Wing"
+ rss.23.d:0 "The Congress has chosen Dark Wing. He argues that Stalliongrad cannot build socialism alone in a hostile world, and proposes a pact with Princess Celestia to secure peace, trade and aid for the republic."
+ rss.23.a:0 "Long live General Secretary Dark Wing!"
+
+ rss.40.t:0 "Gosplan is Founded"
+ rss.40.d:0 "The State Planning Commission, Gosplan, has been established under Vasiliy's direction. Its economists and engineers have drawn up the first Five-Year Plan, setting targets for steel, coal, electricity, agriculture and transport. The fate of the whole economy now rests on meeting them."
+ rss.40.a:0 "Forward with the Five-Year Plan!"
+
+ rss.41.t:0 "The Five-Year Plan Fulfilled"
+ rss.41.d:0 "Against every prediction of the doubters, the targets of the first Five-Year Plan have been met. New factories, power stations and railways stand across the republic as proof of what the workers can achieve when they are organised."
+ rss.41.a:0 "The plan has triumphed!"
+
+ rss.70.t:0 "The Nova Griffonian Civil War"
+ rss.70.d:0 "The civil war in Nova Griffonia has reached a critical stage. The socialist republicans are nearing collapse against the Junta. If we act now, Stalliongrad can still change the outcome, but the price and the decision rest with us."
+ rss.70.claimed:0 "Annex our claimed land, puppet the republicans and join the war!"
+ rss.70.no_claim_join:0 "We claim no land, but we will join the war to save the republicans."
+ rss.70.decline:0 "Nova Griffonia is not worth the blood of Stalliongrad's workers."
+
+ rss.60.t:0 "The Famine is Over"
+ rss.60.d:0 "The last ration cards have been withdrawn. Bread is plentiful, the markets are full and the terrible famine that once seemed eternal has finally been defeated. Across Stalliongrad, ponies celebrate the return of hope."
+ rss.60.a:0 "Never again."
+

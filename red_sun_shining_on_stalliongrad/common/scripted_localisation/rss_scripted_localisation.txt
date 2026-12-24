@@ -1,0 +1,156 @@
+# Red Sun Shining on Stalliongrad - dynamic localisation for the Party Line.
+defined_text = {
+	name = RSSPartyLineStatusLoc
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_vasya value = 40 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_altidiya value = 40 compare = less_than }
+				check_variable = { var = rss_support_sinister value = 40 compare = less_than }
+				check_variable = { var = rss_support_darkwing value = 40 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_vasya_dominant
+	}
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_altidiya value = 40 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_vasya value = 40 compare = less_than }
+				check_variable = { var = rss_support_sinister value = 40 compare = less_than }
+				check_variable = { var = rss_support_darkwing value = 40 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_altidiya_dominant
+	}
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_sinister value = 40 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_vasya value = 40 compare = less_than }
+				check_variable = { var = rss_support_altidiya value = 40 compare = less_than }
+				check_variable = { var = rss_support_darkwing value = 40 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_sinister_dominant
+	}
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_darkwing value = 40 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_vasya value = 40 compare = less_than }
+				check_variable = { var = rss_support_altidiya value = 40 compare = less_than }
+				check_variable = { var = rss_support_sinister value = 40 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_darkwing_dominant
+	}
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_vasya value = 30 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_altidiya value = 30 compare = less_than }
+				check_variable = { var = rss_support_sinister value = 30 compare = less_than }
+				check_variable = { var = rss_support_darkwing value = 30 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_vasya_leading
+	}
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_altidiya value = 30 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_vasya value = 30 compare = less_than }
+				check_variable = { var = rss_support_sinister value = 30 compare = less_than }
+				check_variable = { var = rss_support_darkwing value = 30 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_altidiya_leading
+	}
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_sinister value = 30 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_vasya value = 30 compare = less_than }
+				check_variable = { var = rss_support_altidiya value = 30 compare = less_than }
+				check_variable = { var = rss_support_darkwing value = 30 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_sinister_leading
+	}
+	text = {
+		trigger = {
+			AND = {
+				check_variable = { var = rss_support_darkwing value = 30 compare = greater_than_or_equals }
+				check_variable = { var = rss_support_vasya value = 30 compare = less_than }
+				check_variable = { var = rss_support_altidiya value = 30 compare = less_than }
+				check_variable = { var = rss_support_sinister value = 30 compare = less_than }
+			}
+		}
+		localization_key = RSS_party_line_darkwing_leading
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = RSS_party_line_deadlock
+	}
+}
+
+defined_text = {
+	name = RSSPartyLineCommitmentLoc
+	text = {
+		trigger = {
+			has_country_flag = rss_path_vasya
+		}
+		localization_key = RSS_party_line_congress_vasya
+	}
+	text = {
+		trigger = {
+			has_country_flag = rss_path_altidiya
+		}
+		localization_key = RSS_party_line_congress_altidiya
+	}
+	text = {
+		trigger = {
+			has_country_flag = rss_path_sinister
+		}
+		localization_key = RSS_party_line_congress_sinister
+	}
+	text = {
+		trigger = {
+			has_country_flag = rss_path_darkwing
+		}
+		localization_key = RSS_party_line_congress_darkwing
+	}
+	text = {
+		trigger = {
+			has_country_flag = rss_committed_vasya
+		}
+		localization_key = RSS_party_line_committed_vasya
+	}
+	text = {
+		trigger = {
+			has_country_flag = rss_committed_altidiya
+		}
+		localization_key = RSS_party_line_committed_altidiya
+	}
+	text = {
+		trigger = {
+			has_country_flag = rss_committed_sinister
+		}
+		localization_key = RSS_party_line_committed_sinister
+	}
+	text = {
+		trigger = {
+			has_country_flag = rss_committed_darkwing
+		}
+		localization_key = RSS_party_line_committed_darkwing
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = RSS_party_line_uncommitted
+	}
+}

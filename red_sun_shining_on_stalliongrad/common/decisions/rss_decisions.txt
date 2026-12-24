@@ -1,0 +1,696 @@
+# Red Sun Shining on Stalliongrad - new decisions:
+#  - The Party Line: campaign for one of the four lines before the Party Congress
+#  - Famine relief: advance EaW's severe_famine chain towards removal
+#  - Gosplan: five-year plan projects
+
+rss_party_line_category = {
+	# --- Campaigning before the Party Congress (20-day cooldown) ---
+	rss_campaign_vasya = {
+		icon = vasily_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_campaign_vasya"
+			rss_party_line_shift_vasya = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+	rss_campaign_altidiya = {
+		icon = red_star
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_campaign_altidiya"
+			rss_party_line_shift_altidiya = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+	rss_campaign_sinister = {
+		icon = sinister_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_campaign_sinister"
+			rss_party_line_shift_sinister = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+	rss_campaign_darkwing = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_campaign_darkwing"
+			rss_party_line_shift_darkwing = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+
+	# --- Permanent commitment to a single line ---
+	rss_commit_vasya = {
+		icon = vasily_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_commit_vasya"
+			set_country_flag = rss_committed_vasya
+			rss_party_line_commit_vasya = yes
+			custom_effect_tooltip = rss_party_line_commit_tt
+		}
+	}
+	rss_commit_altidiya = {
+		icon = red_star
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_commit_altidiya"
+			set_country_flag = rss_committed_altidiya
+			rss_party_line_commit_altidiya = yes
+			custom_effect_tooltip = rss_party_line_commit_tt
+		}
+	}
+	rss_commit_sinister = {
+		icon = sinister_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_commit_sinister"
+			set_country_flag = rss_committed_sinister
+			rss_party_line_commit_sinister = yes
+			custom_effect_tooltip = rss_party_line_commit_tt
+		}
+	}
+	rss_commit_darkwing = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_party_line_open
+			NOT = { has_country_flag = rss_congress_held }
+			NOT = { has_country_flag = rss_committed_vasya }
+			NOT = { has_country_flag = rss_committed_altidiya }
+			NOT = { has_country_flag = rss_committed_sinister }
+			NOT = { has_country_flag = rss_committed_darkwing }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_commit_darkwing"
+			set_country_flag = rss_committed_darkwing
+			rss_party_line_commit_darkwing = yes
+			custom_effect_tooltip = rss_party_line_commit_tt
+		}
+	}
+
+	# --- Post-election: the SKVD and dealing with defeated candidates ---
+	rss_skvd_empower = {
+		icon = generic_political_address
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_idea = stg_secret_police }
+		}
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 25
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_skvd_empower"
+			add_ideas = stg_secret_police
+		}
+	}
+	rss_convict_vasya = {
+		icon = generic_political_address
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_opposition_vasya_resolved }
+		}
+		available = {
+			has_political_power > 49
+			has_idea = stg_secret_police
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		modifier = {
+			stability_weekly = -0.001
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_convict_vasya"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_convict_vasya"
+			set_country_flag = rss_opposition_vasya_resolved
+			set_variable = { var = rss_support_vasya value = 0 }
+			add_stability = 0.04
+			add_war_support = 0.03
+			rss_check_opposition_resolved = yes
+		}
+	}
+	rss_marginalize_vasya = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_vasya }
+			NOT = { has_country_flag = rss_opposition_vasya_resolved }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_marginalize_vasya"
+			set_country_flag = rss_opposition_vasya_resolved
+			set_variable = { var = rss_support_vasya value = 0 }
+			add_stability = 0.02
+			rss_check_opposition_resolved = yes
+		}
+	}
+	rss_convict_altidiya = {
+		icon = generic_political_address
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_opposition_altidiya_resolved }
+		}
+		available = {
+			has_political_power > 49
+			has_idea = stg_secret_police
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		modifier = {
+			stability_weekly = -0.001
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_convict_altidiya"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_convict_altidiya"
+			set_country_flag = rss_opposition_altidiya_resolved
+			set_variable = { var = rss_support_altidiya value = 0 }
+			add_stability = 0.04
+			add_war_support = 0.03
+			rss_check_opposition_resolved = yes
+		}
+	}
+	rss_marginalize_altidiya = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_opposition_altidiya_resolved }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_marginalize_altidiya"
+			set_country_flag = rss_opposition_altidiya_resolved
+			set_variable = { var = rss_support_altidiya value = 0 }
+			add_stability = 0.02
+			rss_check_opposition_resolved = yes
+		}
+	}
+	rss_convict_sinister = {
+		icon = generic_political_address
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_opposition_sinister_resolved }
+		}
+		available = {
+			has_political_power > 49
+			has_idea = stg_secret_police
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		modifier = {
+			stability_weekly = -0.001
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_convict_sinister"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_convict_sinister"
+			set_country_flag = rss_opposition_sinister_resolved
+			set_variable = { var = rss_support_sinister value = 0 }
+			add_stability = 0.04
+			add_war_support = 0.03
+			rss_check_opposition_resolved = yes
+		}
+	}
+	rss_marginalize_sinister = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_opposition_sinister_resolved }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_marginalize_sinister"
+			set_country_flag = rss_opposition_sinister_resolved
+			set_variable = { var = rss_support_sinister value = 0 }
+			add_stability = 0.02
+			rss_check_opposition_resolved = yes
+		}
+	}
+	rss_convict_darkwing = {
+		icon = generic_political_address
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_darkwing }
+			NOT = { has_country_flag = rss_opposition_darkwing_resolved }
+		}
+		available = {
+			has_political_power > 49
+			has_idea = stg_secret_police
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		modifier = {
+			stability_weekly = -0.001
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_convict_darkwing"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_convict_darkwing"
+			set_country_flag = rss_opposition_darkwing_resolved
+			set_variable = { var = rss_support_darkwing value = 0 }
+			add_stability = 0.04
+			add_war_support = 0.03
+			rss_check_opposition_resolved = yes
+		}
+	}
+	rss_marginalize_darkwing = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_congress_held
+			NOT = { has_country_flag = rss_path_darkwing }
+			NOT = { has_country_flag = rss_opposition_darkwing_resolved }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_marginalize_darkwing"
+			set_country_flag = rss_opposition_darkwing_resolved
+			set_variable = { var = rss_support_darkwing value = 0 }
+			add_stability = 0.02
+			rss_check_opposition_resolved = yes
+		}
+	}
+}
+
+rss_famine_relief_category = {
+	rss_famine_rationing = {
+		icon = red_star
+		visible = {
+			original_tag = STG
+			has_food_shortages_STG = yes
+		}
+		available = {
+			has_political_power > 39
+		}
+		cost = 40
+		days_remove = 60
+		modifier = {
+			stability_weekly = -0.001
+		}
+		ai_will_do = {
+			factor = 25
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_famine_rationing"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_famine_rationing"
+			rss_famine_advance = yes
+		}
+	}
+	rss_famine_foreign_aid = {
+		icon = celestia
+		visible = {
+			original_tag = STG
+			has_food_shortages_STG = yes
+		}
+		available = {
+			has_political_power > 74
+			country_exists = EQS
+			NOT = { has_war_with = EQS }
+		}
+		cost = 75
+		days_remove = 100
+		modifier = {
+			political_power_gain = -0.15
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_famine_foreign_aid"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_famine_foreign_aid"
+			rss_famine_advance = yes
+			add_stability = 0.02
+		}
+	}
+	rss_famine_requisitions = {
+		icon = generic_factory
+		visible = {
+			original_tag = STG
+			has_food_shortages_STG = yes
+		}
+		available = {
+			has_political_power > 29
+		}
+		cost = 30
+		days_remove = 45
+		modifier = {
+			stability_weekly = -0.003
+			consumer_goods_factor = 0.03
+		}
+		ai_will_do = {
+			factor = 40
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_famine_requisitions"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_famine_requisitions"
+			rss_famine_advance = yes
+		}
+	}
+}
+
+rss_griffon_intervention_category = {
+	rss_intervene_nova = {
+		icon = generic_political_address
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_griffon_colony
+			has_global_flag = GRF_civil_war_begun
+			NOT = { has_country_flag = rss_nova_intervention_resolved }
+			NOT = { has_country_flag = rss_nova_intervention_event_fired }
+			GRA = {
+				exists = yes
+				has_capitulated = no
+				surrender_progress > 0.5
+			}
+			GRB = {
+				exists = yes
+			}
+			NOT = { has_war_with = GRB }
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 80
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_intervene_nova"
+			hidden_effect = {
+				set_country_flag = rss_nova_intervention_event_fired
+			}
+			country_event = { id = rss.70 days = 1 }
+		}
+	}
+}
+
+rss_gosplan_category = {
+	rss_plan_heavy_industry = {
+		icon = generic_industry
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_gosplan_open
+			NOT = { has_country_flag = rss_plan_completed }
+		}
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		days_remove = 90
+		fire_only_once = yes
+		modifier = {
+			industrial_capacity_factory = 0.05
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_plan_heavy_industry"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_plan_heavy_industry"
+			rss_plan_add_progress = yes
+			153 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	rss_plan_agriculture = {
+		icon = generic_construction
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_gosplan_open
+			NOT = { has_country_flag = rss_plan_completed }
+		}
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		days_remove = 90
+		fire_only_once = yes
+		modifier = {
+			consumer_goods_factor = -0.05
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_plan_agriculture"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_plan_agriculture"
+			rss_plan_add_progress = yes
+			rss_famine_advance = yes
+			161 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	rss_plan_infrastructure = {
+		icon = generic_research
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_gosplan_open
+			NOT = { has_country_flag = rss_plan_completed }
+		}
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		days_remove = 90
+		fire_only_once = yes
+		modifier = {
+			production_speed_buildings_factor = 0.1
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_plan_infrastructure"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision remove rss_plan_infrastructure"
+			rss_plan_add_progress = yes
+			225 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			233 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+}

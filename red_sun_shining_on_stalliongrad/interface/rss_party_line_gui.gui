@@ -1,0 +1,84 @@
+# Red Sun Shining on Stalliongrad - Party Line support analysis panel.
+guiTypes = {
+	containerWindowType = {
+		name = "rss_party_line_panel"
+		size = { width = 100%% height = 225 }
+
+		instantTextBoxType = {
+			name = "rss_panel_title"
+			position = { x = 5 y = 6 }
+			text = "RSS_party_line_panel_title"
+			font = "hoi_24header"
+			maxwidth = 490
+			maxheight = 30
+			format = center
+		}
+
+		instantTextBoxType = {
+			name = "rss_support_vasya_text"
+			position = { x = 16 y = 40 }
+			text = "RSS_party_line_vasya_support"
+			font = "hoi_18mbs"
+			maxwidth = 235
+			maxheight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "rss_support_altidiya_text"
+			position = { x = 16 y = 66 }
+			text = "RSS_party_line_altidiya_support"
+			font = "hoi_18mbs"
+			maxwidth = 235
+			maxheight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "rss_support_sinister_text"
+			position = { x = 265 y = 40 }
+			text = "RSS_party_line_sinister_support"
+			font = "hoi_18mbs"
+			maxwidth = 235
+			maxheight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "rss_support_darkwing_text"
+			position = { x = 265 y = 66 }
+			text = "RSS_party_line_darkwing_support"
+			font = "hoi_18mbs"
+			maxwidth = 235
+			maxheight = 24
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "rss_status_text"
+			position = { x = 5 y = 98 }
+			text = "[RSSPartyLineStatusLoc]"
+			font = "hoi_18mbs"
+			maxwidth = 490
+			maxheight = 44
+			format = center
+		}
+
+		instantTextBoxType = {
+			name = "rss_threshold_text"
+			position = { x = 5 y = 142 }
+			text = "RSS_party_line_threshold"
+			font = "hoi_16mbs"
+			maxwidth = 490
+			maxheight = 24
+			format = center
+		}
+
+		instantTextBoxType = {
+			name = "rss_commitment_text"
+			position = { x = 5 y = 172 }
+			text = "[RSSPartyLineCommitmentLoc]"
+			font = "hoi_18mbs"
+			maxwidth = 490
+			maxheight = 44
+			format = center
+		}
+	}
+}

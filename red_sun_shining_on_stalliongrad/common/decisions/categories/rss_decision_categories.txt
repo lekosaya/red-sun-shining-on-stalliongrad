@@ -1,0 +1,55 @@
+# Red Sun Shining on Stalliongrad - new decision categories.
+rss_party_line_category = {
+	allowed = {
+		original_tag = STG
+	}
+	visible = {
+		has_country_flag = rss_party_line_open
+	}
+	icon = hammer_and_horseshoe
+	priority = {
+		base = 90
+	}
+	scripted_gui = rss_party_line_gui
+	visible_when_empty = yes
+}
+rss_famine_relief_category = {
+	allowed = {
+		original_tag = STG
+	}
+	icon = hammer_and_horseshoe
+	priority = {
+		base = 95
+	}
+}
+rss_gosplan_category = {
+	allowed = {
+		original_tag = STG
+	}
+	icon = hammer_and_horseshoe
+	priority = {
+		base = 85
+	}
+}
+rss_griffon_intervention_category = {
+	allowed = {
+		original_tag = STG
+	}
+	visible = {
+		has_country_flag = rss_griffon_colony
+		has_global_flag = GRF_civil_war_begun
+		NOT = { has_country_flag = rss_nova_intervention_resolved }
+		NOT = { has_country_flag = rss_nova_intervention_event_fired }
+		GRA = {
+			exists = yes
+			has_capitulated = no
+			surrender_progress > 0.5
+		}
+		GRB = { exists = yes }
+		NOT = { has_war_with = GRB }
+	}
+	icon = hammer_and_horseshoe
+	priority = {
+		base = 88
+	}
+}
