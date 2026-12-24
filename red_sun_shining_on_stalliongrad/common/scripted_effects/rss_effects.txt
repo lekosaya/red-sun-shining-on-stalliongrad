@@ -181,3 +181,39 @@ rss_plan_add_progress = {
 		country_event = { id = rss.41 days = 1 }
 	}
 }
+
+# --- THE PARTY LINE: rival candidates campaign via timed events ---------------
+rss_party_line_rival_campaign = {
+	if = {
+		limit = { has_country_flag = rss_committed_vasya }
+		random_list = {
+			33 = { country_event = { id = rss.81 days = 1 } }
+			33 = { country_event = { id = rss.82 days = 1 } }
+			34 = { country_event = { id = rss.83 days = 1 } }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = rss_committed_altidiya }
+		random_list = {
+			33 = { country_event = { id = rss.80 days = 1 } }
+			33 = { country_event = { id = rss.82 days = 1 } }
+			34 = { country_event = { id = rss.83 days = 1 } }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = rss_committed_sinister }
+		random_list = {
+			33 = { country_event = { id = rss.80 days = 1 } }
+			33 = { country_event = { id = rss.81 days = 1 } }
+			34 = { country_event = { id = rss.83 days = 1 } }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = rss_committed_darkwing }
+		random_list = {
+			33 = { country_event = { id = rss.80 days = 1 } }
+			33 = { country_event = { id = rss.81 days = 1 } }
+			34 = { country_event = { id = rss.82 days = 1 } }
+		}
+	}
+}

@@ -54,10 +54,10 @@ STG_historical = {
 		steel_production
 		STG_aluminum
 		Improve_logistics
+		new_radar_technologies
 		peterhoof_academy
 		konzan_research_facility
 		complete_electrification
-		new_radar_technologies
 		technological_revolution
 		rocket_technology
 		nuclear_research_f

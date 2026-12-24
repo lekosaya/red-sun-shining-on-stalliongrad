@@ -24,13 +24,15 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
   Vasiliy Wheatin (Socialism in One Country), Sinister Serov (Permanent
   Revolution) and Dark Wing (Pact with the Sun). EaW's event that killed off
   Altidiya after three years is no longer fired.
-- **The Party Line.** Campaign decisions have a **20-day cooldown** and shift
-  support between the four lines. The Party Line decision tab embeds a **custom
-  support-analysis panel** showing every candidate's percentage, the current
-  balance, the 25% Congress threshold and your commitment status. A permanent
-  **Commit** decision locks you to one candidate; the Congress event then
-  respects that commitment. After the Congress, you can **Empower the SKVD** and
-  either **convict** (using the SKVD) or **marginalize** each defeated rival;
+- **The Party Line.** You must first **choose one party line** with a Commit
+  decision; that unlocks only that line's campaign decision. Campaign decisions
+  have a **20-day cooldown** and shift support between the four lines. The Party
+  Line decision tab embeds a **custom support-analysis panel** showing every
+  candidate's percentage, the current balance, the 25% Congress threshold and
+  your chosen-line status. While you campaign before the Congress, **timed
+  events** let the other candidates build support of their own. The Congress
+  event respects your choice. After the Congress, you can **Empower the SKVD**
+  and either **convict** (using the SKVD) or **marginalize** each defeated rival;
   resolving all three opposition leaders grants the **Party United** spirit.
 - **The Palace of the Soviets.** The old Palace construction chain is kept and
   integrated into the new tree. The two weak Palace sub-focuses were removed.
@@ -45,11 +47,13 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
   Food Problem" / "Bread and Boots" content unlocks.
 - **Two Vasiliy industrial paths.** Heavy industrialization boosts factory
   output and construction but lowers stability and political power gain; its
-  military industry subtree converts civilian factories into many military
-  factories and dockyards, and the final heavy-industry focus restores and
-  improves stability and political power gain. Agrarian reform gives stability
-  and political power gain, more civilian factories, and only a small military
-  industry, but a weaker overall industrial base.
+  military industry converts civilian factories into many military factories
+  and dockyards, and the final heavy-industry focus restores and improves
+  stability and political power gain. Agrarian reform gives stability and
+  political power gain, more civilian factories, and only a small military
+  industry, but a weaker overall industrial base. The industry tree is laid out
+  as three side-by-side branches (heavy industry, military industry and
+  agrarian reform) so no connector has to run through another path.
 - **New military tree.** Ground forces split into Infantry (infantry/artillery
   buffs, higher experience loss; Mass Assault or Superior Firepower), Tanks
   (tank production cost, armour attack/defence, lower supply usage; Mobile
@@ -57,8 +61,9 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
   Battleplan only). The navy splits into a large-fleet path (Battleship or
   Carrier doctrine) and a submarine path, with dockyards and dockyard output.
   The air force branch provides general air buffs for future expansion.
-- **Nova Griffonia.** The Nova Griffonian interaction focus only unlocks when
-  the Nova Griffonian civil war begins. Once the socialist republicans fall
+- **Nova Griffonia.** The Nova Griffonian interaction focus takes only one
+  week and only unlocks when the Nova Griffonian civil war begins. Once the
+  socialist republicans fall
   below 50% capitulation progress, a decision event lets Stalliongrad:
   - annex any land it previously claimed, puppet the socialist republicans and
     join the war against the Junta if it claimed land;
@@ -92,11 +97,13 @@ The submod is not on the Steam Workshop; install it as a local mod.
 
 ### Focus tree (`common/national_focus/STG.txt`)
 
-111 focuses, tree `id = stalliongrad`, laid out as a compact horizontal band:
-Vasiliy's economy on the left, the shared military tree in the centre, the
-candidate political paths on the right, and shared foreign policy below.
-`allow_branch` hides the unchosen candidate paths once the Party Congress picks a
-leader, hides the unchosen industrial path once heavy/agrarian is chosen, and
+111 focuses, tree `id = stalliongrad`, centred on Vasiliy's economy and
+research: Altidiya's path is on the left, education and research sit between
+her and Vasiliy, Sinister and Dark Wing are on the right, foreign policy is
+below them, and the new military tree is detached into three separate army,
+navy and air sections underneath. `allow_branch` hides the unchosen candidate
+paths once the Party Congress picks a leader (with an immediate focus-tree
+refresh), hides the unchosen industrial path once heavy/agrarian is chosen, and
 keeps the tree uncluttered.
 
 - **Opening:** The Palace of the Soviets, Party Line, Party Congress, Pioneer
@@ -104,12 +111,14 @@ keeps the tree uncluttered.
 - **Party Congress:** four mutually exclusive leader focuses gated by the
   Party Congress outcome.
 - **Vasiliy Wheatin:** Five-Year Plan and Gosplan; Manifesto of Materialism;
-  research/industry focuses; mutual choice between **Heavy Industrialization**
-  (with its military industry subtree) and **Agrarian Reform** (collectivisation,
-  tractor stations, granaries, abundance, rural defence industry); steel, oil,
-  aluminium, synthetic fuel, electrification and northern infrastructure; food
-  problem and consumer goods; rocketry and nuclear research; the full foreign
-  policy branch.
+  a sequential research chain (radar, Peterhoof Academy, Konzan Research
+  Facility, electrification, Technological Revolution, rocketry, nuclear
+  research); three side-by-side industry branches — **Heavy Industrialization**
+  (steel, oil, aluminium, synthetic fuel and northern infrastructure),
+  **Military Industry** (heavy or agrarian defence works depending on the path
+  chosen) and **Agrarian Reform** (collectivisation, tractor stations, granaries,
+  abundance and rural defence workshops); food problem and consumer goods; the
+  full foreign policy branch.
 - **New army tree:** army reorganization, then Infantry / Tanks / Balanced
   branches with their doctrine sub-options and military factory rewards.
 - **New navy tree:** naval expansion, large fleet (Battleship or Carrier) vs
@@ -135,9 +144,10 @@ keeps the tree uncluttered.
 - `common/decisions/categories/rss_decision_categories.txt` — four categories.
 - `common/ideas/zzz_RSS_ideas.txt` — 47 new national spirits (palace, party,
   paths, army, navy, air, foreign policy).
-- `events/rss_events.txt` — 14 events in namespace `rss`: intro, Palace,
+- `events/rss_events.txt` — 18 events in namespace `rss`: intro, Palace,
   Party Congress, leader ascension, Gosplan, Nova Griffonia intervention
-  (`rss.70`) and famine-over.
+  (`rss.70`), famine-over and the four monthly rival-campaign events
+  (`rss.80`-`rss.83`).
 - `common/decisions/STG_decisions.txt` — shadow of EaW's Stalliongrad decisions
   with the Palace final decision wired to `rss.30` and a stale `purge` focus
   reference replaced with `rss_party_congress`.

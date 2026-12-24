@@ -147,6 +147,7 @@ country_event = {
 		}
 		set_country_flag = rss_path_vasya
 		set_country_flag = rss_congress_held
+		mark_focus_tree_layout_dirty = yes
 		add_political_power = 50
 		ai_chance = { factor = 100 }
 	}
@@ -163,6 +164,7 @@ country_event = {
 		}
 		set_country_flag = rss_path_altidiya
 		set_country_flag = rss_congress_held
+		mark_focus_tree_layout_dirty = yes
 		add_political_power = 50
 		ai_chance = { factor = 100 }
 	}
@@ -179,6 +181,7 @@ country_event = {
 		}
 		set_country_flag = rss_path_sinister
 		set_country_flag = rss_congress_held
+		mark_focus_tree_layout_dirty = yes
 		add_political_power = 50
 		ai_chance = { factor = 100 }
 	}
@@ -195,6 +198,7 @@ country_event = {
 		}
 		set_country_flag = rss_path_darkwing
 		set_country_flag = rss_congress_held
+		mark_focus_tree_layout_dirty = yes
 		add_political_power = 50
 		ai_chance = { factor = 100 }
 	}
@@ -214,6 +218,7 @@ country_event = { ## Vasiliy Wheatin
 	option = {
 		name = rss.20.a
 		add_political_power = 50
+		mark_focus_tree_layout_dirty = yes
 		hidden_effect = {
 			set_country_flag = vasya_elected
 			retire_country_leader = yes
@@ -236,6 +241,7 @@ country_event = { ## Altidiya Revoltsova
 		name = rss.21.a
 		add_political_power = 50
 		add_stability = 0.03
+		mark_focus_tree_layout_dirty = yes
 		hidden_effect = {
 			set_country_flag = rss_leader_altidiya
 		}
@@ -252,6 +258,7 @@ country_event = { ## Sinister Serov
 	option = {
 		name = rss.22.a
 		add_political_power = 50
+		mark_focus_tree_layout_dirty = yes
 		hidden_effect = {
 			set_country_flag = sinister_elected
 			set_cosmetic_tag = STG_SIN
@@ -274,6 +281,7 @@ country_event = { ## Dark Wing
 	option = {
 		name = rss.23.a
 		add_political_power = 50
+		mark_focus_tree_layout_dirty = yes
 		hidden_effect = {
 			set_country_flag = darkwing_elected
 			retire_country_leader = yes
@@ -433,5 +441,61 @@ country_event = {
 		add_political_power = 75
 		add_stability = 0.06
 		add_war_support = 0.03
+	}
+}
+
+####################################################################
+## RIVAL PARTY LINE CAMPAIGNS (timed events after committing)
+####################################################################
+
+country_event = {
+	id = rss.80
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.80" }
+	title = rss.80.t
+	desc = rss.80.d
+	picture = GFX_event_vasya_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.80.a
+		rss_party_line_shift_vasya = yes
+	}
+}
+
+country_event = {
+	id = rss.81
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.81" }
+	title = rss.81.t
+	desc = rss.81.d
+	picture = GFX_event_altidiya_retires
+	is_triggered_only = yes
+	option = {
+		name = rss.81.a
+		rss_party_line_shift_altidiya = yes
+	}
+}
+
+country_event = {
+	id = rss.82
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.82" }
+	title = rss.82.t
+	desc = rss.82.d
+	picture = GFX_event_sinister_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.82.a
+		rss_party_line_shift_sinister = yes
+	}
+}
+
+country_event = {
+	id = rss.83
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.83" }
+	title = rss.83.t
+	desc = rss.83.d
+	picture = GFX_event_darkwing_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.83.a
+		rss_party_line_shift_darkwing = yes
 	}
 }

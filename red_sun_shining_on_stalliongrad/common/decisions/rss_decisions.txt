@@ -10,6 +10,7 @@ rss_party_line_category = {
 		visible = {
 			original_tag = STG
 			has_country_flag = rss_party_line_open
+			has_country_flag = rss_committed_vasya
 			NOT = { has_country_flag = rss_congress_held }
 			NOT = { has_country_flag = rss_committed_altidiya }
 			NOT = { has_country_flag = rss_committed_sinister }
@@ -34,6 +35,7 @@ rss_party_line_category = {
 		visible = {
 			original_tag = STG
 			has_country_flag = rss_party_line_open
+			has_country_flag = rss_committed_altidiya
 			NOT = { has_country_flag = rss_congress_held }
 			NOT = { has_country_flag = rss_committed_vasya }
 			NOT = { has_country_flag = rss_committed_sinister }
@@ -58,6 +60,7 @@ rss_party_line_category = {
 		visible = {
 			original_tag = STG
 			has_country_flag = rss_party_line_open
+			has_country_flag = rss_committed_sinister
 			NOT = { has_country_flag = rss_congress_held }
 			NOT = { has_country_flag = rss_committed_vasya }
 			NOT = { has_country_flag = rss_committed_altidiya }
@@ -82,6 +85,7 @@ rss_party_line_category = {
 		visible = {
 			original_tag = STG
 			has_country_flag = rss_party_line_open
+			has_country_flag = rss_committed_darkwing
 			NOT = { has_country_flag = rss_congress_held }
 			NOT = { has_country_flag = rss_committed_vasya }
 			NOT = { has_country_flag = rss_committed_altidiya }

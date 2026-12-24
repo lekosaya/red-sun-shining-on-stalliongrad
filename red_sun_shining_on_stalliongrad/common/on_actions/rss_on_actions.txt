@@ -12,6 +12,20 @@ on_actions = {
 				set_country_flag = rss_famine_over
 				country_event = { id = rss.60 days = 1 }
 			}
+			if = {
+				limit = {
+					original_tag = STG
+					has_country_flag = rss_party_line_open
+					NOT = { has_country_flag = rss_congress_held }
+					OR = {
+						has_country_flag = rss_committed_vasya
+						has_country_flag = rss_committed_altidiya
+						has_country_flag = rss_committed_sinister
+						has_country_flag = rss_committed_darkwing
+					}
+				}
+				rss_party_line_rival_campaign = yes
+			}
 		}
 	}
 }
