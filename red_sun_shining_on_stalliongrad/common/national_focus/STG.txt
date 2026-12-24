@@ -12,7 +12,7 @@ focus_tree = {
 			tag = STG
 		}
 	}
-	continuous_focus_position = { x = 1850 y = 1150 }
+	continuous_focus_position = { x = 5000 y = 100 }
 	default = no
 
 	####################################################################
@@ -218,11 +218,6 @@ focus_tree = {
 			has_government = communism
 			is_subject = no
 		}
-		mutually_exclusive = {
-			focus = rss_altidiya_leader
-			focus = sinister_leader
-			focus = darkwing_leader
-		}
 		x = 4
 		y = 3
 		ai_will_do = {
@@ -252,11 +247,6 @@ focus_tree = {
 			has_country_flag = rss_path_altidiya
 			has_government = communism
 			is_subject = no
-		}
-		mutually_exclusive = {
-			focus = vasya_leader
-			focus = sinister_leader
-			focus = darkwing_leader
 		}
 		x = 40
 		y = 3
@@ -288,11 +278,6 @@ focus_tree = {
 			has_government = communism
 			is_subject = no
 		}
-		mutually_exclusive = {
-			focus = vasya_leader
-			focus = rss_altidiya_leader
-			focus = darkwing_leader
-		}
 		x = 48
 		y = 3
 		ai_will_do = {
@@ -322,11 +307,6 @@ focus_tree = {
 			has_country_flag = rss_path_darkwing
 			has_government = communism
 			is_subject = no
-		}
-		mutually_exclusive = {
-			focus = vasya_leader
-			focus = rss_altidiya_leader
-			focus = sinister_leader
 		}
 		x = 56
 		y = 3
@@ -1835,9 +1815,6 @@ focus_tree = {
 		prerequisite = {
 			focus = rss_five_year_plan
 		}
-		mutually_exclusive = {
-			focus = rss_agrarian_reform
-		}
 		x = 8
 		y = 5
 		ai_will_do = {
@@ -1862,9 +1839,6 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = rss_five_year_plan
-		}
-		mutually_exclusive = {
-			focus = rss_heavy_industrialization
 		}
 		x = 12
 		y = 5
@@ -2858,12 +2832,12 @@ focus_tree = {
 		id = rss_army_infantry
 		icon = GFX_goal_generic_pony_soldier
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
 		prerequisite = {
 			focus = army_reorganization
-		}
-		mutually_exclusive = {
-			focus = rss_army_tanks
-			focus = rss_army_balanced
 		}
 		x = 16
 		y = 6
@@ -2871,6 +2845,7 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
+			set_country_flag = rss_army_infantry_path
 			log = "[GetDateText]: [Root.GetName]: Focus rss_army_infantry"
 			add_ideas = rss_army_infantry_doctrine
 			army_experience = 25
@@ -2890,6 +2865,10 @@ focus_tree = {
 		id = heavy_artillery_projects
 		icon = GFX_goal_generic_army_artillery
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
 		prerequisite = {
 			focus = rss_army_infantry
 		}
@@ -2920,11 +2899,13 @@ focus_tree = {
 		id = rss_infantry_mass_assault
 		icon = GFX_focus_generic_army_doctrines_2
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_superior_firepower }
+		}
 		prerequisite = {
 			focus = rss_army_infantry
-		}
-		mutually_exclusive = {
-			focus = rss_infantry_superior_firepower
 		}
 		x = 16
 		y = 8
@@ -2932,6 +2913,7 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
+			set_country_flag = rss_doctrine_mass_assault
 			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_mass_assault"
 			add_ideas = rss_infantry_mass_assault_idea
 			if = {
@@ -2948,11 +2930,13 @@ focus_tree = {
 		id = rss_infantry_superior_firepower
 		icon = GFX_goal_generic_army_artillery2
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mass_assault }
+		}
 		prerequisite = {
 			focus = rss_army_infantry
-		}
-		mutually_exclusive = {
-			focus = rss_infantry_mass_assault
 		}
 		x = 20
 		y = 8
@@ -2960,6 +2944,7 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
+			set_country_flag = rss_doctrine_superior_firepower
 			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_superior_firepower"
 			add_ideas = rss_infantry_superior_firepower_idea
 			if = {
@@ -2976,12 +2961,12 @@ focus_tree = {
 		id = rss_army_tanks
 		icon = GFX_goal_generic_army_tanks
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
 		prerequisite = {
 			focus = army_reorganization
-		}
-		mutually_exclusive = {
-			focus = rss_army_infantry
-			focus = rss_army_balanced
 		}
 		x = 24
 		y = 6
@@ -2989,6 +2974,7 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
+			set_country_flag = rss_army_tank_path
 			log = "[GetDateText]: [Root.GetName]: Focus rss_army_tanks"
 			add_ideas = rss_army_tank_doctrine
 			army_experience = 25
@@ -3008,6 +2994,10 @@ focus_tree = {
 		id = armor_of_revolution
 		icon = GFX_goal_stalliongrad_tractor
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
 		prerequisite = {
 			focus = rss_army_tanks
 		}
@@ -3071,6 +3061,10 @@ focus_tree = {
 		id = iron_curtain_project
 		icon = GFX_focus_generic_tank_production
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
 		prerequisite = {
 			focus = armor_of_revolution
 		}
@@ -3127,6 +3121,10 @@ focus_tree = {
 		id = total_motorization
 		icon = GFX_goal_generic_army_motorized
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
 		prerequisite = {
 			focus = rss_army_tanks
 		}
@@ -3156,11 +3154,13 @@ focus_tree = {
 		id = rss_tank_mobile_warfare
 		icon = GFX_focus_generic_army_tanks2
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_grand_battleplan }
+		}
 		prerequisite = {
 			focus = rss_army_tanks
-		}
-		mutually_exclusive = {
-			focus = rss_tank_grand_battleplan
 		}
 		x = 24
 		y = 9
@@ -3168,6 +3168,7 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
+			set_country_flag = rss_doctrine_mobile_warfare
 			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_mobile_warfare"
 			add_ideas = rss_tank_mobile_warfare_idea
 			if = {
@@ -3184,11 +3185,13 @@ focus_tree = {
 		id = rss_tank_grand_battleplan
 		icon = GFX_focus_generic_army_doctrines_2
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mobile_warfare }
+		}
 		prerequisite = {
 			focus = rss_army_tanks
-		}
-		mutually_exclusive = {
-			focus = rss_tank_mobile_warfare
 		}
 		x = 28
 		y = 9
@@ -3196,6 +3199,7 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
+			set_country_flag = rss_doctrine_grand_battleplan
 			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_grand_battleplan"
 			add_ideas = rss_tank_grand_battleplan_idea
 			if = {
@@ -3212,12 +3216,12 @@ focus_tree = {
 		id = rss_army_balanced
 		icon = GFX_goal_generic_military_equipment
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_tank_path }
+		}
 		prerequisite = {
 			focus = army_reorganization
-		}
-		mutually_exclusive = {
-			focus = rss_army_infantry
-			focus = rss_army_tanks
 		}
 		x = 32
 		y = 6
@@ -3225,6 +3229,7 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
+			set_country_flag = rss_army_balanced_path
 			log = "[GetDateText]: [Root.GetName]: Focus rss_army_balanced"
 			add_ideas = rss_army_balanced_doctrine
 			army_experience = 15
@@ -3244,6 +3249,10 @@ focus_tree = {
 		id = rss_balanced_grand_battleplan
 		icon = GFX_goal_EQS_ED_combined_arms_doctrine
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_tank_path }
+		}
 		prerequisite = {
 			focus = rss_army_balanced
 		}
@@ -3336,11 +3345,11 @@ focus_tree = {
 		id = rss_navy_large_fleet
 		icon = GFX_focus_generic_large_navy
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_navy_submarine_path }
+		}
 		prerequisite = {
 			focus = rss_navy_expansion
-		}
-		mutually_exclusive = {
-			focus = rss_navy_submarines
 		}
 		x = 16
 		y = 13
@@ -3348,6 +3357,7 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
+			set_country_flag = rss_navy_large_fleet_path
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_large_fleet"
 			add_ideas = rss_navy_large_fleet_idea
 			add_political_power = 25
@@ -3367,11 +3377,12 @@ focus_tree = {
 		id = rss_navy_battleship_doctrine
 		icon = GFX_focus_generic_navy_battleship2
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_navy_submarine_path }
+			NOT = { has_country_flag = rss_navy_carrier_path }
+		}
 		prerequisite = {
 			focus = rss_navy_large_fleet
-		}
-		mutually_exclusive = {
-			focus = rss_navy_carrier_doctrine
 		}
 		x = 16
 		y = 14
@@ -3379,6 +3390,7 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
+			set_country_flag = rss_navy_battleship_path
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_battleship_doctrine"
 			add_ideas = rss_navy_battleship_doctrine_idea
 			naval_capships_mastery_doctrine_50 = yes
@@ -3398,11 +3410,12 @@ focus_tree = {
 		id = rss_navy_carrier_doctrine
 		icon = GFX_goal_generic_navy_carrier
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_navy_submarine_path }
+			NOT = { has_country_flag = rss_navy_battleship_path }
+		}
 		prerequisite = {
 			focus = rss_navy_large_fleet
-		}
-		mutually_exclusive = {
-			focus = rss_navy_battleship_doctrine
 		}
 		x = 20
 		y = 14
@@ -3410,6 +3423,7 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
+			set_country_flag = rss_navy_carrier_path
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_carrier_doctrine"
 			add_ideas = rss_navy_carrier_doctrine_idea
 			naval_carrier_mastery_doctrine_50 = yes
@@ -3429,11 +3443,11 @@ focus_tree = {
 		id = rss_navy_submarines
 		icon = GFX_goal_generic_navy_submarine
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_navy_large_fleet_path }
+		}
 		prerequisite = {
 			focus = rss_navy_expansion
-		}
-		mutually_exclusive = {
-			focus = rss_navy_large_fleet
 		}
 		x = 24
 		y = 13
@@ -3441,6 +3455,7 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
+			set_country_flag = rss_navy_submarine_path
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_submarines"
 			add_ideas = rss_navy_submarines_idea
 			naval_subs_mastery_doctrine_50 = yes
@@ -3460,6 +3475,9 @@ focus_tree = {
 		id = rss_submarine_doctrine
 		icon = GFX_focus_generic_torpedo_production
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_navy_large_fleet_path }
+		}
 		prerequisite = {
 			focus = rss_navy_submarines
 		}
@@ -3615,3 +3633,4 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
 }
+
