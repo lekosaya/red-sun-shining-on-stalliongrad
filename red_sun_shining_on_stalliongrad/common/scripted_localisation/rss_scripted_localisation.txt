@@ -10,7 +10,7 @@ defined_text = {
 				check_variable = { var = rss_support_darkwing value = 40 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_vasya_dominant
+		localization_key = rss_party_line_vasya_dominant
 	}
 	text = {
 		trigger = {
@@ -21,7 +21,7 @@ defined_text = {
 				check_variable = { var = rss_support_darkwing value = 40 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_altidiya_dominant
+		localization_key = rss_party_line_altidiya_dominant
 	}
 	text = {
 		trigger = {
@@ -32,7 +32,7 @@ defined_text = {
 				check_variable = { var = rss_support_darkwing value = 40 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_sinister_dominant
+		localization_key = rss_party_line_sinister_dominant
 	}
 	text = {
 		trigger = {
@@ -43,7 +43,7 @@ defined_text = {
 				check_variable = { var = rss_support_sinister value = 40 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_darkwing_dominant
+		localization_key = rss_party_line_darkwing_dominant
 	}
 	text = {
 		trigger = {
@@ -54,7 +54,7 @@ defined_text = {
 				check_variable = { var = rss_support_darkwing value = 30 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_vasya_leading
+		localization_key = rss_party_line_vasya_leading
 	}
 	text = {
 		trigger = {
@@ -65,7 +65,7 @@ defined_text = {
 				check_variable = { var = rss_support_darkwing value = 30 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_altidiya_leading
+		localization_key = rss_party_line_altidiya_leading
 	}
 	text = {
 		trigger = {
@@ -76,7 +76,7 @@ defined_text = {
 				check_variable = { var = rss_support_darkwing value = 30 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_sinister_leading
+		localization_key = rss_party_line_sinister_leading
 	}
 	text = {
 		trigger = {
@@ -87,13 +87,13 @@ defined_text = {
 				check_variable = { var = rss_support_sinister value = 30 compare = less_than }
 			}
 		}
-		localization_key = RSS_party_line_darkwing_leading
+		localization_key = rss_party_line_darkwing_leading
 	}
 	text = {
 		trigger = {
 			always = yes
 		}
-		localization_key = RSS_party_line_deadlock
+		localization_key = rss_party_line_deadlock
 	}
 }
 
