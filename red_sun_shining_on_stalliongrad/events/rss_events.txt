@@ -13,6 +13,10 @@ country_event = {
 			if = {
 				limit = { NOT = { has_country_flag = rss_initialized } }
 				set_country_flag = rss_initialized
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
 				set_variable = { var = rss_support_vasya value = 25 }
 				set_variable = { var = rss_support_altidiya value = 25 }
 				set_variable = { var = rss_support_sinister value = 25 }
@@ -348,6 +352,15 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = rss_nova_intervention_resolved
 			set_country_flag = rss_nova_intervened
+			if = {
+				limit = {
+					GRA = {
+						exists = yes
+						NOT = { has_capitulated = yes }
+					}
+				}
+				GRA = { rss_nova_skvd_takeover = yes }
+			}
 		}
 		add_war_support = 0.10
 		add_political_power = 30
@@ -403,6 +416,15 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = rss_nova_intervention_resolved
 			set_country_flag = rss_nova_intervened
+			if = {
+				limit = {
+					GRA = {
+						exists = yes
+						NOT = { has_capitulated = yes }
+					}
+				}
+				GRA = { rss_nova_skvd_takeover = yes }
+			}
 		}
 		GRB = {
 			STG = {
@@ -497,5 +519,68 @@ country_event = {
 	option = {
 		name = rss.83.a
 		rss_party_line_shift_darkwing = yes
+	}
+}
+
+####################################################################
+## OPERATION CRIMSON SNOW: VICTORY AND HUMILIATION
+####################################################################
+
+country_event = {
+	id = rss.71
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.71" }
+	title = rss.71.t
+	desc = rss.71.d
+	picture = GFX_event_stg_pairlament2
+	is_triggered_only = yes
+	option = {
+		name = rss.71.a
+		add_ideas = rss_proud_army_humiliated
+		set_country_flag = rss_army_lost_nova
+		set_country_flag = rss_nova_lost
+		set_country_flag = rss_nova_humiliation_handled
+		mark_focus_tree_layout_dirty = yes
+		add_stability = -0.05
+		add_war_support = -0.10
+		if = { limit = { has_idea = rss_crimson_army_pride } remove_ideas = rss_crimson_army_pride }
+		if = { limit = { has_idea = rss_crimson_army_pride_2 } remove_ideas = rss_crimson_army_pride_2 }
+		if = { limit = { has_idea = rss_crimson_army_pride_3 } remove_ideas = rss_crimson_army_pride_3 }
+		if = { limit = { has_idea = rss_crimson_army_pride_4 } remove_ideas = rss_crimson_army_pride_4 }
+		if = {
+			limit = { GRB = { exists = yes } }
+			if = {
+				limit = { has_war_with = GRB }
+				white_peace = GRB
+			}
+			if = {
+				limit = { 58 = { is_owned_by = ROOT } }
+				58 = { transfer_state_to = GRB }
+				remove_state_core = 58
+			}
+			if = {
+				limit = { 338 = { is_owned_by = ROOT } }
+				338 = { transfer_state_to = GRB }
+				remove_state_core = 338
+			}
+			if = {
+				limit = { 222 = { is_owned_by = ROOT } }
+				222 = { transfer_state_to = GRB }
+				remove_state_core = 222
+			}
+		}
+	}
+}
+
+country_event = {
+	id = rss.72
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.72" }
+	title = rss.72.t
+	desc = rss.72.d
+	picture = GFX_event_stg_pairlament2
+	is_triggered_only = yes
+	option = {
+		name = rss.72.a
+		add_political_power = 25
+		add_war_support = 0.05
 	}
 }

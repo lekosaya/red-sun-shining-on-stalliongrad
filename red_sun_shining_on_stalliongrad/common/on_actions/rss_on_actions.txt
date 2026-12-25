@@ -1,6 +1,51 @@
 # Red Sun Shining on Stalliongrad - additional on_actions.
 # Watches the EaW famine idea chain and marks Stalliongrad as famine-free once all stages are gone.
 on_actions = {
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GRF
+					has_country_flag = rss_skvd_takeover
+					FROM = { has_country_flag = GRF_authoritarians_flag }
+					STG = {
+						exists = yes
+						has_country_flag = rss_nova_intervened
+						NOT = { has_country_flag = rss_nova_humiliation_handled }
+						NOT = { has_country_flag = rss_skvd_nova_victory }
+					}
+				}
+				STG = {
+					set_country_flag = rss_nova_humiliation_handled
+					country_event = { id = rss.71 days = 1 }
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GRF
+					has_country_flag = rss_skvd_takeover
+					NOT = { has_country_flag = rss_skvd_won_civil_war }
+					NOT = { has_country_flag = GRF_authoritarians_flag }
+				}
+				rss_nova_skvd_victory = yes
+				if = {
+					limit = { STG = { exists = yes } }
+					STG = {
+						set_country_flag = rss_skvd_nova_victory
+						set_country_flag = rss_nova_humiliation_handled
+						mark_focus_tree_layout_dirty = yes
+						country_event = { id = rss.72 days = 1 }
+					}
+				}
+			}
+		}
+	}
+
 	on_monthly_pulse = {
 		effect = {
 			if = {
@@ -11,6 +56,36 @@ on_actions = {
 				}
 				set_country_flag = rss_famine_over
 				country_event = { id = rss.60 days = 1 }
+			}
+			if = {
+				limit = {
+					original_tag = STG
+					has_country_flag = rss_nova_intervened
+					NOT = { has_country_flag = rss_nova_humiliation_handled }
+					NOT = { has_country_flag = rss_skvd_nova_victory }
+					NOT = { country_exists = GRA }
+				}
+				set_country_flag = rss_nova_humiliation_handled
+				country_event = { id = rss.71 days = 1 }
+			}
+			if = {
+				limit = {
+					original_tag = GRF
+					has_country_flag = rss_skvd_takeover
+					NOT = { has_country_flag = rss_skvd_won_civil_war }
+					NOT = { has_country_flag = GRF_authoritarians_flag }
+					NOT = { has_war_with = GRB }
+				}
+				rss_nova_skvd_victory = yes
+				if = {
+					limit = { STG = { exists = yes } }
+					STG = {
+						set_country_flag = rss_skvd_nova_victory
+						set_country_flag = rss_nova_humiliation_handled
+						mark_focus_tree_layout_dirty = yes
+						country_event = { id = rss.72 days = 1 }
+					}
+				}
 			}
 			if = {
 				limit = {

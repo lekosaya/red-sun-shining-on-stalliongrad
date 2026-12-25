@@ -1269,6 +1269,66 @@ focus_tree = {
 	}
 
 	focus = {
+		id = rss_nova_keep_skvd
+		icon = GFX_goal_stg_grf
+		cost = 5
+		allow_branch = {
+			has_country_flag = rss_skvd_nova_victory
+			NOT = { has_country_flag = rss_nova_supreme_soviet_installed }
+		}
+		prerequisite = {
+			focus = griffon_colony
+		}
+		x = 38
+		y = 16
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_nova_keep_skvd"
+			if = {
+				limit = { GRA = { exists = yes } }
+				GRA = { rss_nova_skvd_keep_administration = yes }
+			}
+			set_country_flag = rss_nova_skvd_kept
+			add_political_power = 50
+			add_stability = 0.03
+			mark_focus_tree_layout_dirty = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_nova_supreme_soviet
+		icon = GFX_goal_stg_socialist_flagwave
+		cost = 5
+		allow_branch = {
+			has_country_flag = rss_skvd_nova_victory
+			NOT = { has_country_flag = rss_nova_skvd_kept }
+		}
+		prerequisite = {
+			focus = griffon_colony
+		}
+		x = 42
+		y = 16
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_nova_supreme_soviet"
+			if = {
+				limit = { GRA = { exists = yes } }
+				GRA = { rss_nova_install_supreme_soviet = yes }
+			}
+			set_country_flag = rss_nova_supreme_soviet_installed
+			add_political_power = 50
+			add_war_support = 0.05
+			mark_focus_tree_layout_dirty = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
 		id = red_frozen_birbs
 		icon = GFX_goal_support_communism
 		cost = 6
@@ -2751,6 +2811,9 @@ focus_tree = {
 		id = new_military_plan
 		icon = GFX_focus_NZL_bob_semple_tank
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
 		x = 8
 		y = 23
 		ai_will_do = {
@@ -2766,7 +2829,7 @@ focus_tree = {
 				folder = land
 				name = new_military_plan
 			}
-			add_ideas = rss_new_military_plan
+			add_ideas = rss_crimson_army_pride
 			army_experience = 25
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
@@ -2776,6 +2839,9 @@ focus_tree = {
 		id = nestor_plan
 		icon = GFX_goal_generic_forceful_treaty
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
 		prerequisite = {
 			focus = new_military_plan
 		}
@@ -2791,7 +2857,8 @@ focus_tree = {
 				amount = 10
 				folder = land
 			}
-			add_ideas = STG_Nestor_Administration
+			if = { limit = { has_idea = rss_crimson_army_pride } remove_ideas = rss_crimson_army_pride }
+			add_ideas = rss_crimson_army_pride_2
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
 	}
@@ -2800,6 +2867,9 @@ focus_tree = {
 		id = army_reorganization
 		icon = GFX_focus_generic_license_production
 		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
 		prerequisite = {
 			focus = nestor_plan
 		}
@@ -2810,7 +2880,8 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus army_reorganization"
-			add_ideas = STG_army_reorganization
+			if = { limit = { has_idea = rss_crimson_army_pride_2 } remove_ideas = rss_crimson_army_pride_2 }
+			add_ideas = rss_crimson_army_pride_3
 			land_support_mastery_doctrine_50 = yes
 			153 = {
 				add_extra_state_shared_building_slots = 2
@@ -2825,6 +2896,152 @@ focus_tree = {
 	}
 
 	focus = {
+		id = rss_crimson_army_legend
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
+		prerequisite = {
+			focus = army_reorganization
+		}
+		x = 8
+		y = 26
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_crimson_army_legend"
+			if = { limit = { has_idea = rss_crimson_army_pride_3 } remove_ideas = rss_crimson_army_pride_3 }
+			add_ideas = rss_crimson_army_pride_4
+			army_experience = 25
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_army_reclaim_1
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		x = 10
+		y = 23
+		ai_will_do = {
+			factor = 50
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_1"
+			add_ideas = rss_army_reform_1
+			add_stability = 0.03
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_army_reclaim_2
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_1
+		}
+		x = 10
+		y = 24
+		ai_will_do = {
+			factor = 50
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_2"
+			if = { limit = { has_idea = rss_army_reform_1 } remove_ideas = rss_army_reform_1 }
+			add_ideas = rss_army_reform_2
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_army_reclaim_3
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_2
+		}
+		x = 10
+		y = 25
+		ai_will_do = {
+			factor = 50
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_3"
+			if = { limit = { has_idea = rss_army_reform_2 } remove_ideas = rss_army_reform_2 }
+			add_ideas = rss_army_reform_3
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_army_reclaim_4
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_3
+		}
+		x = 10
+		y = 26
+		ai_will_do = {
+			factor = 50
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_4"
+			remove_ideas = rss_proud_army_humiliated
+			if = { limit = { has_idea = rss_army_reform_3 } remove_ideas = rss_army_reform_3 }
+			add_ideas = rss_crimson_army_restored
+			set_country_flag = rss_army_restored
+			add_stability = 0.05
+			add_war_support = 0.05
+			mark_focus_tree_layout_dirty = yes
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_army_reclaim_5
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_4
+		}
+		x = 10
+		y = 27
+		ai_will_do = {
+			factor = 50
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_5"
+			if = { limit = { has_idea = rss_crimson_army_restored } remove_ideas = rss_crimson_army_restored }
+			add_ideas = rss_crimson_army_reborn
+			army_experience = 25
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
 		id = rss_army_infantry
 		icon = GFX_goal_generic_pony_soldier
 		cost = 10
@@ -2834,6 +3051,7 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = army_reorganization
+			focus = rss_army_reclaim_3
 		}
 		x = 2
 		y = 26
@@ -2842,6 +3060,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = rss_army_infantry_path
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_army_infantry"
 			add_ideas = rss_army_infantry_doctrine
 			army_experience = 25
@@ -2913,6 +3132,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = rss_doctrine_mass_assault
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_mass_assault"
 			add_ideas = rss_infantry_mass_assault_idea
 			if = {
@@ -2947,6 +3167,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = rss_doctrine_superior_firepower
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_superior_firepower"
 			add_ideas = rss_infantry_superior_firepower_idea
 			if = {
@@ -2969,14 +3190,16 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = army_reorganization
+			focus = rss_army_reclaim_3
 		}
-		x = 8
+		x = 16
 		y = 26
 		ai_will_do = {
 			factor = 20
 		}
 		completion_reward = {
 			set_country_flag = rss_army_tank_path
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_army_tanks"
 			add_ideas = rss_army_tank_doctrine
 			army_experience = 25
@@ -3003,7 +3226,7 @@ focus_tree = {
 		prerequisite = {
 			focus = rss_army_tanks
 		}
-		x = 6
+		x = 14
 		y = 27
 		ai_will_do = {
 			factor = 15
@@ -3070,7 +3293,7 @@ focus_tree = {
 		prerequisite = {
 			focus = armor_of_revolution
 		}
-		x = 6
+		x = 14
 		y = 28
 		ai_will_do = {
 			factor = 12
@@ -3130,7 +3353,7 @@ focus_tree = {
 		prerequisite = {
 			focus = rss_army_tanks
 		}
-		x = 8
+		x = 16
 		y = 27
 		ai_will_do = {
 			factor = 12
@@ -3167,13 +3390,14 @@ focus_tree = {
 		prerequisite = {
 			focus = rss_army_tanks
 		}
-		x = 10
+		x = 18
 		y = 27
 		ai_will_do = {
 			factor = 20
 		}
 		completion_reward = {
 			set_country_flag = rss_doctrine_mobile_warfare
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_mobile_warfare"
 			add_ideas = rss_tank_mobile_warfare_idea
 			if = {
@@ -3201,13 +3425,14 @@ focus_tree = {
 		prerequisite = {
 			focus = rss_army_tanks
 		}
-		x = 12
+		x = 20
 		y = 27
 		ai_will_do = {
 			factor = 20
 		}
 		completion_reward = {
 			set_country_flag = rss_doctrine_grand_battleplan
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_grand_battleplan"
 			add_ideas = rss_tank_grand_battleplan_idea
 			if = {
@@ -3230,14 +3455,16 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = army_reorganization
+			focus = rss_army_reclaim_3
 		}
-		x = 14
-		y = 26
+		x = 12
+		y = 27
 		ai_will_do = {
 			factor = 15
 		}
 		completion_reward = {
 			set_country_flag = rss_army_balanced_path
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_army_balanced"
 			add_ideas = rss_army_balanced_doctrine
 			army_experience = 15
@@ -3264,8 +3491,8 @@ focus_tree = {
 		prerequisite = {
 			focus = rss_army_balanced
 		}
-		x = 14
-		y = 27
+		x = 12
+		y = 28
 		ai_will_do = {
 			factor = 20
 		}
@@ -3366,6 +3593,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = rss_navy_large_fleet_path
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_large_fleet"
 			add_ideas = rss_navy_large_fleet_idea
 			add_political_power = 25
@@ -3402,6 +3630,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = rss_navy_battleship_path
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_battleship_doctrine"
 			add_ideas = rss_navy_battleship_doctrine_idea
 			naval_capships_mastery_doctrine_50 = yes
@@ -3438,6 +3667,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = rss_navy_carrier_path
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_carrier_doctrine"
 			add_ideas = rss_navy_carrier_doctrine_idea
 			naval_carrier_mastery_doctrine_50 = yes
@@ -3473,6 +3703,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = rss_navy_submarine_path
+			mark_focus_tree_layout_dirty = yes
 			log = "[GetDateText]: [Root.GetName]: Focus rss_navy_submarines"
 			add_ideas = rss_navy_submarines_idea
 			naval_subs_mastery_doctrine_50 = yes

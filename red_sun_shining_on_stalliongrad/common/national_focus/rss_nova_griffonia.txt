@@ -1,0 +1,493 @@
+# Red Sun Shining on Stalliongrad - Nova Griffonia focus trees.
+# Loaded on the GRA (republican Nova Griffonia) after Operation Crimson Snow,
+# after the SKVD wins the civil war, and if the Nova Griffonian Supreme Soviet is installed.
+
+####################################################################
+## SKVD CIVIL WAR TREE
+####################################################################
+focus_tree = {
+    id = rss_gra_skvd_civil_war_tree
+    country = {
+        factor = 0
+        modifier = {
+            add = 100
+            has_country_flag = rss_skvd_takeover
+        }
+    }
+    continuous_focus_position = { x = 100 y = 100 }
+
+    focus = {
+        id = rss_skvd_war_emergency
+        icon = GFX_goal_support_communism
+        cost = 5
+        x = 4
+        y = 0
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_war_emergency"
+            add_ideas = rss_skvd_war_emergency_idea
+            add_political_power = 50
+            add_war_support = 0.05
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_BONUS }
+    }
+
+    focus = {
+        id = rss_skvd_war_militias
+        icon = GFX_goal_generic_pony_soldier
+        cost = 5
+        prerequisite = { focus = rss_skvd_war_emergency }
+        x = 0
+        y = 1
+        ai_will_do = { factor = 90 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_war_militias"
+            add_ideas = rss_skvd_war_militias_idea
+            army_experience = 15
+        }
+        search_filters = { FOCUS_FILTER_ARMY_BONUS }
+    }
+
+    focus = {
+        id = rss_skvd_war_terror
+        icon = GFX_goal_step_on_skull
+        cost = 5
+        prerequisite = { focus = rss_skvd_war_emergency }
+        x = 4
+        y = 1
+        ai_will_do = { factor = 80 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_war_terror"
+            add_ideas = rss_skvd_war_terror_idea
+            add_political_power = 50
+            add_popularity = { ideology = communism popularity = 0.10 }
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+    }
+
+    focus = {
+        id = rss_skvd_war_industry
+        icon = GFX_goal_industry_stg
+        cost = 5
+        prerequisite = { focus = rss_skvd_war_emergency }
+        x = 8
+        y = 1
+        ai_will_do = { factor = 85 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_war_industry"
+            add_ideas = rss_skvd_war_industry_idea
+            if = {
+                limit = { 243 = { is_owned_by = ROOT } }
+                243 = {
+                    add_building_construction = {
+                        type = arms_factory
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_skvd_war_victory
+        icon = GFX_goal_stg_socialist_flagwave
+        cost = 5
+        prerequisite = { focus = rss_skvd_war_militias }
+        prerequisite = { focus = rss_skvd_war_terror }
+        prerequisite = { focus = rss_skvd_war_industry }
+        x = 4
+        y = 2
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_war_victory"
+            add_ideas = rss_skvd_war_victory_idea
+            army_experience = 25
+            add_war_support = 0.05
+        }
+        search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+    }
+}
+
+####################################################################
+## SKVD POST-WAR TREE
+####################################################################
+focus_tree = {
+    id = rss_gra_skvd_postwar_tree
+    country = {
+        factor = 0
+        modifier = {
+            add = 100
+            has_country_flag = rss_skvd_won_civil_war
+        }
+    }
+    continuous_focus_position = { x = 100 y = 100 }
+
+    focus = {
+        id = rss_skvd_postwar_order
+        icon = GFX_goal_support_communism
+        cost = 10
+        x = 6
+        y = 0
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_postwar_order"
+            add_ideas = rss_skvd_order
+            add_stability = 0.03
+            add_political_power = 50
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+    }
+
+    focus = {
+        id = rss_skvd_purge_junta
+        icon = GFX_goal_step_on_skull
+        cost = 10
+        prerequisite = { focus = rss_skvd_postwar_order }
+        x = 0
+        y = 1
+        ai_will_do = { factor = 90 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_purge_junta"
+            add_ideas = rss_skvd_purges
+            add_political_power = 50
+            add_stability = 0.03
+            add_popularity = { ideology = communism popularity = 0.05 }
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+    }
+
+    focus = {
+        id = rss_skvd_purge_army
+        icon = GFX_goal_step_on_skull
+        cost = 10
+        prerequisite = { focus = rss_skvd_purge_junta }
+        x = 0
+        y = 2
+        ai_will_do = { factor = 80 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_purge_army"
+            add_political_power = 50
+            add_stability = 0.03
+            add_war_support = 0.05
+            add_popularity = { ideology = communism popularity = 0.05 }
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+    }
+
+    focus = {
+        id = rss_skvd_chromium
+        icon = GFX_goal_generic_construct_mil_factory
+        cost = 10
+        prerequisite = { focus = rss_skvd_postwar_order }
+        x = 4
+        y = 1
+        ai_will_do = { factor = 95 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_chromium"
+            if = {
+                limit = { 58 = { is_owned_by = ROOT } }
+                add_resource = { type = chromium amount = 6 state = 58 }
+                give_resource_rights = { receiver = STG state = 58 }
+            }
+            if = {
+                limit = { 338 = { is_owned_by = ROOT } }
+                add_resource = { type = chromium amount = 6 state = 338 }
+                give_resource_rights = { receiver = STG state = 338 }
+            }
+            if = {
+                limit = {
+                    58 = { NOT = { is_owned_by = ROOT } }
+                    338 = { NOT = { is_owned_by = ROOT } }
+                    242 = { is_owned_by = ROOT }
+                }
+                add_resource = { type = chromium amount = 8 state = 242 }
+                give_resource_rights = { receiver = STG state = 242 }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_skvd_oil
+        icon = GFX_goal_generic_oil_refinery
+        cost = 10
+        prerequisite = { focus = rss_skvd_postwar_order }
+        x = 8
+        y = 1
+        ai_will_do = { factor = 95 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_oil"
+            if = {
+                limit = { 288 = { is_owned_by = ROOT } }
+                add_resource = { type = oil amount = 8 state = 288 }
+                give_resource_rights = { receiver = STG state = 288 }
+            }
+            if = {
+                limit = { 337 = { is_owned_by = ROOT } }
+                add_resource = { type = oil amount = 6 state = 337 }
+                give_resource_rights = { receiver = STG state = 337 }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_skvd_army
+        icon = GFX_goal_generic_pony_soldier
+        cost = 10
+        prerequisite = { focus = rss_skvd_postwar_order }
+        x = 12
+        y = 1
+        ai_will_do = { factor = 85 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_army"
+            add_ideas = rss_skvd_army_idea
+            army_experience = 25
+            add_war_support = 0.03
+        }
+        search_filters = { FOCUS_FILTER_ARMY_BONUS }
+    }
+
+    focus = {
+        id = rss_skvd_army_officers
+        icon = GFX_goal_generic_army_doctrines_2
+        cost = 10
+        prerequisite = { focus = rss_skvd_army }
+        x = 12
+        y = 2
+        ai_will_do = { factor = 80 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_skvd_army_officers"
+            add_ideas = rss_skvd_army_officers_idea
+            army_experience = 25
+        }
+        search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+    }
+}
+
+####################################################################
+## NOVA GRIFFONIAN SUPREME SOVIET TREE
+####################################################################
+focus_tree = {
+    id = rss_gra_supreme_soviet_tree
+    country = {
+        factor = 0
+        modifier = {
+            add = 100
+            has_country_flag = rss_supreme_soviet_installed
+        }
+    }
+    continuous_focus_position = { x = 100 y = 100 }
+
+    focus = {
+        id = rss_ss_clear_rubble
+        icon = GFX_goal_generic_construct_infrastructure
+        cost = 25
+        x = 6
+        y = 0
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_clear_rubble"
+            remove_ideas = rss_a_nation_in_ruin
+            add_ideas = rss_a_nation_in_ruin_1
+            if = {
+                limit = { 242 = { is_owned_by = ROOT } }
+                242 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            add_stability = 0.02
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_ss_restore_railways
+        icon = GFX_goal_railway_stg
+        cost = 25
+        prerequisite = { focus = rss_ss_clear_rubble }
+        x = 6
+        y = 1
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_restore_railways"
+            remove_ideas = rss_a_nation_in_ruin_1
+            add_ideas = rss_a_nation_in_ruin_2
+            if = {
+                limit = { 243 = { is_owned_by = ROOT } }
+                243 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_ss_reopen_mines
+        icon = GFX_goal_generic_construct_mil_factory
+        cost = 25
+        prerequisite = { focus = rss_ss_restore_railways }
+        x = 6
+        y = 2
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_reopen_mines"
+            remove_ideas = rss_a_nation_in_ruin_2
+            add_ideas = rss_a_nation_in_ruin_3
+            if = {
+                limit = { 238 = { is_owned_by = ROOT } }
+                238 = {
+                    add_building_construction = {
+                        type = industrial_complex
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_ss_rebuild_cities
+        icon = GFX_goal_generic_construct_civ_factory
+        cost = 25
+        prerequisite = { focus = rss_ss_reopen_mines }
+        x = 6
+        y = 3
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_rebuild_cities"
+            remove_ideas = rss_a_nation_in_ruin_3
+            add_ideas = rss_a_nation_in_ruin_4
+            if = {
+                limit = { 242 = { is_owned_by = ROOT } }
+                242 = { add_extra_state_shared_building_slots = 2 }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_ss_feed_cities
+        icon = GFX_goal_generic_modernizing_agriculture
+        cost = 25
+        prerequisite = { focus = rss_ss_rebuild_cities }
+        x = 6
+        y = 4
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_feed_cities"
+            remove_ideas = rss_a_nation_in_ruin_4
+            add_ideas = rss_a_nation_in_ruin_5
+            add_stability = 0.04
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+    }
+
+    focus = {
+        id = rss_ss_restore_workshops
+        icon = GFX_goal_generic_construct_civilian
+        cost = 25
+        prerequisite = { focus = rss_ss_feed_cities }
+        x = 6
+        y = 5
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_restore_workshops"
+            remove_ideas = rss_a_nation_in_ruin_5
+            add_ideas = rss_a_nation_in_ruin_6
+            if = {
+                limit = { 243 = { is_owned_by = ROOT } }
+                243 = {
+                    add_building_construction = {
+                        type = industrial_complex
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_ss_electrify
+        icon = GFX_goal_stg_electricity
+        cost = 25
+        prerequisite = { focus = rss_ss_restore_workshops }
+        x = 6
+        y = 6
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_electrify"
+            remove_ideas = rss_a_nation_in_ruin_6
+            add_ideas = rss_a_nation_in_ruin_7
+            if = {
+                limit = { 244 = { is_owned_by = ROOT } }
+                244 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_ss_rebuild_ports
+        icon = GFX_goal_generic_construct_naval_dockyard
+        cost = 25
+        prerequisite = { focus = rss_ss_electrify }
+        x = 6
+        y = 7
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_rebuild_ports"
+            remove_ideas = rss_a_nation_in_ruin_7
+            add_ideas = rss_a_nation_in_ruin_8
+            add_war_support = 0.03
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY }
+    }
+
+    focus = {
+        id = rss_ss_cadres
+        icon = GFX_goal_socialist_science
+        cost = 25
+        prerequisite = { focus = rss_ss_rebuild_ports }
+        x = 6
+        y = 8
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_cadres"
+            remove_ideas = rss_a_nation_in_ruin_8
+            add_ideas = rss_a_nation_in_ruin_9
+            add_political_power = 50
+        }
+        search_filters = { FOCUS_FILTER_POLITICAL }
+    }
+
+    focus = {
+        id = rss_ss_nation_rebuilt
+        icon = GFX_goal_stg_socialist_flagwave
+        cost = 25
+        prerequisite = { focus = rss_ss_cadres }
+        x = 6
+        y = 9
+        ai_will_do = { factor = 100 }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus rss_ss_nation_rebuilt"
+            remove_ideas = rss_a_nation_in_ruin_9
+            add_ideas = rss_nation_rebuilt
+            add_stability = 0.05
+            if = {
+                limit = { 243 = { is_owned_by = ROOT } }
+                243 = {
+                    add_building_construction = {
+                        type = industrial_complex
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+        }
+        search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+    }
+}

@@ -5,12 +5,14 @@
 A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
 **Stalliongrad** while the official EaW rework remains unfinished.
 
-> **Status: M1 (playtest feedback revision).** The focus tree has been compacted
-> and reorganized, the Party Line has a custom support-analysis screen, commit
-> and post-election opposition mechanics, the Nova Griffonia intervention works
-> from the 50% socialist capitulation mark, and Vasiliy has separate heavy
-> industrialization and agrarian paths plus new army, navy and air branches.
-> Altidiya, Sinister and Dark Wing remain lighter placeholder paths for now.
+> **Status: M1 (Operation Crimson Snow / Crimson Army update).** The focus tree
+> has been compacted and reorganized, the Party Line has a custom support-analysis
+> screen, commit and post-election opposition mechanics, and the Nova Griffonia
+> intervention works from the 50% socialist capitulation mark. The Stalliongrad
+> army is now the **Crimson Army**, intervention is launched through **Operation
+> Crimson Snow**, and the Nova Griffonia civil war has full SKVD and Supreme Soviet
+> follow-up paths. Altidiya, Sinister and Dark Wing remain lighter placeholder
+> paths for now.
 
 ## Features
 
@@ -54,21 +56,49 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
   industry, but a weaker overall industrial base. The industry tree is laid out
   as three side-by-side branches (heavy industry, military industry and
   agrarian reform) so no connector has to run through another path.
-- **New military tree.** Ground forces split into Infantry (infantry/artillery
-  buffs, higher experience loss; Mass Assault or Superior Firepower), Tanks
-  (tank production cost, armour attack/defence, lower supply usage; Mobile
-  Warfare or Grand Battleplan) and Balanced (weaker mixed buffs, Grand
-  Battleplan only). The navy splits into a large-fleet path (Battleship or
-  Carrier doctrine) and a submarine path, with dockyards and dockyard output.
-  The air force branch provides general air buffs for future expansion.
-- **Nova Griffonia.** The Nova Griffonian interaction focus takes only one
-  week and only unlocks when the Nova Griffonian civil war begins. Once the
-  socialist republicans fall
-  below 50% capitulation progress, a decision event lets Stalliongrad:
+- **New military tree.** The Stalliongrad army has been renamed the **Crimson
+  Army** throughout (including EaW's existing references). The ground tree's
+  centre branch opens with **"The Crimson Army, the Strongest in the World!"**
+  and gives general army buffs. If Stalliongrad loses the Nova Griffonian civil
+  war, the entire centre branch switches to a **reclamation tree** that removes
+  the maluses and ends by restoring and improving the army's buffs. The left
+  branch opens with **"Give the Stage to Masha"** (Infantry, special forces,
+  artillery, and cheaper infantry/artillery/support equipment; Mass Assault or
+  Superior Firepower). The right branch opens with **"Give the Stage to
+  Veronika"** (Tanks and mechanized equipment cheaper, armour attack/defence,
+  lower supply usage; Mobile Warfare or Grand Battleplan). The Balanced branch
+  remains as the third mutually exclusive option (Grand Battleplan only). The
+  navy splits into a large-fleet path (Battleship or Carrier doctrine) and a
+  submarine path, with dockyards and dockyard output. The air force branch
+  provides general air buffs for future expansion. Setting any branch/doctrine
+  flag now immediately refreshes the focus layout.
+- **Operation Crimson Snow and Nova Griffonia.** The Nova Griffonian interaction
+  focus takes one week and only unlocks when the Nova Griffonian civil war
+  begins. Once the socialist republicans fall below 50% capitulation progress,
+  the **Operation Crimson Snow** decision lets Stalliongrad:
   - annex any land it previously claimed, puppet the socialist republicans and
     join the war against the Junta if it claimed land;
   - join the war with no other gain if it claimed no land; or
   - decline to intervene.
+  If Stalliongrad intervenes, the republican government becomes the **SKVD
+  State** under **Danilka** (with his own leader portrait and the Prince of
+  Terror trait) and switches to a small civil-war focus tree that grants
+  buffs at the cost of stability. If the SKVD wins, two focuses appear under
+  **The Nova Griffonian Question**: **Keep the SKVD Administration** or
+  **Install the Nova Griffonian Supreme Soviet** (reusing Stalliongrad's
+  Supreme Soviet portrait). The SKVD post-war tree conducts purges, develops
+  Nova Griffonian chromium and oil and gives Stalliongrad resource rights, and
+  has a small military branch. The Supreme Soviet path gets **A Nation in Ruin**
+  — devastating penalties to construction speed, stability, consumer goods and
+  factory output — and a ten-focus reconstruction tree that gradually amends
+  the spirit until the nation is rebuilt. If the socialists capitulate after
+  Stalliongrad intervenes, Stalliongrad white-peaces with the Junta, returns the
+  annexed territory, gains **A Proud Army Humiliated** (stability, heavy war
+  support and army-stat penalties) and can remove it through the Crimson Army's
+  reclamation focuses.
+- **Elections fixed.** Stalliongrad's elections are disabled at start so the
+  vanilla/EaW election cycle can no longer trigger later after the opening
+  election has concluded.
 - **Reused art.** All focus icons are existing EaW or vanilla HOI4 sprites and
   all new national spirit pictures reuse EaW Stalliongrad idea art. Anything
   that is not original EaW art is treated as a placeholder.
@@ -97,14 +127,17 @@ The submod is not on the Steam Workshop; install it as a local mod.
 
 ### Focus tree (`common/national_focus/STG.txt`)
 
-111 focuses, tree `id = stalliongrad`, centred on Vasiliy's economy and
+119 focuses, tree `id = stalliongrad`, centred on Vasiliy's economy and
 research: Altidiya's path is on the left, education and research sit between
 her and Vasiliy, Sinister and Dark Wing are on the right, foreign policy is
 below them, and the new military tree is detached into three separate army,
 navy and air sections underneath. `allow_branch` hides the unchosen candidate
-paths once the Party Congress picks a leader (with an immediate focus-tree
-refresh), hides the unchosen industrial path once heavy/agrarian is chosen, and
-keeps the tree uncluttered.
+paths once the Party Congress picks a leader, hides the unchosen industrial
+path once heavy/agrarian is chosen, switches the Crimson Army's centre branch
+to the reclamation tree after a Nova Griffonian defeat, reveals the two
+post-civil-war Nova Griffonian focuses, and keeps the tree uncluttered.
+`mark_focus_tree_layout_dirty = yes` is now applied wherever an `allow_branch`
+flag is set, so branches hide or appear immediately instead of after a reload.
 
 - **Opening:** The Palace of the Soviets, Party Line, Party Congress, Pioneer
   Movement, shared education/militarised schools and the new military plan.
@@ -119,8 +152,10 @@ keeps the tree uncluttered.
   chosen) and **Agrarian Reform** (collectivisation, tractor stations, granaries,
   abundance and rural defence workshops); food problem and consumer goods; the
   full foreign policy branch.
-- **New army tree:** army reorganization, then Infantry / Tanks / Balanced
-  branches with their doctrine sub-options and military factory rewards.
+- **New army tree:** Crimson Army pride/reclamation centre branch, then
+  Infantry (Give the Stage to Masha) / Tanks (Give the Stage to Veronika) /
+  Balanced branches with their doctrine sub-options and military factory
+  rewards.
 - **New navy tree:** naval expansion, large fleet (Battleship or Carrier) vs
   submarines, dockyard rewards and dockyard output.
 - **New air tree:** air force expansion, air superiority, Stallion Falcons and
@@ -132,22 +167,37 @@ keeps the tree uncluttered.
 ### Systems
 
 - `common/scripted_effects/rss_effects.txt` — Party Line shifts, commits and
-  normalisation, opposition-resolution check, famine advance (path-aware) and
-  Gosplan progress.
+  normalisation, opposition-resolution check, famine advance (path-aware),
+  Gosplan progress and the SKVD takeover/victory/Supreme Soviet transitions.
 - `common/scripted_localisation/rss_scripted_localisation.txt` — dynamic Party
   Line balance and commitment readouts.
 - `common/scripted_guis/rss_party_line_gui.txt` + `interface/rss_party_line_gui.gui`
   — the custom Party Line support-analysis panel embedded in the decision tab.
 - `common/decisions/rss_decisions.txt` — 24 decisions: Party Line campaigns
   (20-day cooldown), commits, SKVD/opposition decisions, famine relief, Gosplan
-  projects and the Nova Griffonia intervention decision.
+  projects and **Operation Crimson Snow**.
 - `common/decisions/categories/rss_decision_categories.txt` — four categories.
-- `common/ideas/zzz_RSS_ideas.txt` — 47 new national spirits (palace, party,
-  paths, army, navy, air, foreign policy).
-- `events/rss_events.txt` — 18 events in namespace `rss`: intro, Palace,
-  Party Congress, leader ascension, Gosplan, Nova Griffonia intervention
-  (`rss.70`), famine-over and the four monthly rival-campaign events
-  (`rss.80`-`rss.83`).
+- `common/ideas/zzz_RSS_ideas.txt` — 77 new national spirits (palace, party,
+  paths, Crimson Army pride/reclamation, SKVD war/post-war, A Nation in Ruin
+  stages, navy, air, foreign policy).
+- `events/rss_events.txt` — 20 events in namespace `rss`: intro, Palace,
+  Party Congress, leader ascension, Gosplan, Operation Crimson Snow (`rss.70`),
+  Nova Griffonian humiliation/victory (`rss.71`/`rss.72`), famine-over and the
+  four monthly rival-campaign events (`rss.80`-`rss.83`).
+- `common/national_focus/rss_nova_griffonia.txt` — the SKVD civil-war tree, the
+  SKVD post-war tree (purges, chromium/oil and resource rights, small military
+  branch) and the Nova Griffonian Supreme Soviet reconstruction tree.
+- `common/characters/rss_characters.txt`, `interface/rss_portraits.gfx` and
+  `history/countries/GRF - Griffon.txt` — Danilka and the Nova Griffonian
+  Supreme Soviet characters, with placeholders reusing EaW art.
+- `common/ideologies/00_ideologies.txt` and
+  `common/scripted_localisation/EAW_subideology_display_scripted_localisation.txt`
+  — shadows of EaW's files adding the `skvd_state` subideology for the SKVD
+  State.
+- `common/on_actions/rss_on_actions.txt` — famine watcher, rival campaigns,
+  Nova Griffonian capitulation/victory detection and monthly safety nets.
+- `localisation/replace/english/rss_overrides_l_english.yml` — also overrides
+  existing EaW text that referred to Stalliongrad's Red Army.
 - `common/decisions/STG_decisions.txt` — shadow of EaW's Stalliongrad decisions
   with the Palace final decision wired to `rss.30` and a stale `purge` focus
   reference replaced with `rss_party_congress`.

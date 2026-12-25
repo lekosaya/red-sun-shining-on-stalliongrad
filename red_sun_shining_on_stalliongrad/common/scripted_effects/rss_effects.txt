@@ -217,3 +217,80 @@ rss_party_line_rival_campaign = {
 		}
 	}
 }
+
+# --- OPERATION CRIMSON SNOW: THE SKVD TAKES OVER NOVA GRIFFONIA -----------------
+rss_nova_skvd_takeover = {
+	set_politics = {
+		ruling_party = communism
+		elections_allowed = no
+	}
+	set_party_name = {
+		ideology = communism
+		long_name = rss_skvd_party_long
+		name = rss_skvd_party
+	}
+	set_country_flag = rss_skvd_takeover
+	set_country_flag = rss_skvd_administration
+	clr_country_flag = rss_skvd_won_civil_war
+	add_popularity = {
+		ideology = communism
+		popularity = 0.25
+	}
+	retire_country_leader = yes
+	GRF_danilka = { set_nationality = GRA }
+	add_country_leader_role = {
+		character = GRF_danilka
+		promote_leader = yes
+		country_leader = {
+			ideology = skvd_state
+			traits = { prince_of_terror }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	load_focus_tree = {
+		tree = rss_gra_skvd_civil_war_tree
+		keep_completed = yes
+	}
+	add_stability = -0.05
+	add_war_support = 0.05
+}
+
+rss_nova_skvd_victory = {
+	set_country_flag = rss_skvd_won_civil_war
+	set_country_flag = rss_skvd_administration
+	add_stability = 0.05
+	add_political_power = 50
+	load_focus_tree = {
+		tree = rss_gra_skvd_postwar_tree
+		keep_completed = yes
+	}
+}
+
+rss_nova_skvd_keep_administration = {
+	set_country_flag = rss_skvd_administration
+	add_stability = 0.03
+	add_political_power = 25
+}
+
+rss_nova_install_supreme_soviet = {
+	retire_country_leader = yes
+	GRF_nova_supreme_soviet = { set_nationality = GRA }
+	add_country_leader_role = {
+		character = GRF_nova_supreme_soviet
+		promote_leader = yes
+		country_leader = {
+			ideology = skvd_state
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	set_country_flag = rss_supreme_soviet_installed
+	clr_country_flag = rss_skvd_administration
+	add_stability = -0.10
+	add_ideas = rss_a_nation_in_ruin
+	load_focus_tree = {
+		tree = rss_gra_supreme_soviet_tree
+		keep_completed = yes
+	}
+}
