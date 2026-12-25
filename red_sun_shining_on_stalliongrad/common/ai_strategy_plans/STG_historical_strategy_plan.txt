@@ -102,6 +102,28 @@ STG_historical = {
 		rss_crimson_supply_corps
 		rss_crimson_people
 		rss_crimson_strongest
+		rss_vasya_second_plan
+		rss_vasya_great_construction
+		rss_vasya_socialist_accumulation
+		rss_vasya_technical_intelligentsia
+		rss_vasya_gosplan_reform
+		rss_vasya_second_plan_triumph
+		rss_vasya_party_monolith
+		rss_vasya_cadre_policy
+		rss_vasya_supreme_soviet
+		rss_vasya_constitution
+		rss_vasya_general_secretary_cult
+		rss_vasya_old_guard
+		rss_vasya_skvd_shield
+		rss_vasya_socialist_legality
+		rss_vasya_friendship_peoples
+		rss_vasya_church_revolution
+		rss_vasya_new_soviet_pony
+		rss_vasya_party_press
+		rss_vasya_socialism_one_country
+		rss_vasya_nova_legacy
+		rss_vasya_prepare_for_storm
+		rss_vasya_red_sun_shining
 	}
 	focus_factors = {
 	}

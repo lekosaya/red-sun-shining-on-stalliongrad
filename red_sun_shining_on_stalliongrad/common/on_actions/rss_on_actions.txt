@@ -57,6 +57,35 @@ on_actions = {
 			if = {
 				limit = {
 					original_tag = STG
+					has_country_flag = rss_congress_held
+					NOT = { has_country_flag = rss_midterm_congress_open }
+					NOT = { has_country_flag = rss_midterm_1_done }
+					date > 1011.1.1
+				}
+				country_event = { id = rss.100 days = 1 }
+			}
+			if = {
+				limit = {
+					original_tag = STG
+					has_country_flag = rss_congress_held
+					has_country_flag = rss_midterm_1_done
+					NOT = { has_country_flag = rss_midterm_congress_open }
+					NOT = { has_country_flag = rss_midterm_2_done }
+					date > 1015.1.1
+				}
+				country_event = { id = rss.100 days = 1 }
+			}
+			if = {
+				limit = {
+					original_tag = STG
+					has_country_flag = rss_midterm_congress_open
+					NOT = { has_country_flag = rss_midterm_congress_held }
+				}
+				rss_midterm_rival_campaign = yes
+			}
+			if = {
+				limit = {
+					original_tag = STG
 					NOT = { has_global_flag = rss_nova_civil_war_over }
 					any_country = {
 						original_tag = GRF

@@ -461,6 +461,203 @@ rss_party_line_category = {
 			rss_check_opposition_resolved = yes
 		}
 	}
+	# --- Mid-game Party Congress: declare support ---
+	rss_midterm_declare_vasya = {
+		icon = vasily_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			NOT = { has_country_flag = rss_midterm_support_vasya }
+		}
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		days_re_enable = 10
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_declare_vasya"
+			rss_midterm_declare_support_vasya = yes
+		}
+	}
+	rss_midterm_declare_altidiya = {
+		icon = red_star
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			NOT = { has_country_flag = rss_midterm_support_altidiya }
+		}
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		days_re_enable = 10
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_declare_altidiya"
+			rss_midterm_declare_support_altidiya = yes
+		}
+	}
+	rss_midterm_declare_sinister = {
+		icon = sinister_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			NOT = { has_country_flag = rss_midterm_support_sinister }
+		}
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		days_re_enable = 10
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_declare_sinister"
+			rss_midterm_declare_support_sinister = yes
+		}
+	}
+	rss_midterm_declare_darkwing = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			NOT = { has_country_flag = rss_midterm_support_darkwing }
+		}
+		available = {
+			has_political_power > 14
+		}
+		cost = 15
+		days_re_enable = 10
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_declare_darkwing"
+			rss_midterm_declare_support_darkwing = yes
+		}
+	}
+
+	# --- Mid-game Party Congress: campaign for the supported candidate ---
+	rss_midterm_campaign_vasya = {
+		icon = vasily_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			has_country_flag = rss_midterm_support_vasya
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_campaign_vasya"
+			rss_party_line_shift_vasya = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+	rss_midterm_campaign_altidiya = {
+		icon = red_star
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			has_country_flag = rss_midterm_support_altidiya
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_campaign_altidiya"
+			rss_party_line_shift_altidiya = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+	rss_midterm_campaign_sinister = {
+		icon = sinister_cutiemark
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			has_country_flag = rss_midterm_support_sinister
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_campaign_sinister"
+			rss_party_line_shift_sinister = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+	rss_midterm_campaign_darkwing = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+			has_country_flag = rss_midterm_support_darkwing
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 20
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_midterm_campaign_darkwing"
+			rss_party_line_shift_darkwing = yes
+			custom_effect_tooltip = rss_party_line_campaign_tt
+		}
+	}
+
+	# --- Convene the mid-game Party Congress early ---
+	rss_convene_midterm_congress = {
+		icon = generic_political_address
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_convene_midterm_congress"
+			rss_midterm_resolve_congress = yes
+		}
+	}
+
 }
 
 rss_famine_relief_category = {

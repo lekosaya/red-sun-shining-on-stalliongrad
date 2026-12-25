@@ -11,8 +11,10 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
 > intervention works from the 50% socialist capitulation mark. The Stalliongrad
 > army is now the **Crimson Army**, intervention is launched through **Operation
 > Crimson Snow**, and the Nova Griffonia civil war has full SKVD and Supreme Soviet
-> follow-up paths. Altidiya, Sinister and Dark Wing remain lighter placeholder
-> paths for now.
+> follow-up paths. The political game now continues past the first election with
+> **mid-game Party Congresses** (1011 and 1015) and a full **Vasiliy second-stage
+> tree**, the Second Five-Year Plan. Altidiya, Sinister and Dark Wing remain
+> lighter placeholder paths for now.
 
 ## Features
 
@@ -36,6 +38,32 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
   event respects your choice. After the Congress, you can **Empower the SKVD**
   and either **convict** (using the SKVD) or **marginalize** each defeated rival;
   resolving all three opposition leaders grants the **Party United** spirit.
+- **Mid-game Party Congresses.** A second Party Congress opens in **1011** and a
+  third in **1015**. Each resets the balance around the sitting General
+  Secretary (40% to their line, 20% to each rival), then rival delegations
+  campaign every month. During the Congress you can **declare support** for any
+  candidate and **campaign** for the one you back, or **convene the Congress**
+  early; otherwise it resolves after 180 days. If the sitting leader's line wins,
+  they stay. If a rival wins while you still back the sitting leader by a
+  **narrow margin (under 10 points)**, the leader stays but adopts the winner's
+  **party programme** and faction balance shifts. If the sitting leader loses by
+  **10 points or more**, or a different candidate wins while you are backing
+  another line, the winner **replaces the leader** using the existing leaders,
+  portraits and ideologies (including Sinister's `STG_SIN` cosmetic tag) and
+  their branch and second-stage tree becomes visible. All four leaders can win
+  or lose these Congresses.
+- **Vasiliy's second stage — The Second Five-Year Plan.** Once the first
+  mid-game Congress has concluded, Vasiliy unlocks a 22-focus second-act tree
+  below his existing branch: economic planning (Great Construction, Socialist
+  Accumulation, Technical Intelligentsia, Reformed Gosplan, Second Plan
+  Triumphant), party and constitution (Party Monolith, Cadre Policy, Supreme
+  Soviet, Stalliongrad Constitution, General Secretary's Cult, Old Guard's
+  Retirement), society and security (SKVD Shield, Socialist Legality, Friendship
+  of the Peoples, Church and Revolution, New Soviet Pony, Party Press) and
+  Socialism in One Country (Nova Griffonian Legacy, Prepare for the Storm, The
+  Red Sun Shines On). Each focus grants a new national spirit. Second-stage
+  trees for Altidiya, Sinister and Dark Wing are intentionally left for the next
+  major pass.
 - **The Palace of the Soviets.** The old Palace construction chain is kept and
   integrated into the new tree. The two weak Palace sub-focuses were removed.
   Completing the Palace grants the **Palace of the Soviets** national spirit
@@ -139,7 +167,7 @@ The submod is not on the Steam Workshop; install it as a local mod.
 
 ### Focus tree (`common/national_focus/STG.txt`)
 
-157 focuses, tree `id = stalliongrad`, centred on Vasiliy's economy and
+179 focuses, tree `id = stalliongrad`, centred on Vasiliy's economy and
 research: Altidiya's path is on the left, education and research sit between
 her and Vasiliy, Sinister and Dark Wing are on the right, foreign policy is
 below them, and the new military tree is detached into three separate army,
@@ -164,6 +192,9 @@ flag is set, so branches hide or appear immediately instead of after a reload.
   chosen) and **Agrarian Reform** (collectivisation, tractor stations, granaries,
   abundance and rural defence workshops); food problem and consumer goods; the
   full foreign policy branch.
+- **Vasiliy second stage:** a 22-focus tree below `vasya_2` (unlocked after the
+  first mid-game Congress) covering the Second Five-Year Plan, party and
+  constitution, security and society, and Socialism in One Country.
 - **New army tree:** Crimson Army pride centre trunk (expanded to "The
   Crimson Army Bows to No One!", gated after the Nova Griffonian civil war)
   with an expanded reclamation counterpart, then
@@ -184,24 +215,29 @@ flag is set, so branches hide or appear immediately instead of after a reload.
 
 - `common/scripted_effects/rss_effects.txt` — Party Line shifts, commits and
   normalisation, opposition-resolution check, famine advance (path-aware),
-  Gosplan progress and the SKVD takeover/victory/Supreme Soviet transitions.
+  Gosplan progress, mid-game Congress setup/campaigns/winner determination and
+  leader replacement/programme adoption, and the SKVD
+  takeover/victory/Supreme Soviet transitions.
 - `common/scripted_localisation/rss_scripted_localisation.txt` — dynamic Party
   Line balance and commitment readouts.
 - `common/scripted_guis/rss_party_line_gui.txt` + `interface/rss_party_line_gui.gui`
   — the custom Party Line support-analysis panel embedded in the decision tab.
-- `common/decisions/rss_decisions.txt` — 28 decisions: Party Line campaigns
-  (20-day cooldown), commits, SKVD/opposition decisions, famine relief, Gosplan
-  projects, **Operation Crimson Snow** and the repeatable Crimson Army
+- `common/decisions/rss_decisions.txt` — 37 decisions: Party Line campaigns
+  (20-day cooldown), commits, SKVD/opposition decisions, mid-game Congress
+  declarations/campaigns and convening, famine relief, Gosplan projects,
+  **Operation Crimson Snow** and the repeatable Crimson Army
   exercise/modernisation decisions.
 - `common/decisions/categories/rss_decision_categories.txt` — five categories.
-- `common/ideas/zzz_RSS_ideas.txt` — 119 new national spirits (palace, party,
+- `common/ideas/zzz_RSS_ideas.txt` — 145 new national spirits (palace, party,
   paths, expanded Crimson Army pride/branch/reclamation spirits, timed
   exercise/modernisation spirits, SKVD war/post-war, A Nation in Ruin stages,
-  navy, air, foreign policy).
-- `events/rss_events.txt` — 20 events in namespace `rss`: intro, Palace,
+  navy, air, foreign policy, the 22 Vasiliy second-stage spirits and four
+  mid-game party programmes).
+- `events/rss_events.txt` — 28 events in namespace `rss`: intro, Palace,
   Party Congress, leader ascension, Gosplan, Operation Crimson Snow (`rss.70`),
-  Nova Griffonian humiliation/victory (`rss.71`/`rss.72`), famine-over and the
-  four monthly rival-campaign events (`rss.80`-`rss.83`).
+  Nova Griffonian humiliation/victory (`rss.71`/`rss.72`), famine-over, the
+  four monthly rival-campaign events (`rss.80`-`rss.83`), and the mid-game
+  Party Congress chain (`rss.100`-`rss.107`).
 - `common/national_focus/rss_nova_griffonia.txt` — the SKVD civil-war tree, the
   SKVD post-war tree (purges, chromium/oil and resource rights, small military
   branch) and the Nova Griffonian Supreme Soviet reconstruction tree.
@@ -217,7 +253,8 @@ flag is set, so branches hide or appear immediately instead of after a reload.
   — shadows of EaW's files adding the `skvd_state` subideology for the SKVD
   State.
 - `common/on_actions/rss_on_actions.txt` — famine watcher, rival campaigns,
-  Nova Griffonian capitulation/victory detection and monthly safety nets.
+  mid-game Congress scheduling and monthly rival campaigning, Nova Griffonian
+  capitulation/victory detection and monthly safety nets.
 - `localisation/replace/english/rss_overrides_l_english.yml` — also overrides
   existing EaW text that referred to Stalliongrad's Red Army.
 - `common/decisions/STG_decisions.txt` — shadow of EaW's Stalliongrad decisions
@@ -251,7 +288,10 @@ flag is set, so branches hide or appear immediately instead of after a reload.
 
 ## Known limitations / placeholders
 
-- Altidiya, Sinister and Dark Wing paths are not yet full reworks.
+- Altidiya, Sinister and Dark Wing paths are not yet full reworks and do not
+  yet have second-stage trees of their own; Vasiliy's second stage is
+  implemented. Mid-game Congresses can still replace the leader with any of the
+  four.
 - The air force tree is intentionally a general buff package to be expanded in
   a later update.
 - All new focus icons reuse existing EaW or vanilla sprites; no custom focus
@@ -265,7 +305,8 @@ flag is set, so branches hide or appear immediately instead of after a reload.
 
 ## Roadmap
 
-- **M2:** full focus branches for Sinister, Altidiya and Dark Wing; expanded
-  foreign policy and military content; more famine and Palace events.
+- **M2:** full focus branches and second-stage trees for Sinister, Altidiya and
+  Dark Wing; expanded foreign policy and military content; more famine and
+  Palace events.
 - **M3:** polish, balance, compatibility checks against other EaW submods, and
   optional original art where needed.

@@ -4873,4 +4873,641 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
 	}
+
+	####################################################################
+	## VASILIY WHEATIN - SECOND STAGE: THE SECOND FIVE-YEAR PLAN
+	## Unlocks after the first mid-game Party Congress (1011).
+	####################################################################
+
+	focus = {
+		id = rss_vasya_second_plan
+		icon = GFX_goal_stg_socialist_construction
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = vasya_2
+		}
+		available = {
+			has_country_flag = rss_path_vasya
+		}
+		x = 32
+		y = 14
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_second_plan"
+			add_political_power = 75
+			add_stability = 0.03
+			add_ideas = rss_second_five_year_plan
+			set_country_flag = rss_vasya_second_plan_open
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	}
+
+	# --- Economic planning branch ---
+	focus = {
+		id = rss_vasya_great_construction
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_second_plan
+		}
+		x = 24
+		y = 15
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_great_construction"
+			add_political_power = 25
+			add_ideas = rss_great_construction
+			153 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			225 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			332 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_vasya_socialist_accumulation
+		icon = GFX_goal_stg_factory_production
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_great_construction
+		}
+		x = 24
+		y = 16
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_socialist_accumulation"
+			add_ideas = rss_socialist_accumulation
+			add_war_support = 0.02
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_vasya_technical_intelligentsia
+		icon = GFX_goal_stg_universities
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_socialist_accumulation
+		}
+		x = 24
+		y = 17
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_technical_intelligentsia"
+			add_ideas = rss_technical_intelligentsia
+			add_research_slot = 1
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_vasya_gosplan_reform
+		icon = GFX_goal_stg_socialist_industry
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_technical_intelligentsia
+		}
+		x = 24
+		y = 18
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_gosplan_reform"
+			add_ideas = rss_reformed_gosplan
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_vasya_second_plan_triumph
+		icon = GFX_goal_stalliongrad_tractor
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_gosplan_reform
+		}
+		x = 24
+		y = 19
+		ai_will_do = {
+			factor = 35
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_second_plan_triumph"
+			add_ideas = rss_second_plan_triumph
+			add_political_power = 100
+			add_stability = 0.04
+			add_war_support = 0.03
+			set_country_flag = rss_vasya_second_plan_triumph
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	}
+
+	# --- Party and constitution branch ---
+	focus = {
+		id = rss_vasya_party_monolith
+		icon = GFX_goal_stg_socialist_flagwave
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_second_plan
+		}
+		x = 28
+		y = 15
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_party_monolith"
+			add_ideas = rss_party_monolith
+			add_political_power = 50
+			add_stability = 0.02
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_vasya_cadre_policy
+		icon = GFX_goal_stg_socialist_officer
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_party_monolith
+		}
+		x = 28
+		y = 16
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_cadre_policy"
+			add_ideas = rss_cadre_policy
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_vasya_supreme_soviet
+		icon = GFX_goal_stg_palace
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_cadre_policy
+		}
+		x = 28
+		y = 17
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_supreme_soviet"
+			add_ideas = rss_supreme_soviet_sessions
+			add_political_power = 50
+			add_stability = 0.02
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_vasya_constitution
+		icon = GFX_goal_stg_socialist_justice
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_supreme_soviet
+		}
+		x = 28
+		y = 18
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_constitution"
+			add_ideas = rss_stalliongrad_constitution
+			add_stability = 0.05
+			add_political_power = 100
+			set_country_flag = rss_constitution_adopted
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_vasya_general_secretary_cult
+		icon = GFX_goal_vasya
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_constitution
+		}
+		x = 28
+		y = 19
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_general_secretary_cult"
+			add_ideas = rss_general_secretary_cult
+			add_war_support = 0.04
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	focus = {
+		id = rss_vasya_old_guard
+		icon = GFX_goal_purge
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_general_secretary_cult
+		}
+		x = 28
+		y = 20
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_old_guard"
+			add_ideas = rss_new_cadres
+			add_political_power = 75
+			add_stability = 0.02
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	# --- Society, security and culture branch ---
+	focus = {
+		id = rss_vasya_skvd_shield
+		icon = GFX_goal_stg_defending_the_revolution
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_second_plan
+		}
+		x = 32
+		y = 15
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_skvd_shield"
+			add_ideas = rss_skvd_shield
+			add_stability = 0.02
+			add_war_support = 0.02
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_vasya_socialist_legality
+		icon = GFX_goal_conditions
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_skvd_shield
+		}
+		x = 32
+		y = 16
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_socialist_legality"
+			add_ideas = rss_socialist_legality
+			add_stability = 0.03
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_vasya_friendship_peoples
+		icon = GFX_goal_socialist_union
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_socialist_legality
+		}
+		x = 32
+		y = 17
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_friendship_peoples"
+			add_ideas = rss_friendship_of_peoples
+			add_stability = 0.03
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_vasya_church_revolution
+		icon = GFX_goal_stg_propaganda
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_friendship_peoples
+		}
+		x = 32
+		y = 18
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_church_revolution"
+			add_ideas = rss_church_and_revolution
+			add_stability = 0.03
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_vasya_new_soviet_pony
+		icon = GFX_goal_stg_bulb
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_church_revolution
+		}
+		x = 32
+		y = 19
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_new_soviet_pony"
+			add_ideas = rss_new_soviet_pony
+			add_war_support = 0.03
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_vasya_party_press
+		icon = GFX_goal_stg_socialist_progress
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_new_soviet_pony
+		}
+		x = 32
+		y = 20
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_party_press"
+			add_ideas = rss_party_press
+			add_political_power = 50
+			add_stability = 0.02
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	# --- Socialism in One Country and foreign policy branch ---
+	focus = {
+		id = rss_vasya_socialism_one_country
+		icon = GFX_goal_stg_socialist_cooperation
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_second_plan
+		}
+		x = 36
+		y = 15
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_socialism_one_country"
+			add_ideas = rss_socialism_in_one_country
+			add_political_power = 50
+			add_stability = 0.02
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = rss_vasya_nova_legacy
+		icon = GFX_goal_stg_grf
+		cost = 8
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_socialism_one_country
+		}
+		available = {
+			has_global_flag = rss_nova_civil_war_over
+		}
+		x = 36
+		y = 16
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_nova_legacy"
+			add_ideas = rss_nova_griffonian_legacy
+			add_political_power = 50
+			add_stability = 0.02
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_vasya_prepare_for_storm
+		icon = GFX_goal_generic_pony_soldier
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_nova_legacy
+		}
+		x = 36
+		y = 17
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_prepare_for_storm"
+			add_ideas = rss_prepare_for_storm
+			add_war_support = 0.05
+			army_experience = 25
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_vasya_red_sun_shining
+		icon = GFX_goal_world_revolution
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_path_altidiya }
+			NOT = { has_country_flag = rss_path_sinister }
+			NOT = { has_country_flag = rss_path_darkwing }
+			has_country_flag = rss_midterm_1_done
+		}
+		prerequisite = {
+			focus = rss_vasya_prepare_for_storm
+		}
+		x = 36
+		y = 18
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_vasya_red_sun_shining"
+			add_ideas = rss_red_sun_shining
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+			set_country_flag = rss_vasya_second_stage_complete
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+	}
+
 }

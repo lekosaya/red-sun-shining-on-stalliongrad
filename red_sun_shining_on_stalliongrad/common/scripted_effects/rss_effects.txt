@@ -283,3 +283,464 @@ rss_nova_install_supreme_soviet = {
 		keep_completed = yes
 	}
 }
+# --- MID-GAME PARTY CONGRESSES -------------------------------------------------
+# The first mid-game Congress opens in 1011 and a second in 1015. Support is
+# reset to a baseline around the current General Secretary, then shifted by
+# declarations, campaigns and monthly rival campaigns. If the Congress elects a
+# different candidate the leader is replaced. If the current leader loses by a
+# small margin while still supported, the leader stays but adopts the winning
+# line's programme.
+
+rss_midterm_open_setup = {
+	clr_country_flag = rss_midterm_congress_held
+	set_country_flag = rss_midterm_congress_open
+	clr_country_flag = rss_midterm_support_vasya
+	clr_country_flag = rss_midterm_support_altidiya
+	clr_country_flag = rss_midterm_support_sinister
+	clr_country_flag = rss_midterm_support_darkwing
+	clr_country_flag = rss_midterm_first
+	clr_country_flag = rss_midterm_second
+	if = {
+		limit = { has_country_flag = rss_path_vasya }
+		set_variable = { var = rss_support_vasya value = 40 }
+		set_variable = { var = rss_support_altidiya value = 20 }
+		set_variable = { var = rss_support_sinister value = 20 }
+		set_variable = { var = rss_support_darkwing value = 20 }
+		set_country_flag = rss_midterm_support_vasya
+	}
+	else_if = {
+		limit = { has_country_flag = rss_path_altidiya }
+		set_variable = { var = rss_support_vasya value = 20 }
+		set_variable = { var = rss_support_altidiya value = 40 }
+		set_variable = { var = rss_support_sinister value = 20 }
+		set_variable = { var = rss_support_darkwing value = 20 }
+		set_country_flag = rss_midterm_support_altidiya
+	}
+	else_if = {
+		limit = { has_country_flag = rss_path_sinister }
+		set_variable = { var = rss_support_vasya value = 20 }
+		set_variable = { var = rss_support_altidiya value = 20 }
+		set_variable = { var = rss_support_sinister value = 40 }
+		set_variable = { var = rss_support_darkwing value = 20 }
+		set_country_flag = rss_midterm_support_sinister
+	}
+	else_if = {
+		limit = { has_country_flag = rss_path_darkwing }
+		set_variable = { var = rss_support_vasya value = 20 }
+		set_variable = { var = rss_support_altidiya value = 20 }
+		set_variable = { var = rss_support_sinister value = 20 }
+		set_variable = { var = rss_support_darkwing value = 40 }
+		set_country_flag = rss_midterm_support_darkwing
+	}
+	else = {
+		set_country_flag = rss_path_vasya
+		set_variable = { var = rss_support_vasya value = 40 }
+		set_variable = { var = rss_support_altidiya value = 20 }
+		set_variable = { var = rss_support_sinister value = 20 }
+		set_variable = { var = rss_support_darkwing value = 20 }
+		set_country_flag = rss_midterm_support_vasya
+	}
+	if = {
+		limit = { NOT = { has_country_flag = rss_midterm_1_done } }
+		set_country_flag = rss_midterm_first
+	}
+	else = {
+		set_country_flag = rss_midterm_second
+	}
+}
+
+# Monthly rival campaigns during an open mid-game Congress.
+rss_midterm_shift_vasya = {
+	add_to_variable = { var = rss_support_vasya value = 12 }
+	add_to_variable = { var = rss_support_altidiya value = -4 }
+	add_to_variable = { var = rss_support_sinister value = -4 }
+	add_to_variable = { var = rss_support_darkwing value = -4 }
+	rss_party_line_normalize = yes
+}
+rss_midterm_shift_altidiya = {
+	add_to_variable = { var = rss_support_altidiya value = 12 }
+	add_to_variable = { var = rss_support_vasya value = -4 }
+	add_to_variable = { var = rss_support_sinister value = -4 }
+	add_to_variable = { var = rss_support_darkwing value = -4 }
+	rss_party_line_normalize = yes
+}
+rss_midterm_shift_sinister = {
+	add_to_variable = { var = rss_support_sinister value = 12 }
+	add_to_variable = { var = rss_support_vasya value = -4 }
+	add_to_variable = { var = rss_support_altidiya value = -4 }
+	add_to_variable = { var = rss_support_darkwing value = -4 }
+	rss_party_line_normalize = yes
+}
+rss_midterm_shift_darkwing = {
+	add_to_variable = { var = rss_support_darkwing value = 12 }
+	add_to_variable = { var = rss_support_vasya value = -4 }
+	add_to_variable = { var = rss_support_altidiya value = -4 }
+	add_to_variable = { var = rss_support_sinister value = -4 }
+	rss_party_line_normalize = yes
+}
+
+rss_midterm_rival_campaign = {
+	if = {
+		limit = { has_country_flag = rss_midterm_support_vasya }
+		random_list = {
+			33 = { rss_midterm_shift_altidiya = yes }
+			33 = { rss_midterm_shift_sinister = yes }
+			34 = { rss_midterm_shift_darkwing = yes }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = rss_midterm_support_altidiya }
+		random_list = {
+			33 = { rss_midterm_shift_vasya = yes }
+			33 = { rss_midterm_shift_sinister = yes }
+			34 = { rss_midterm_shift_darkwing = yes }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = rss_midterm_support_sinister }
+		random_list = {
+			33 = { rss_midterm_shift_vasya = yes }
+			33 = { rss_midterm_shift_altidiya = yes }
+			34 = { rss_midterm_shift_darkwing = yes }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = rss_midterm_support_darkwing }
+		random_list = {
+			33 = { rss_midterm_shift_vasya = yes }
+			33 = { rss_midterm_shift_altidiya = yes }
+			34 = { rss_midterm_shift_sinister = yes }
+		}
+	}
+	else = {
+		random_list = {
+			25 = { rss_midterm_shift_vasya = yes }
+			25 = { rss_midterm_shift_altidiya = yes }
+			25 = { rss_midterm_shift_sinister = yes }
+			25 = { rss_midterm_shift_darkwing = yes }
+		}
+	}
+}
+
+# Declaring support for a candidate for the mid-game Congress.
+rss_midterm_declare_support_vasya = {
+	clr_country_flag = rss_midterm_support_altidiya
+	clr_country_flag = rss_midterm_support_sinister
+	clr_country_flag = rss_midterm_support_darkwing
+	set_country_flag = rss_midterm_support_vasya
+	add_to_variable = { var = rss_support_vasya value = 3 }
+	add_to_variable = { var = rss_support_altidiya value = -1 }
+	add_to_variable = { var = rss_support_sinister value = -1 }
+	add_to_variable = { var = rss_support_darkwing value = -1 }
+	rss_party_line_normalize = yes
+}
+rss_midterm_declare_support_altidiya = {
+	clr_country_flag = rss_midterm_support_vasya
+	clr_country_flag = rss_midterm_support_sinister
+	clr_country_flag = rss_midterm_support_darkwing
+	set_country_flag = rss_midterm_support_altidiya
+	add_to_variable = { var = rss_support_altidiya value = 3 }
+	add_to_variable = { var = rss_support_vasya value = -1 }
+	add_to_variable = { var = rss_support_sinister value = -1 }
+	add_to_variable = { var = rss_support_darkwing value = -1 }
+	rss_party_line_normalize = yes
+}
+rss_midterm_declare_support_sinister = {
+	clr_country_flag = rss_midterm_support_vasya
+	clr_country_flag = rss_midterm_support_altidiya
+	clr_country_flag = rss_midterm_support_darkwing
+	set_country_flag = rss_midterm_support_sinister
+	add_to_variable = { var = rss_support_sinister value = 3 }
+	add_to_variable = { var = rss_support_vasya value = -1 }
+	add_to_variable = { var = rss_support_altidiya value = -1 }
+	add_to_variable = { var = rss_support_darkwing value = -1 }
+	rss_party_line_normalize = yes
+}
+rss_midterm_declare_support_darkwing = {
+	clr_country_flag = rss_midterm_support_vasya
+	clr_country_flag = rss_midterm_support_altidiya
+	clr_country_flag = rss_midterm_support_sinister
+	set_country_flag = rss_midterm_support_darkwing
+	add_to_variable = { var = rss_support_darkwing value = 3 }
+	add_to_variable = { var = rss_support_vasya value = -1 }
+	add_to_variable = { var = rss_support_altidiya value = -1 }
+	add_to_variable = { var = rss_support_sinister value = -1 }
+	rss_party_line_normalize = yes
+}
+
+rss_midterm_determine_winner = {
+	clr_country_flag = rss_midterm_winner_vasya
+	clr_country_flag = rss_midterm_winner_altidiya
+	clr_country_flag = rss_midterm_winner_sinister
+	clr_country_flag = rss_midterm_winner_darkwing
+	if = {
+		limit = {
+			has_country_flag = rss_path_vasya
+			check_variable = { var = rss_support_vasya value = rss_support_altidiya compare = greater_than_or_equals }
+			check_variable = { var = rss_support_vasya value = rss_support_sinister compare = greater_than_or_equals }
+			check_variable = { var = rss_support_vasya value = rss_support_darkwing compare = greater_than_or_equals }
+		}
+		set_country_flag = rss_midterm_winner_vasya
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rss_path_altidiya
+			check_variable = { var = rss_support_altidiya value = rss_support_vasya compare = greater_than_or_equals }
+			check_variable = { var = rss_support_altidiya value = rss_support_sinister compare = greater_than_or_equals }
+			check_variable = { var = rss_support_altidiya value = rss_support_darkwing compare = greater_than_or_equals }
+		}
+		set_country_flag = rss_midterm_winner_altidiya
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rss_path_sinister
+			check_variable = { var = rss_support_sinister value = rss_support_vasya compare = greater_than_or_equals }
+			check_variable = { var = rss_support_sinister value = rss_support_altidiya compare = greater_than_or_equals }
+			check_variable = { var = rss_support_sinister value = rss_support_darkwing compare = greater_than_or_equals }
+		}
+		set_country_flag = rss_midterm_winner_sinister
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rss_path_darkwing
+			check_variable = { var = rss_support_darkwing value = rss_support_vasya compare = greater_than_or_equals }
+			check_variable = { var = rss_support_darkwing value = rss_support_altidiya compare = greater_than_or_equals }
+			check_variable = { var = rss_support_darkwing value = rss_support_sinister compare = greater_than_or_equals }
+		}
+		set_country_flag = rss_midterm_winner_darkwing
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = rss_support_vasya value = rss_support_altidiya compare = greater_than_or_equals }
+			check_variable = { var = rss_support_vasya value = rss_support_sinister compare = greater_than_or_equals }
+			check_variable = { var = rss_support_vasya value = rss_support_darkwing compare = greater_than_or_equals }
+		}
+		set_country_flag = rss_midterm_winner_vasya
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = rss_support_altidiya value = rss_support_vasya compare = greater_than }
+			check_variable = { var = rss_support_altidiya value = rss_support_sinister compare = greater_than_or_equals }
+			check_variable = { var = rss_support_altidiya value = rss_support_darkwing compare = greater_than_or_equals }
+		}
+		set_country_flag = rss_midterm_winner_altidiya
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = rss_support_sinister value = rss_support_vasya compare = greater_than }
+			check_variable = { var = rss_support_sinister value = rss_support_altidiya compare = greater_than }
+			check_variable = { var = rss_support_sinister value = rss_support_darkwing compare = greater_than_or_equals }
+		}
+		set_country_flag = rss_midterm_winner_sinister
+	}
+	else = {
+		set_country_flag = rss_midterm_winner_darkwing
+	}
+}
+
+rss_midterm_adopt_programme = {
+	if = { limit = { has_idea = rss_programme_vasya } remove_ideas = rss_programme_vasya }
+	if = { limit = { has_idea = rss_programme_altidiya } remove_ideas = rss_programme_altidiya }
+	if = { limit = { has_idea = rss_programme_sinister } remove_ideas = rss_programme_sinister }
+	if = { limit = { has_idea = rss_programme_darkwing } remove_ideas = rss_programme_darkwing }
+	clr_country_flag = rss_policy_vasya
+	clr_country_flag = rss_policy_altidiya
+	clr_country_flag = rss_policy_sinister
+	clr_country_flag = rss_policy_darkwing
+	if = {
+		limit = { has_country_flag = rss_midterm_winner_vasya }
+		add_ideas = rss_programme_vasya
+		set_country_flag = rss_policy_vasya
+		rss_party_line_shift_vasya = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rss_midterm_winner_altidiya }
+		add_ideas = rss_programme_altidiya
+		set_country_flag = rss_policy_altidiya
+		rss_party_line_shift_altidiya = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rss_midterm_winner_sinister }
+		add_ideas = rss_programme_sinister
+		set_country_flag = rss_policy_sinister
+		rss_party_line_shift_sinister = yes
+	}
+	else_if = {
+		limit = { has_country_flag = rss_midterm_winner_darkwing }
+		add_ideas = rss_programme_darkwing
+		set_country_flag = rss_policy_darkwing
+		rss_party_line_shift_darkwing = yes
+	}
+}
+
+rss_midterm_install_leader_vasya = {
+	clr_country_flag = rss_path_altidiya
+	clr_country_flag = rss_path_sinister
+	clr_country_flag = rss_path_darkwing
+	clr_country_flag = rss_path_vasya
+	clr_country_flag = rss_leader_altidiya
+	clr_country_flag = sinister_elected
+	clr_country_flag = darkwing_elected
+	clr_country_flag = vasya_elected
+	set_country_flag = rss_path_vasya
+	set_country_flag = vasya_elected
+	retire_country_leader = yes
+	promote_character = {
+		character = STG_vasiliy_wheatin
+		ideology = leninism
+	}
+	drop_cosmetic_tag = yes
+	rss_midterm_adopt_programme = yes
+	add_stability = -0.02
+}
+rss_midterm_install_leader_altidiya = {
+	clr_country_flag = rss_path_vasya
+	clr_country_flag = rss_path_sinister
+	clr_country_flag = rss_path_darkwing
+	clr_country_flag = rss_path_altidiya
+	clr_country_flag = vasya_elected
+	clr_country_flag = sinister_elected
+	clr_country_flag = darkwing_elected
+	clr_country_flag = rss_leader_altidiya
+	set_country_flag = rss_path_altidiya
+	set_country_flag = rss_leader_altidiya
+	retire_country_leader = yes
+	promote_character = {
+		character = STG_altidiya
+		ideology = leninism
+	}
+	drop_cosmetic_tag = yes
+	rss_midterm_adopt_programme = yes
+	add_stability = -0.02
+}
+rss_midterm_install_leader_sinister = {
+	clr_country_flag = rss_path_vasya
+	clr_country_flag = rss_path_altidiya
+	clr_country_flag = rss_path_darkwing
+	clr_country_flag = rss_path_sinister
+	clr_country_flag = vasya_elected
+	clr_country_flag = rss_leader_altidiya
+	clr_country_flag = darkwing_elected
+	clr_country_flag = sinister_elected
+	set_country_flag = rss_path_sinister
+	set_country_flag = sinister_elected
+	retire_country_leader = yes
+	promote_character = {
+		character = STG_sinister_serov
+		ideology = stalinism
+	}
+	set_cosmetic_tag = STG_SIN
+	rss_midterm_adopt_programme = yes
+	add_stability = -0.02
+}
+rss_midterm_install_leader_darkwing = {
+	clr_country_flag = rss_path_vasya
+	clr_country_flag = rss_path_altidiya
+	clr_country_flag = rss_path_sinister
+	clr_country_flag = rss_path_darkwing
+	clr_country_flag = vasya_elected
+	clr_country_flag = rss_leader_altidiya
+	clr_country_flag = sinister_elected
+	clr_country_flag = darkwing_elected
+	set_country_flag = rss_path_darkwing
+	set_country_flag = darkwing_elected
+	retire_country_leader = yes
+	promote_character = {
+		character = STG_dark_wing
+		ideology = leninism
+	}
+	drop_cosmetic_tag = yes
+	rss_midterm_adopt_programme = yes
+	add_stability = -0.02
+}
+
+rss_midterm_resolve_congress = {
+	if = {
+		limit = {
+			has_country_flag = rss_midterm_congress_open
+			NOT = { has_country_flag = rss_midterm_congress_held }
+		}
+		rss_midterm_determine_winner = yes
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						has_country_flag = rss_midterm_support_vasya
+						has_country_flag = rss_midterm_support_altidiya
+						has_country_flag = rss_midterm_support_sinister
+						has_country_flag = rss_midterm_support_darkwing
+					}
+				}
+			}
+			if = { limit = { has_country_flag = rss_path_vasya } set_country_flag = rss_midterm_support_vasya }
+			else_if = { limit = { has_country_flag = rss_path_altidiya } set_country_flag = rss_midterm_support_altidiya }
+			else_if = { limit = { has_country_flag = rss_path_sinister } set_country_flag = rss_midterm_support_sinister }
+			else = { set_country_flag = rss_midterm_support_darkwing }
+		}
+		if = { limit = { has_country_flag = rss_midterm_winner_vasya } set_variable = { var = rss_midterm_winner_support value = rss_support_vasya } }
+		else_if = { limit = { has_country_flag = rss_midterm_winner_altidiya } set_variable = { var = rss_midterm_winner_support value = rss_support_altidiya } }
+		else_if = { limit = { has_country_flag = rss_midterm_winner_sinister } set_variable = { var = rss_midterm_winner_support value = rss_support_sinister } }
+		else = { set_variable = { var = rss_midterm_winner_support value = rss_support_darkwing } }
+		if = { limit = { has_country_flag = rss_path_vasya } set_variable = { var = rss_midterm_current_support value = rss_support_vasya } }
+		else_if = { limit = { has_country_flag = rss_path_altidiya } set_variable = { var = rss_midterm_current_support value = rss_support_altidiya } }
+		else_if = { limit = { has_country_flag = rss_path_sinister } set_variable = { var = rss_midterm_current_support value = rss_support_sinister } }
+		else = { set_variable = { var = rss_midterm_current_support value = rss_support_darkwing } }
+		set_variable = { var = rss_midterm_margin value = rss_midterm_winner_support }
+		subtract_from_variable = { var = rss_midterm_margin value = rss_midterm_current_support }
+		clr_country_flag = rss_midterm_player_backed_rival
+		clr_country_flag = rss_midterm_wide_loss
+		if = { limit = { has_country_flag = rss_path_vasya NOT = { has_country_flag = rss_midterm_support_vasya } } set_country_flag = rss_midterm_player_backed_rival }
+		else_if = { limit = { has_country_flag = rss_path_altidiya NOT = { has_country_flag = rss_midterm_support_altidiya } } set_country_flag = rss_midterm_player_backed_rival }
+		else_if = { limit = { has_country_flag = rss_path_sinister NOT = { has_country_flag = rss_midterm_support_sinister } } set_country_flag = rss_midterm_player_backed_rival }
+		else_if = { limit = { has_country_flag = rss_path_darkwing NOT = { has_country_flag = rss_midterm_support_darkwing } } set_country_flag = rss_midterm_player_backed_rival }
+		if = { limit = { check_variable = { var = rss_midterm_margin value = 10 compare = greater_than_or_equals } } set_country_flag = rss_midterm_wide_loss }
+		if = {
+			limit = {
+				OR = {
+					AND = { has_country_flag = rss_path_vasya has_country_flag = rss_midterm_winner_vasya }
+					AND = { has_country_flag = rss_path_altidiya has_country_flag = rss_midterm_winner_altidiya }
+					AND = { has_country_flag = rss_path_sinister has_country_flag = rss_midterm_winner_sinister }
+					AND = { has_country_flag = rss_path_darkwing has_country_flag = rss_midterm_winner_darkwing }
+				}
+			}
+			add_political_power = 25
+			add_stability = 0.02
+			country_event = { id = rss.102 days = 1 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_country_flag = rss_midterm_player_backed_rival
+					has_country_flag = rss_midterm_wide_loss
+				}
+			}
+			if = { limit = { has_country_flag = rss_midterm_winner_vasya } rss_midterm_install_leader_vasya = yes }
+			else_if = { limit = { has_country_flag = rss_midterm_winner_altidiya } rss_midterm_install_leader_altidiya = yes }
+			else_if = { limit = { has_country_flag = rss_midterm_winner_sinister } rss_midterm_install_leader_sinister = yes }
+			else_if = { limit = { has_country_flag = rss_midterm_winner_darkwing } rss_midterm_install_leader_darkwing = yes }
+			if = { limit = { has_country_flag = rss_midterm_winner_vasya } country_event = { id = rss.104 days = 1 } }
+			else_if = { limit = { has_country_flag = rss_midterm_winner_altidiya } country_event = { id = rss.105 days = 1 } }
+			else_if = { limit = { has_country_flag = rss_midterm_winner_sinister } country_event = { id = rss.106 days = 1 } }
+			else = { country_event = { id = rss.107 days = 1 } }
+		}
+		else = {
+			add_stability = -0.02
+			rss_midterm_adopt_programme = yes
+			set_country_flag = rss_midterm_policy_change
+			country_event = { id = rss.103 days = 1 }
+		}
+		clr_country_flag = rss_midterm_congress_open
+		set_country_flag = rss_midterm_congress_held
+		if = {
+			limit = { has_country_flag = rss_midterm_first }
+			clr_country_flag = rss_midterm_first
+			set_country_flag = rss_midterm_1_done
+		}
+		else_if = {
+			limit = { has_country_flag = rss_midterm_second }
+			clr_country_flag = rss_midterm_second
+			set_country_flag = rss_midterm_2_done
+		}
+		mark_focus_tree_layout_dirty = yes
+	}
+}

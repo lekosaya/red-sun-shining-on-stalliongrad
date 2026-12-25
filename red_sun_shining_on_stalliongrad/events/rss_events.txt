@@ -584,3 +584,115 @@ country_event = {
 		add_war_support = 0.05
 	}
 }
+####################################################################
+## MID-GAME PARTY CONGRESSES (1011 and 1015)
+####################################################################
+
+country_event = {
+	id = rss.100
+	immediate = {
+		log = "[GetDateText]: [Root.GetName]: event rss.100"
+		rss_midterm_open_setup = yes
+		country_event = { id = rss.101 days = 180 }
+	}
+	title = rss.100.t
+	desc = rss.100.d
+	picture = GFX_event_stg_pairlament
+	is_triggered_only = yes
+	option = {
+		name = rss.100.a
+	}
+}
+
+country_event = {
+	id = rss.101
+	trigger = {
+		has_country_flag = rss_midterm_congress_open
+		NOT = { has_country_flag = rss_midterm_congress_held }
+	}
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.101" }
+	title = rss.101.t
+	desc = rss.101.d
+	picture = GFX_event_stg_pairlament2
+	is_triggered_only = yes
+	option = {
+		name = rss.101.a
+		rss_midterm_resolve_congress = yes
+	}
+}
+
+country_event = {
+	id = rss.102
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.102" }
+	title = rss.102.t
+	desc = rss.102.d
+	picture = GFX_event_stalliongrad_tower
+	is_triggered_only = yes
+	option = {
+		name = rss.102.a
+	}
+}
+
+country_event = {
+	id = rss.103
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.103" }
+	title = rss.103.t
+	desc = rss.103.d
+	picture = GFX_event_stg_pairlament
+	is_triggered_only = yes
+	option = {
+		name = rss.103.a
+	}
+}
+
+country_event = {
+	id = rss.104
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.104" }
+	title = rss.104.t
+	desc = rss.104.d
+	picture = GFX_event_vasya_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.104.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rss.105
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.105" }
+	title = rss.105.t
+	desc = rss.105.d
+	picture = GFX_event_stalliongrad
+	is_triggered_only = yes
+	option = {
+		name = rss.105.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rss.106
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.106" }
+	title = rss.106.t
+	desc = rss.106.d
+	picture = GFX_event_sinister_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.106.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = rss.107
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.107" }
+	title = rss.107.t
+	desc = rss.107.d
+	picture = GFX_event_darkwing_stg
+	is_triggered_only = yes
+	option = {
+		name = rss.107.a
+		add_political_power = 25
+	}
+}

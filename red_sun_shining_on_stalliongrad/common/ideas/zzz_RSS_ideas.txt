@@ -2047,5 +2047,397 @@ ideas = {
 				experience_gain_army_factor = 0.05
 			}
 		}
+		# --- Vasiliy second stage: the Second Five-Year Plan and party programme ---
+
+		rss_second_five_year_plan = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+				political_power_gain = 0.03
+			}
+		}
+		rss_great_construction = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_factory = 0.03
+				production_speed_buildings_factor = 0.05
+				stability_factor = 0.02
+			}
+		}
+		rss_socialist_accumulation = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_factory = 0.08
+				production_speed_buildings_factor = 0.05
+				stability_factor = -0.01
+			}
+		}
+		rss_technical_intelligentsia = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				research_speed_factor = 0.04
+				industrial_capacity_factory = 0.02
+			}
+		}
+		rss_reformed_gosplan = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+				consumer_goods_factor = -0.03
+			}
+		}
+		rss_second_plan_triumph = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_factory = 0.08
+				production_speed_buildings_factor = 0.05
+				stability_factor = 0.03
+			}
+		}
+		rss_party_monolith = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+				war_support_factor = 0.02
+			}
+		}
+		rss_cadre_policy = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = 0.02
+				experience_gain_army_factor = 0.05
+			}
+		}
+		rss_supreme_soviet_sessions = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_palace_constructed
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+			}
+		}
+		rss_stalliongrad_constitution = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_progressive_leader
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.04
+				war_support_factor = 0.02
+			}
+		}
+		rss_general_secretary_cult = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				political_power_gain = 0.05
+				war_support_factor = 0.05
+				stability_factor = 0.02
+			}
+		}
+		rss_new_cadres = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.03
+				research_speed_factor = 0.02
+			}
+		}
+		rss_skvd_shield = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_sinister_conscription_law
+			modifier = {
+				stability_factor = 0.03
+				war_support_factor = 0.02
+			}
+		}
+		rss_socialist_legality = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_progressive_leader
+			modifier = {
+				stability_factor = 0.04
+				political_power_gain = 0.03
+			}
+		}
+		rss_friendship_of_peoples = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				stability_factor = 0.03
+				army_core_defence_factor = 0.05
+				resistance_damage_to_garrison = 0.05
+			}
+		}
+		rss_church_and_revolution = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				stability_factor = 0.02
+				war_support_factor = 0.02
+			}
+		}
+		rss_new_soviet_pony = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_workers_culture
+			modifier = {
+				stability_factor = 0.03
+				research_speed_factor = 0.03
+				war_support_factor = 0.02
+			}
+		}
+		rss_party_press = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				political_power_gain = 0.05
+				stability_factor = 0.02
+				war_support_factor = 0.02
+			}
+		}
+		rss_socialism_in_one_country = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_trade_relations_with_stalliongrad
+			modifier = {
+				stability_factor = 0.04
+				industrial_capacity_factory = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+		rss_nova_griffonian_legacy = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_trade_relations_with_stalliongrad
+			modifier = {
+				industrial_capacity_factory = 0.03
+				political_power_gain = 0.03
+				stability_factor = 0.02
+			}
+		}
+		rss_prepare_for_storm = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				war_support_factor = 0.05
+				army_defence_factor = 0.05
+				army_org_factor = 0.03
+			}
+		}
+		rss_red_sun_shining = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+				war_support_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		# --- Mid-game Party Congress: adopted party programmes ---
+
+		rss_programme_vasya = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+		rss_programme_altidiya = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_workers_culture
+			modifier = {
+				stability_factor = 0.03
+				political_power_gain = 0.03
+				research_speed_factor = 0.03
+			}
+		}
+		rss_programme_sinister = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_sinister_conscription_law
+			modifier = {
+				war_support_factor = 0.05
+				army_defence_factor = 0.05
+				stability_factor = 0.02
+			}
+		}
+		rss_programme_darkwing = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_progressive_leader
+			modifier = {
+				stability_factor = 0.04
+				political_power_gain = 0.05
+				consumer_goods_factor = -0.03
+			}
+		}
+
 	}
 }

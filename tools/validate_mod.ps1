@@ -516,7 +516,7 @@ foreach ($rootId in $catIds) {
         }
     }
 }
-Check ($decisionCount -eq 28) ("New decisions defined: " + $decisionCount)
+Check ($decisionCount -eq 37) ("New decisions defined: " + $decisionCount)
 Check ($missingDecisionRefs.Count -eq 0) 'Decision icons, localisation and tooltips resolve'
 if ($missingDecisionRefs.Count -gt 0) { Write-Host ('       - ' + (($missingDecisionRefs | Select-Object -Unique) -join ', ')) }
 
