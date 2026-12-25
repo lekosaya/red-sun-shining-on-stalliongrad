@@ -187,9 +187,13 @@ flag is set, so branches hide or appear immediately instead of after a reload.
 - `common/national_focus/rss_nova_griffonia.txt` — the SKVD civil-war tree, the
   SKVD post-war tree (purges, chromium/oil and resource rights, small military
   branch) and the Nova Griffonian Supreme Soviet reconstruction tree.
-- `common/characters/rss_characters.txt`, `interface/rss_portraits.gfx` and
-  `history/countries/GRF - Griffon.txt` — Danilka and the Nova Griffonian
-  Supreme Soviet characters, with placeholders reusing EaW art.
+- `common/characters/GRF.txt`, `interface/rss_portraits.gfx` and
+  `history/countries/GRF - Griffon.txt` — shadow of EaW's Nova Griffonian
+  characters adding the `skvd_state` country-leader roles for Danilka and the
+  Nova Griffonian Supreme Soviet, with placeholders reusing EaW art.
+- `events/Stalliongrad.txt` — shadow of EaW's Stalliongrad events with the old
+  automatic Altidiya retirement event (`stalliongrad.94`) disabled, so the
+  legacy Supreme Soviet takeover and late election chain cannot fire.
 - `common/ideologies/00_ideologies.txt` and
   `common/scripted_localisation/EAW_subideology_display_scripted_localisation.txt`
   — shadows of EaW's files adding the `skvd_state` subideology for the SKVD
@@ -237,7 +241,9 @@ flag is set, so branches hide or appear immediately instead of after a reload.
 - New national spirit art reuses EaW Stalliongrad idea pictures.
 - Some old EaW Stalliongrad events/decisions not fired by the new on_actions
   remain in the game files (they are inert unless triggered externally), and
-  old EaW flavour events such as the T-20 tank event are still used.
+  old EaW flavour events such as the T-20 tank event are still used. The old
+  automatic Altidiya retirement event is explicitly disabled in the shadowed
+  `events/Stalliongrad.txt`.
 
 ## Roadmap
 

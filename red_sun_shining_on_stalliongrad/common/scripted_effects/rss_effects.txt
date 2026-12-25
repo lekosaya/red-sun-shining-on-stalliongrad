@@ -236,17 +236,11 @@ rss_nova_skvd_takeover = {
 		ideology = communism
 		popularity = 0.25
 	}
-	retire_country_leader = yes
 	GRF_danilka = { set_nationality = GRA }
-	add_country_leader_role = {
+	retire_country_leader = yes
+	promote_character = {
 		character = GRF_danilka
-		promote_leader = yes
-		country_leader = {
-			ideology = skvd_state
-			traits = { prince_of_terror }
-			expire = "1965.1.1.1"
-			id = -1
-		}
+		ideology = skvd_state
 	}
 	load_focus_tree = {
 		tree = rss_gra_skvd_civil_war_tree
@@ -274,16 +268,11 @@ rss_nova_skvd_keep_administration = {
 }
 
 rss_nova_install_supreme_soviet = {
-	retire_country_leader = yes
 	GRF_nova_supreme_soviet = { set_nationality = GRA }
-	add_country_leader_role = {
+	retire_country_leader = yes
+	promote_character = {
 		character = GRF_nova_supreme_soviet
-		promote_leader = yes
-		country_leader = {
-			ideology = skvd_state
-			expire = "1965.1.1.1"
-			id = -1
-		}
+		ideology = skvd_state
 	}
 	set_country_flag = rss_supreme_soviet_installed
 	clr_country_flag = rss_skvd_administration
