@@ -59,19 +59,30 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
 - **New military tree.** The Stalliongrad army has been renamed the **Crimson
   Army** throughout (including EaW's existing references). The ground tree's
   centre branch opens with **"The Crimson Army, the Strongest in the World!"**
-  and gives general army buffs. If Stalliongrad loses the Nova Griffonian civil
-  war, the entire centre branch switches to a **reclamation tree** that removes
-  the maluses and ends by restoring and improving the army's buffs. The left
+  and gives general army buffs. It has been expanded with a five-focus command
+  trunk (officers, commissars, supply corps, the people in arms and **"The
+  Strongest Army in the World"**) plus deeper sub-branches for the infantry,
+  tank and combined-arms paths. If Stalliongrad loses the Nova Griffonian civil
+  war, the entire centre branch switches to an expanded **reclamation tree**
+  that removes the maluses, purges defeatists, rebuilds arsenals and training
+  grounds, and ends by restoring and improving the army's buffs. The left
   branch opens with **"Give the Stage to Masha"** (Infantry, special forces,
   artillery, and cheaper infantry/artillery/support equipment; Mass Assault or
   Superior Firepower). The right branch opens with **"Give the Stage to
   Veronika"** (Tanks and mechanized equipment cheaper, armour attack/defence,
   lower supply usage; Mobile Warfare or Grand Battleplan). The Balanced branch
-  remains as the third mutually exclusive option (Grand Battleplan only). The
-  navy splits into a large-fleet path (Battleship or Carrier doctrine) and a
-  submarine path, with dockyards and dockyard output. The air force branch
-  provides general air buffs for future expansion. Setting any branch/doctrine
-  flag now immediately refreshes the focus layout.
+  remains as the third mutually exclusive option (Grand Battleplan only, now
+  with a combined-arms expansion). The navy splits into a large-fleet path
+  (Battleship or Carrier doctrine) and a submarine path, with dockyards and
+  dockyard output. The air force branch provides general air buffs for future
+  expansion. Setting any branch/doctrine flag now immediately refreshes the
+  focus layout.
+- **Repeatable Crimson Army decisions.** A new **The Crimson Army** decision
+  category provides repeatable **Field Exercises**, **Live-Fire Drills** and
+  **Armoured Manoeuvres** (25 political power, 30-day cooldown, experience and
+  a 90-day timed drill spirit) plus an **Army Modernization Programme**
+  (50 political power, 120-day cooldown, experience and a 180-day timed
+  modernisation spirit with production-cost discounts).
 - **Operation Crimson Snow and Nova Griffonia.** The Nova Griffonian interaction
   focus takes one week and only unlocks when the Nova Griffonian civil war
   begins. Once the socialist republicans fall below 50% capitulation progress,
@@ -127,7 +138,7 @@ The submod is not on the Steam Workshop; install it as a local mod.
 
 ### Focus tree (`common/national_focus/STG.txt`)
 
-119 focuses, tree `id = stalliongrad`, centred on Vasiliy's economy and
+157 focuses, tree `id = stalliongrad`, centred on Vasiliy's economy and
 research: Altidiya's path is on the left, education and research sit between
 her and Vasiliy, Sinister and Dark Wing are on the right, foreign policy is
 below them, and the new military tree is detached into three separate army,
@@ -152,10 +163,13 @@ flag is set, so branches hide or appear immediately instead of after a reload.
   chosen) and **Agrarian Reform** (collectivisation, tractor stations, granaries,
   abundance and rural defence workshops); food problem and consumer goods; the
   full foreign policy branch.
-- **New army tree:** Crimson Army pride/reclamation centre branch, then
-  Infantry (Give the Stage to Masha) / Tanks (Give the Stage to Veronika) /
-  Balanced branches with their doctrine sub-options and military factory
-  rewards.
+- **New army tree:** Crimson Army pride centre trunk (expanded to "The
+  Strongest Army in the World") with an expanded reclamation counterpart, then
+  Infantry (Give the Stage to Masha, with Stalliongrad rifles, special forces
+  and Mass Assault/Superior Firepower sub-branches), Tanks (Give the Stage to
+  Veronika, with design bureaus, mechanized corps and Mobile
+  Warfare/Grand Battleplan sub-branches) and Balanced (combined-arms
+  expansion) paths.
 - **New navy tree:** naval expansion, large fleet (Battleship or Carrier) vs
   submarines, dockyard rewards and dockyard output.
 - **New air tree:** air force expansion, air superiority, Stallion Falcons and
@@ -173,13 +187,15 @@ flag is set, so branches hide or appear immediately instead of after a reload.
   Line balance and commitment readouts.
 - `common/scripted_guis/rss_party_line_gui.txt` + `interface/rss_party_line_gui.gui`
   — the custom Party Line support-analysis panel embedded in the decision tab.
-- `common/decisions/rss_decisions.txt` — 24 decisions: Party Line campaigns
+- `common/decisions/rss_decisions.txt` — 28 decisions: Party Line campaigns
   (20-day cooldown), commits, SKVD/opposition decisions, famine relief, Gosplan
-  projects and **Operation Crimson Snow**.
-- `common/decisions/categories/rss_decision_categories.txt` — four categories.
-- `common/ideas/zzz_RSS_ideas.txt` — 77 new national spirits (palace, party,
-  paths, Crimson Army pride/reclamation, SKVD war/post-war, A Nation in Ruin
-  stages, navy, air, foreign policy).
+  projects, **Operation Crimson Snow** and the repeatable Crimson Army
+  exercise/modernisation decisions.
+- `common/decisions/categories/rss_decision_categories.txt` — five categories.
+- `common/ideas/zzz_RSS_ideas.txt` — 119 new national spirits (palace, party,
+  paths, expanded Crimson Army pride/branch/reclamation spirits, timed
+  exercise/modernisation spirits, SKVD war/post-war, A Nation in Ruin stages,
+  navy, air, foreign policy).
 - `events/rss_events.txt` — 20 events in namespace `rss`: intro, Palace,
   Party Congress, leader ascension, Gosplan, Operation Crimson Snow (`rss.70`),
   Nova Griffonian humiliation/victory (`rss.71`/`rss.72`), famine-over and the

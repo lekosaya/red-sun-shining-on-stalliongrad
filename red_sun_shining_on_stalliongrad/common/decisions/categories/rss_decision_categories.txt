@@ -53,3 +53,15 @@ rss_griffon_intervention_category = {
 		base = 88
 	}
 }
+rss_army_modernization_category = {
+	allowed = {
+		original_tag = STG
+	}
+	visible = {
+		has_country_flag = rss_initialized
+	}
+	icon = hammer_and_horseshoe
+	priority = {
+		base = 84
+	}
+}

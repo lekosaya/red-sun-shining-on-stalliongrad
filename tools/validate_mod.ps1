@@ -486,7 +486,7 @@ foreach ($m in [regex]::Matches($catText, '(?m)^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\
     }
     Check ($allLoc.ContainsKey($cid) -and $allLoc.ContainsKey($cid + '_desc')) ("Category has localisation: " + $cid)
 }
-Check ($catIds.Count -eq 4) ("New decision categories defined: " + $catIds.Count)
+Check ($catIds.Count -eq 5) ("New decision categories defined: " + $catIds.Count)
 
 $decPath = Join-Path $ModRoot 'common\decisions\rss_decisions.txt'
 $decText = Remove-ScriptComments (Read-Utf8Text $decPath)
@@ -516,7 +516,7 @@ foreach ($rootId in $catIds) {
         }
     }
 }
-Check ($decisionCount -eq 24) ("New decisions defined: " + $decisionCount)
+Check ($decisionCount -eq 28) ("New decisions defined: " + $decisionCount)
 Check ($missingDecisionRefs.Count -eq 0) 'Decision icons, localisation and tooltips resolve'
 if ($missingDecisionRefs.Count -gt 0) { Write-Host ('       - ' + (($missingDecisionRefs | Select-Object -Unique) -join ', ')) }
 

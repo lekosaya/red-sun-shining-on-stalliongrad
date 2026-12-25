@@ -49,6 +49,18 @@ STG_sinister_alternate_path = {
 		rss_army_infantry
 		heavy_artillery_projects
 		rss_infantry_mass_assault
+		rss_crimson_army_legend
+		rss_crimson_officers
+		rss_crimson_commissars
+		rss_crimson_supply_corps
+		rss_crimson_people
+		rss_crimson_strongest
+		rss_infantry_equipment
+		rss_infantry_special_forces
+		rss_infantry_masha_legacy
+		rss_ma_deep_reserves
+		rss_ma_partisans
+		rss_ma_mass_mobilization
 		experimental_fleet
 		rss_navy_expansion
 		rss_navy_submarines
@@ -150,6 +162,17 @@ STG_darkwing_alternate_path = {
 		army_reorganization
 		rss_army_balanced
 		rss_balanced_grand_battleplan
+		rss_crimson_army_legend
+		rss_crimson_officers
+		rss_crimson_commissars
+		rss_crimson_supply_corps
+		rss_crimson_people
+		rss_crimson_strongest
+		rss_combined_formations
+		rss_combined_motorized_rifles
+		rss_combined_artillery_support
+		rss_combined_staff_logistics
+		rss_combined_arms_capstone
 		experimental_fleet
 		rss_navy_expansion
 		rss_navy_large_fleet

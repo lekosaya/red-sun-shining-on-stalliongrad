@@ -1302,5 +1302,750 @@ ideas = {
 			}
 		}
 
+		# --- Crimson Army expansion: center trunk ---
+
+		rss_crimson_officers_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				planning_speed = 0.10
+				experience_gain_army_factor = 0.10
+				army_org_factor = 0.03
+			}
+		}
+		rss_crimson_commissars_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				stability_factor = 0.03
+				war_support_factor = 0.05
+				army_core_defence_factor = 0.05
+				experience_loss_factor = -0.05
+			}
+		}
+		rss_crimson_supply_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				supply_consumption_factor = -0.08
+				army_speed_factor = 0.03
+				land_reinforce_rate = 0.05
+			}
+		}
+		rss_crimson_people_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				conscription_factor = 0.05
+				training_time_army_factor = -0.05
+				army_morale_factor = 0.05
+				war_support_factor = 0.03
+			}
+		}
+		rss_crimson_army_pride_5 = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.15
+				army_org_factor = 0.10
+				planning_speed = 0.15
+				experience_gain_army_factor = 0.12
+				war_support_factor = 0.08
+			}
+		}
+
+		# --- Crimson Army expansion: infantry branch ---
+
+		rss_infantry_equipment_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			equipment_bonus = {
+				infantry_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				support_equipment = {
+					instant = yes
+					build_cost_ic = -0.03
+				}
+			}
+			modifier = {
+				army_infantry_attack_factor = 0.03
+				army_infantry_defence_factor = 0.03
+				army_org_factor = 0.02
+			}
+		}
+		rss_infantry_special_forces_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				special_forces_attack_factor = 0.10
+				special_forces_defence_factor = 0.10
+				special_forces_training_time_factor = -0.10
+				army_infantry_defence_factor = 0.03
+			}
+		}
+		rss_infantry_masha_legacy_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+				army_artillery_attack_factor = 0.05
+				special_forces_attack_factor = 0.05
+				special_forces_defence_factor = 0.05
+			}
+		}
+		rss_ma_deep_reserves_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				army_org_factor = 0.05
+				land_reinforce_rate = 0.05
+				army_infantry_defence_factor = 0.03
+			}
+		}
+		rss_ma_partisans_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_war_communism
+			modifier = {
+				army_infantry_defence_factor = 0.05
+				army_core_defence_factor = 0.05
+				war_support_factor = 0.05
+				conscription_factor = 0.03
+			}
+		}
+		rss_ma_mass_mobilization_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				conscription_factor = 0.05
+				army_morale_factor = 0.05
+				war_support_factor = 0.05
+				army_org_factor = 0.03
+			}
+		}
+		rss_sf_artillery_parks_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			equipment_bonus = {
+				artillery_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+			modifier = {
+				army_artillery_attack_factor = 0.08
+				army_artillery_defence_factor = 0.03
+			}
+		}
+		rss_sf_rocket_artillery_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_artillery_attack_factor = 0.08
+				army_artillery_defence_factor = 0.03
+				supply_consumption_factor = -0.03
+			}
+		}
+		rss_sf_air_umbrella_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				army_infantry_defence_factor = 0.05
+				army_artillery_defence_factor = 0.05
+				air_defence_factor = 0.10
+			}
+		}
+
+		# --- Crimson Army expansion: tank branch ---
+
+		rss_tank_design_bureau_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			equipment_bonus = {
+				light_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.03
+				}
+				medium_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.03
+				}
+				heavy_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.03
+				}
+			}
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.05
+				research_speed_factor = 0.02
+			}
+		}
+		rss_tank_production_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				industrial_capacity_factory = 0.05
+				army_armor_defence_factor = 0.03
+			}
+		}
+		rss_tank_capstone_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_armor_attack_factor = 0.08
+				army_armor_defence_factor = 0.08
+				army_armor_speed_factor = 0.10
+				supply_consumption_factor = -0.05
+			}
+		}
+		rss_tank_mechanized_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			equipment_bonus = {
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+			modifier = {
+				army_armor_speed_factor = 0.05
+				army_speed_factor = 0.03
+				supply_consumption_factor = -0.05
+			}
+		}
+		rss_tank_supply_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				supply_consumption_factor = -0.10
+				army_fuel_capacity_factor = 0.10
+				army_speed_factor = 0.03
+			}
+		}
+		rss_tank_mechanized_corps_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+				army_org_factor = 0.03
+				army_morale_factor = 0.05
+			}
+		}
+		rss_mw_spearhead_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_speed_factor = 0.10
+				breakthrough_factor = 0.05
+			}
+		}
+		rss_mw_deep_ops_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.05
+				planning_speed = 0.05
+				army_org_factor = 0.03
+			}
+		}
+		rss_mw_capstone_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_armor_attack_factor = 0.10
+				army_armor_speed_factor = 0.10
+				army_org_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+		rss_gbp_breakthrough_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.10
+				planning_speed = 0.05
+			}
+		}
+		rss_gbp_fire_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_armor_attack_factor = 0.08
+				army_artillery_attack_factor = 0.05
+				planning_speed = 0.05
+			}
+		}
+		rss_gbp_capstone_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_armor_attack_factor = 0.08
+				army_armor_defence_factor = 0.10
+				planning_speed = 0.10
+				max_planning = 0.05
+			}
+		}
+
+		# --- Crimson Army expansion: combined arms branch ---
+
+		rss_combined_formations_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_infantry_attack_factor = 0.04
+				army_infantry_defence_factor = 0.04
+				army_armor_attack_factor = 0.04
+				army_armor_defence_factor = 0.04
+			}
+		}
+		rss_combined_motorized_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				army_speed_factor = 0.05
+				supply_consumption_factor = -0.05
+				army_org_factor = 0.03
+			}
+		}
+		rss_combined_artillery_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				army_artillery_attack_factor = 0.08
+				army_artillery_defence_factor = 0.05
+				army_armor_attack_factor = 0.03
+			}
+		}
+		rss_combined_staff_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				planning_speed = 0.08
+				max_planning = 0.05
+				coordination_bonus = 0.05
+				experience_gain_army_factor = 0.05
+			}
+		}
+		rss_combined_capstone_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				planning_speed = 0.10
+				army_org_factor = 0.05
+				war_support_factor = 0.03
+			}
+		}
+
+		# --- Crimson Army expansion: reclamation tree ---
+
+		rss_army_purge_defeatists_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			modifier = {
+				war_support_factor = 0.05
+				experience_gain_army_factor = 0.05
+				army_org_factor = 0.03
+				stability_factor = 0.02
+			}
+		}
+		rss_army_arsenals_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			equipment_bonus = {
+				infantry_equipment = {
+					instant = yes
+					build_cost_ic = -0.03
+				}
+				artillery_equipment = {
+					instant = yes
+					build_cost_ic = -0.03
+				}
+			}
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		rss_army_lessons_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				planning_speed = 0.05
+				experience_gain_army_factor = 0.10
+				army_org_factor = 0.03
+			}
+		}
+		rss_army_future_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_attack_factor = 0.08
+				army_defence_factor = 0.08
+				army_org_factor = 0.05
+				planning_speed = 0.08
+				war_support_factor = 0.05
+			}
+		}
+		rss_army_training_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				training_time_army_factor = -0.10
+				experience_gain_army_factor = 0.10
+				army_morale_factor = 0.05
+			}
+		}
+		rss_army_modern_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				army_org_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+		rss_army_renewed_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				planning_speed = 0.08
+				war_support_factor = 0.03
+			}
+		}
+
+		# --- Repeatable army exercise and modernisation decisions (timed) ---
+
+		rss_army_exercises_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_army_reorganization
+			modifier = {
+				army_org_factor = 0.05
+				planning_speed = 0.05
+				experience_gain_army_factor = 0.10
+			}
+		}
+		rss_live_fire_drills_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				army_artillery_attack_factor = 0.05
+				experience_loss_factor = -0.05
+			}
+		}
+		rss_armored_manoeuvres_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_speed_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+		rss_army_modernization_idea = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_together_for_victory
+			equipment_bonus = {
+				infantry_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				support_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				artillery_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				light_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				medium_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				heavy_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				planning_speed = 0.05
+				experience_gain_army_factor = 0.05
+			}
+		}
 	}
 }

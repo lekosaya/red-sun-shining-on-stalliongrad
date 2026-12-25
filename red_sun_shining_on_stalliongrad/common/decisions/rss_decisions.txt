@@ -698,3 +698,105 @@ rss_gosplan_category = {
 		}
 	}
 }
+
+# Repeatable Crimson Army exercise and modernisation decisions.
+rss_army_modernization_category = {
+	rss_army_exercises = {
+		icon = red_star
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_initialized
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 30
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_army_exercises"
+			army_experience = 10
+			add_timed_idea = {
+				idea = rss_army_exercises_idea
+				days = 90
+			}
+		}
+	}
+	rss_army_live_fire_drills = {
+		icon = generic_factory
+		visible = {
+			original_tag = STG
+			OR = {
+				has_country_flag = rss_army_infantry_path
+				has_country_flag = rss_army_balanced_path
+			}
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 30
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_army_live_fire_drills"
+			army_experience = 10
+			add_timed_idea = {
+				idea = rss_live_fire_drills_idea
+				days = 90
+			}
+		}
+	}
+	rss_army_armored_manoeuvres = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			OR = {
+				has_country_flag = rss_army_tank_path
+				has_country_flag = rss_army_balanced_path
+			}
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 30
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_army_armored_manoeuvres"
+			army_experience = 10
+			add_timed_idea = {
+				idea = rss_armored_manoeuvres_idea
+				days = 90
+			}
+		}
+	}
+	rss_army_modernization_program = {
+		icon = generic_research
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_initialized
+		}
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_army_modernization_program"
+			army_experience = 15
+			add_timed_idea = {
+				idea = rss_army_modernization_idea
+				days = 180
+			}
+		}
+	}
+}

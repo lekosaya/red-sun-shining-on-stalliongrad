@@ -3877,5 +3877,997 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
-}
+	####################################################################
+	## CRIMSON ARMY EXPANSION
+	####################################################################
 
+	# --- Center trunk: the Crimson Army, the Strongest in the World! ---
+
+	focus = {
+		id = rss_crimson_officers
+		icon = GFX_goal_stg_universities
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
+		prerequisite = {
+			focus = rss_crimson_army_legend
+		}
+		x = 8
+		y = 27
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_crimson_officers"
+			add_ideas = rss_crimson_officers_idea
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_crimson_commissars
+		icon = GFX_goal_stg_propaganda
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
+		prerequisite = {
+			focus = rss_crimson_officers
+		}
+		x = 8
+		y = 28
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_crimson_commissars"
+			add_ideas = rss_crimson_commissars_idea
+			add_war_support = 0.03
+			add_stability = 0.02
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_crimson_supply_corps
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
+		prerequisite = {
+			focus = rss_crimson_commissars
+		}
+		x = 8
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_crimson_supply_corps"
+			add_ideas = rss_crimson_supply_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_crimson_people
+		icon = GFX_goal_generic_pony_soldier
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
+		prerequisite = {
+			focus = rss_crimson_supply_corps
+		}
+		x = 8
+		y = 30
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_crimson_people"
+			add_ideas = rss_crimson_people_idea
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_crimson_strongest
+		icon = GFX_goal_step_on_skull
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_lost_nova }
+		}
+		prerequisite = {
+			focus = rss_crimson_people
+		}
+		x = 8
+		y = 31
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_crimson_strongest"
+			if = { limit = { has_idea = rss_crimson_army_pride_4 } remove_ideas = rss_crimson_army_pride_4 }
+			add_ideas = rss_crimson_army_pride_5
+			army_experience = 50
+			add_war_support = 0.05
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	# --- Infantry branch: Masha Norushkina ---
+
+	focus = {
+		id = rss_infantry_equipment
+		icon = GFX_goal_generic_military_equipment
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = heavy_artillery_projects
+		}
+		x = 0
+		y = 28
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_equipment"
+			add_ideas = rss_infantry_equipment_idea
+			add_tech_bonus = {
+				name = infantry_weapons_bonus
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_infantry_special_forces
+		icon = GFX_goal_stg_forwards
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = rss_infantry_equipment
+		}
+		x = 0
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_special_forces"
+			add_ideas = rss_infantry_special_forces_idea
+			army_experience = 20
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_infantry_masha_legacy
+		icon = GFX_goal_generic_pony_soldier
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = rss_infantry_special_forces
+		}
+		x = 0
+		y = 30
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_infantry_masha_legacy"
+			add_ideas = rss_infantry_masha_legacy_idea
+			army_experience = 25
+			add_war_support = 0.02
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_ma_deep_reserves
+		icon = GFX_goal_stg_socialist_flagwave
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_superior_firepower }
+		}
+		prerequisite = {
+			focus = rss_infantry_mass_assault
+		}
+		x = 2
+		y = 28
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_ma_deep_reserves"
+			add_ideas = rss_ma_deep_reserves_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_ma_partisans
+		icon = GFX_goal_stg_com_civil_war
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_superior_firepower }
+		}
+		prerequisite = {
+			focus = rss_ma_deep_reserves
+		}
+		x = 2
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_ma_partisans"
+			add_ideas = rss_ma_partisans_idea
+			add_war_support = 0.03
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_ma_mass_mobilization
+		icon = GFX_goal_socialist_union
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_superior_firepower }
+		}
+		prerequisite = {
+			focus = rss_ma_partisans
+		}
+		x = 2
+		y = 30
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_ma_mass_mobilization"
+			add_ideas = rss_ma_mass_mobilization_idea
+			add_war_support = 0.05
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_sf_artillery_parks
+		icon = GFX_goal_generic_army_artillery
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mass_assault }
+		}
+		prerequisite = {
+			focus = rss_infantry_superior_firepower
+		}
+		x = 4
+		y = 28
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_sf_artillery_parks"
+			add_ideas = rss_sf_artillery_parks_idea
+			add_tech_bonus = {
+				name = artillery_bonus
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_sf_rocket_artillery
+		icon = GFX_goal_stg_rocketry
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mass_assault }
+		}
+		prerequisite = {
+			focus = rss_sf_artillery_parks
+		}
+		x = 4
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_sf_rocket_artillery"
+			add_ideas = rss_sf_rocket_artillery_idea
+			add_tech_bonus = {
+				name = artillery_bonus
+				bonus = 1.0
+				uses = 1
+				category = mot_rockets
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_sf_air_umbrella
+		icon = GFX_focus_generic_air_defense
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_tank_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mass_assault }
+		}
+		prerequisite = {
+			focus = rss_sf_rocket_artillery
+		}
+		x = 4
+		y = 30
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_sf_air_umbrella"
+			add_ideas = rss_sf_air_umbrella_idea
+			army_experience = 20
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	# --- Tank branch: Veronika Kransova ---
+
+	focus = {
+		id = rss_tank_design_bureaus
+		icon = GFX_focus_generic_tank_production
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = iron_curtain_project
+		}
+		x = 14
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_design_bureaus"
+			add_ideas = rss_tank_design_bureau_idea
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 0.5
+				uses = 1
+				category = cat_medium_armor
+			}
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 0.5
+				uses = 1
+				category = cat_heavy_armor
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_tank_production_expansion
+		icon = GFX_goal_stg_tank_factories
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = rss_tank_design_bureaus
+		}
+		x = 14
+		y = 30
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_production_expansion"
+			add_ideas = rss_tank_production_idea
+			225 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_tank_veronika_legacy
+		icon = GFX_goal_generic_army_tanks
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = rss_tank_production_expansion
+		}
+		x = 14
+		y = 31
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_veronika_legacy"
+			add_ideas = rss_tank_capstone_idea
+			army_experience = 25
+			add_war_support = 0.02
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_tank_mechanized_infantry
+		icon = GFX_goal_generic_army_motorized
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = total_motorization
+		}
+		x = 16
+		y = 28
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_mechanized_infantry"
+			add_ideas = rss_tank_mechanized_idea
+			add_tech_bonus = {
+				name = motorized_bonus
+				bonus = 1.0
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_tank_motorized_supply
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = rss_tank_mechanized_infantry
+		}
+		x = 16
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_motorized_supply"
+			add_ideas = rss_tank_supply_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_tank_mechanized_corps
+		icon = GFX_goal_generic_military_equipment
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+		}
+		prerequisite = {
+			focus = rss_tank_motorized_supply
+		}
+		x = 16
+		y = 30
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_tank_mechanized_corps"
+			add_ideas = rss_tank_mechanized_corps_idea
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_mw_spearhead
+		icon = GFX_focus_generic_army_tanks2
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_grand_battleplan }
+		}
+		prerequisite = {
+			focus = rss_tank_mobile_warfare
+		}
+		x = 18
+		y = 28
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_mw_spearhead"
+			add_ideas = rss_mw_spearhead_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_mw_deep_operations
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_grand_battleplan }
+		}
+		prerequisite = {
+			focus = rss_mw_spearhead
+		}
+		x = 18
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_mw_deep_operations"
+			add_ideas = rss_mw_deep_ops_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_mw_lightning_war
+		icon = GFX_goal_stalliongrad_tractor
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_grand_battleplan }
+		}
+		prerequisite = {
+			focus = rss_mw_deep_operations
+		}
+		x = 18
+		y = 30
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_mw_lightning_war"
+			add_ideas = rss_mw_capstone_idea
+			army_experience = 25
+			add_war_support = 0.02
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_gbp_breakthrough
+		icon = GFX_focus_NZL_bob_semple_tank
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mobile_warfare }
+		}
+		prerequisite = {
+			focus = rss_tank_grand_battleplan
+		}
+		x = 20
+		y = 28
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gbp_breakthrough"
+			add_ideas = rss_gbp_breakthrough_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_gbp_concentrated_fire
+		icon = GFX_goal_generic_army_artillery2
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mobile_warfare }
+		}
+		prerequisite = {
+			focus = rss_gbp_breakthrough
+		}
+		x = 20
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gbp_concentrated_fire"
+			add_ideas = rss_gbp_fire_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_gbp_planned_offensive
+		icon = GFX_focus_generic_army_doctrines_2
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_balanced_path }
+			NOT = { has_country_flag = rss_doctrine_mobile_warfare }
+		}
+		prerequisite = {
+			focus = rss_gbp_concentrated_fire
+		}
+		x = 20
+		y = 30
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gbp_planned_offensive"
+			add_ideas = rss_gbp_capstone_idea
+			army_experience = 25
+			add_war_support = 0.02
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	# --- Combined Arms branch ---
+
+	focus = {
+		id = rss_combined_formations
+		icon = GFX_goal_EQS_ED_combined_arms_doctrine
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_tank_path }
+		}
+		prerequisite = {
+			focus = rss_balanced_grand_battleplan
+		}
+		x = 12
+		y = 29
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_combined_formations"
+			add_ideas = rss_combined_formations_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_combined_motorized_rifles
+		icon = GFX_goal_generic_army_motorized
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_tank_path }
+		}
+		prerequisite = {
+			focus = rss_combined_formations
+		}
+		x = 12
+		y = 30
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_combined_motorized_rifles"
+			add_ideas = rss_combined_motorized_idea
+			add_tech_bonus = {
+				name = motorized_bonus
+				bonus = 1.0
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_combined_artillery_support
+		icon = GFX_goal_generic_army_artillery
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_tank_path }
+		}
+		prerequisite = {
+			focus = rss_combined_motorized_rifles
+		}
+		x = 12
+		y = 31
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_combined_artillery_support"
+			add_ideas = rss_combined_artillery_idea
+			add_tech_bonus = {
+				name = artillery_bonus
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_combined_staff_logistics
+		icon = GFX_goal_stg_universities
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_tank_path }
+		}
+		prerequisite = {
+			focus = rss_combined_artillery_support
+		}
+		x = 12
+		y = 32
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_combined_staff_logistics"
+			add_ideas = rss_combined_staff_idea
+			army_experience = 20
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = rss_combined_arms_capstone
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 10
+		allow_branch = {
+			NOT = { has_country_flag = rss_army_infantry_path }
+			NOT = { has_country_flag = rss_army_tank_path }
+		}
+		prerequisite = {
+			focus = rss_combined_staff_logistics
+		}
+		x = 12
+		y = 33
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_combined_arms_capstone"
+			add_ideas = rss_combined_capstone_idea
+			army_experience = 25
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	# --- Reclamation tree expansion ---
+
+	focus = {
+		id = rss_army_reclaim_purge
+		icon = GFX_goal_purge
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_3
+		}
+		x = 6
+		y = 26
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_purge"
+			add_ideas = rss_army_purge_defeatists_idea
+			add_stability = -0.02
+			add_war_support = 0.03
+			army_experience = 10
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_army_reclaim_arsenals
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_purge
+		}
+		x = 6
+		y = 27
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_arsenals"
+			add_ideas = rss_army_arsenals_idea
+			153 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_army_reclaim_lessons
+		icon = GFX_goal_stg_bulb
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_arsenals
+		}
+		x = 6
+		y = 28
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_lessons"
+			add_ideas = rss_army_lessons_idea
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_army_reclaim_future
+		icon = GFX_goal_stg_socialist_progress
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_lessons
+		}
+		x = 6
+		y = 29
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_future"
+			add_ideas = rss_army_future_idea
+			army_experience = 25
+			add_war_support = 0.03
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_army_reclaim_training
+		icon = GFX_goal_generic_pony_soldier
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_5
+		}
+		x = 10
+		y = 28
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_training"
+			add_ideas = rss_army_training_idea
+			army_experience = 15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_army_reclaim_modern
+		icon = GFX_goal_generic_military_equipment
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_training
+		}
+		x = 10
+		y = 29
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_modern"
+			add_ideas = rss_army_modern_idea
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_army_reclaim_renewed
+		icon = GFX_goal_stg_socialist_flagwave
+		cost = 10
+		allow_branch = {
+			has_country_flag = rss_army_lost_nova
+		}
+		prerequisite = {
+			focus = rss_army_reclaim_modern
+		}
+		x = 10
+		y = 30
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_army_reclaim_renewed"
+			add_ideas = rss_army_renewed_idea
+			army_experience = 25
+			add_war_support = 0.05
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
+	}
+}
