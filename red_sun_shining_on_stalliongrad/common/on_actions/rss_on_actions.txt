@@ -28,6 +28,12 @@ on_actions = {
 			if = {
 				limit = {
 					original_tag = GRF
+				}
+				set_global_flag = rss_nova_civil_war_over
+			}
+			if = {
+				limit = {
+					original_tag = GRF
 					has_country_flag = rss_skvd_takeover
 					NOT = { has_country_flag = rss_skvd_won_civil_war }
 					NOT = { has_country_flag = GRF_authoritarians_flag }
@@ -48,6 +54,17 @@ on_actions = {
 
 	on_monthly_pulse = {
 		effect = {
+			if = {
+				limit = {
+					original_tag = STG
+					NOT = { has_global_flag = rss_nova_civil_war_over }
+					any_country = {
+						original_tag = GRF
+						has_country_flag = GRF_civil_war_over
+					}
+				}
+				set_global_flag = rss_nova_civil_war_over
+			}
 			if = {
 				limit = {
 					original_tag = STG

@@ -50,11 +50,6 @@ STG_sinister_alternate_path = {
 		heavy_artillery_projects
 		rss_infantry_mass_assault
 		rss_crimson_army_legend
-		rss_crimson_officers
-		rss_crimson_commissars
-		rss_crimson_supply_corps
-		rss_crimson_people
-		rss_crimson_strongest
 		rss_infantry_equipment
 		rss_infantry_special_forces
 		rss_infantry_masha_legacy
@@ -87,6 +82,11 @@ STG_sinister_alternate_path = {
 		red_frozen_birbs
 		yak_yakistan
 		world_revolution
+		rss_crimson_officers
+		rss_crimson_commissars
+		rss_crimson_supply_corps
+		rss_crimson_people
+		rss_crimson_strongest
 	}
 	focus_factors = {
 	}
@@ -163,11 +163,6 @@ STG_darkwing_alternate_path = {
 		rss_army_balanced
 		rss_balanced_grand_battleplan
 		rss_crimson_army_legend
-		rss_crimson_officers
-		rss_crimson_commissars
-		rss_crimson_supply_corps
-		rss_crimson_people
-		rss_crimson_strongest
 		rss_combined_formations
 		rss_combined_motorized_rifles
 		rss_combined_artillery_support
@@ -180,6 +175,11 @@ STG_darkwing_alternate_path = {
 		rss_air_force_expansion
 		rss_air_superiority
 		stallion_falcons
+		rss_crimson_officers
+		rss_crimson_commissars
+		rss_crimson_supply_corps
+		rss_crimson_people
+		rss_crimson_strongest
 	}
 	focus_factors = {
 	}

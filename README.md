@@ -61,7 +61,8 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
   centre branch opens with **"The Crimson Army, the Strongest in the World!"**
   and gives general army buffs. It has been expanded with a five-focus command
   trunk (officers, commissars, supply corps, the people in arms and **"The
-  Strongest Army in the World"**) plus deeper sub-branches for the infantry,
+  Crimson Army Bows to No One!"**), which unlocks only after the Nova Griffonian
+  civil war has ended, plus deeper sub-branches for the infantry,
   tank and combined-arms paths. If Stalliongrad loses the Nova Griffonian civil
   war, the entire centre branch switches to an expanded **reclamation tree**
   that removes the maluses, purges defeatists, rebuilds arsenals and training
@@ -164,7 +165,8 @@ flag is set, so branches hide or appear immediately instead of after a reload.
   abundance and rural defence workshops); food problem and consumer goods; the
   full foreign policy branch.
 - **New army tree:** Crimson Army pride centre trunk (expanded to "The
-  Strongest Army in the World") with an expanded reclamation counterpart, then
+  Crimson Army Bows to No One!", gated after the Nova Griffonian civil war)
+  with an expanded reclamation counterpart, then
   Infantry (Give the Stage to Masha, with Stalliongrad rifles, special forces
   and Mass Assault/Superior Firepower sub-branches), Tanks (Give the Stage to
   Veronika, with design bureaus, mechanized corps and Mobile

@@ -689,8 +689,9 @@
  rss_crimson_supply_corps_desc:0 "Armies march on their stomachs. A dedicated supply corps will organise depots, railways and convoys so that the Crimson Army never runs short of food, fuel or ammunition."
  rss_crimson_people:0 "The People in Arms"
  rss_crimson_people_desc:0 "The Crimson Army belongs to the workers and peasants of Stalliongrad. Every citizen will be prepared to defend the Revolution, with reserves, training and mass mobilisation plans ready for war."
- rss_crimson_strongest:0 "The Strongest Army in the World"
- rss_crimson_strongest_desc:0 "Through discipline, education, supply and the devotion of the people, the Crimson Army has become the strongest fighting force in the world. No enemy can stand against it."
+ rss_crimson_strongest:0 "The Crimson Army Bows to No One!"
+ rss_crimson_strongest_desc:0 "Through discipline, education, supply and the devotion of the people, the Crimson Army has become a force that answers to no foreign power and no enemy. It bows to no one!"
+ rss_nova_civil_war_over:0 "The Nova Griffonian Civil War has ended"
 
  rss_infantry_equipment:0 "The Stalliongrad Rifle"
  rss_infantry_equipment_desc:0 "New rifles, machine guns, mortars and support weapons will be designed and produced for the infantry. Every soldier of the Crimson Army will carry modern weapons into battle."
@@ -776,8 +777,8 @@
  rss_crimson_supply_idea_desc:0 "A dedicated supply service reduces supply consumption and keeps the Crimson Army moving."
  rss_crimson_people_idea:0 "The People in Arms"
  rss_crimson_people_idea_desc:0 "Mass mobilisation and training give the Crimson Army a large reserve of motivated soldiers."
- rss_crimson_army_pride_5:0 "The Strongest Army in the World"
- rss_crimson_army_pride_5_desc:0 "The Crimson Army stands at the height of its power, a modern force feared by its enemies and beloved by the workers."
+ rss_crimson_army_pride_5:0 "The Crimson Army Bows to No One!"
+ rss_crimson_army_pride_5_desc:0 "The Crimson Army stands at the height of its power, a modern force feared by its enemies, beloved by the workers and beholden to no one."
 
  rss_infantry_equipment_idea:0 "Stalliongrad Infantry Equipment"
  rss_infantry_equipment_idea_desc:0 "Modern rifles, machine guns and support equipment strengthen the infantry and make its weapons cheaper to produce."

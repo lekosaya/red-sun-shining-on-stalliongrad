@@ -3893,6 +3893,9 @@ focus_tree = {
 		prerequisite = {
 			focus = rss_crimson_army_legend
 		}
+		available = {
+			has_global_flag = rss_nova_civil_war_over
+		}
 		x = 8
 		y = 27
 		ai_will_do = {

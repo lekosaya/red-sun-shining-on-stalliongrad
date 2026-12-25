@@ -71,11 +71,6 @@ STG_historical = {
 		total_motorization
 		rss_tank_mobile_warfare
 		rss_crimson_army_legend
-		rss_crimson_officers
-		rss_crimson_commissars
-		rss_crimson_supply_corps
-		rss_crimson_people
-		rss_crimson_strongest
 		rss_tank_design_bureaus
 		rss_tank_production_expansion
 		rss_tank_veronika_legacy
@@ -102,6 +97,11 @@ STG_historical = {
 		EQS_lend_lease
 		fighting_for_victory
 		world_revolution
+		rss_crimson_officers
+		rss_crimson_commissars
+		rss_crimson_supply_corps
+		rss_crimson_people
+		rss_crimson_strongest
 	}
 	focus_factors = {
 	}
