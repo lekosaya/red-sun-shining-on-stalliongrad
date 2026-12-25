@@ -148,20 +148,30 @@ A submod for **Equestria at War** (Hearts of Iron IV 1.20.x) that reworks
 
 ## Installation
 
-The submod is not on the Steam Workshop; install it as a local mod.
+The submod is not on the Steam Workshop; install it as a local mod by copying
+the files into your Hearts of Iron IV `mod` folder.
 
-1. Run the installer from the repository root:
+1. Open your Hearts of Iron IV user mod folder:
+   - `Documents\Paradox Interactive\Hearts of Iron IV\mod`
+   - If you use OneDrive, it may be under
+     `OneDrive\Documents\Paradox Interactive\Hearts of Iron IV\mod`
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File tools\install.ps1
-   ```
+   Create the `mod` folder if it does not exist.
+2. Copy **both** of these from the root of this repository into that `mod`
+   folder:
+   - `red_sun_shining_on_stalliongrad.mod`
+   - the `red_sun_shining_on_stalliongrad` folder
 
-   This copies `red_sun_shining_on_stalliongrad` into your HOI4 `mod` folder.
-   It does **not** touch your playsets or `dlc_load.json`.
-2. Open the HOI4 launcher, create or edit a playset, and enable
+   Your `mod` folder should end up with
+   `mod\red_sun_shining_on_stalliongrad.mod` and
+   `mod\red_sun_shining_on_stalliongrad\descriptor.mod`.
+3. Open the HOI4 launcher, create or edit a playset, and enable
    **Equestria at War** first, then **Red Sun Shining on Stalliongrad** below it
    (the submod declares EaW as a dependency).
-3. Start a new game as Stalliongrad.
+4. Start a new game as Stalliongrad.
+
+To update, delete the copied `red_sun_shining_on_stalliongrad` folder and
+`.mod` file and copy the new versions from the repository.
 
 ## What's in the rework
 
@@ -284,7 +294,8 @@ flag is set, so branches hide or appear immediately instead of after a reload.
   HOI4 user directory under `%TEMP%`, enables EaW + this submod, launches
   `hoi4.exe`, confirms both mods loaded and our files were parsed, then stops
   the game and prints the logs. Does not touch your normal playset.
-- `tools\install.ps1` — copies the submod into your HOI4 `mod` folder.
+- `tools\install.ps1` — optional helper that automates copying the submod into
+  your HOI4 `mod` folder.
 
 ## Known limitations / placeholders
 
