@@ -997,3 +997,108 @@ rss_army_modernization_category = {
 		}
 	}
 }
+
+rss_great_war_category = {
+	rss_gw_operation_equestria = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_gw_neutral_operations
+			NOT = { has_country_flag = rss_gw_operation_equestria_done }
+			country_exists = EQS
+			NOT = { has_war_with = EQS }
+		}
+		available = {
+			has_political_power > 49
+			NOT = { is_in_faction_with = EQS }
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_gw_operation_equestria"
+			set_country_flag = rss_gw_operation_equestria_done
+			hidden_effect = {
+				create_wargoal = {
+					target = EQS
+					type = annex_everything
+				}
+			}
+			declare_war_on = {
+				target = EQS
+				type = annex_everything
+			}
+			add_timed_idea = {
+				idea = rss_gw_war_fervour
+				days = 180
+			}
+			add_war_support = 0.05
+		}
+	}
+	rss_gw_operation_changeling = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_gw_neutral_operations
+			NOT = { has_country_flag = rss_gw_operation_changeling_done }
+			country_exists = CHN
+			NOT = { has_war_with = CHN }
+		}
+		available = {
+			has_political_power > 49
+			NOT = { is_in_faction_with = CHN }
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_gw_operation_changeling"
+			set_country_flag = rss_gw_operation_changeling_done
+			hidden_effect = {
+				create_wargoal = {
+					target = CHN
+					type = annex_everything
+				}
+			}
+			declare_war_on = {
+				target = CHN
+				type = annex_everything
+			}
+			add_timed_idea = {
+				idea = rss_gw_war_fervour
+				days = 180
+			}
+			add_war_support = 0.05
+		}
+	}
+	rss_gw_reopen_negotiations = {
+		icon = hammer_and_horseshoe_decision
+		visible = {
+			original_tag = STG
+			has_country_flag = rss_gw_path_changeling
+			has_country_flag = rss_gw_negotiations_rejected
+			NOT = { has_country_flag = rss_gw_partition_deal }
+			NOT = { has_country_flag = rss_gw_negotiations_pending }
+			country_exists = EQS
+			country_exists = CHN
+			NOT = { has_war_with = CHN }
+		}
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		days_re_enable = 10
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision rss_gw_reopen_negotiations"
+			clr_country_flag = rss_gw_negotiations_rejected
+			country_event = { id = rss.120 days = 1 }
+		}
+	}
+}

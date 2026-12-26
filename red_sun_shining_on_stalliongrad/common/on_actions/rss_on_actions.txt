@@ -1,6 +1,39 @@
 # Red Sun Shining on Stalliongrad - additional on_actions.
 # Watches the EaW famine idea chain and marks Stalliongrad as famine-free once all stages are gone.
 on_actions = {
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					tag = CHN
+					FROM = { original_tag = EQS }
+					STG = {
+						exists = yes
+						NOT = { has_country_flag = rss_great_war_started }
+					}
+				}
+				STG = { rss_great_war_begin = yes }
+			}
+		}
+	}
+
+	on_war = {
+		effect = {
+			if = {
+				limit = {
+					STG = {
+						exists = yes
+						NOT = { has_country_flag = rss_great_war_started }
+					}
+					country_exists = CHN
+					country_exists = EQS
+					EQS = { has_war_with = CHN }
+				}
+				STG = { rss_great_war_begin = yes }
+			}
+		}
+	}
+
 	on_capitulation = {
 		effect = {
 			if = {
@@ -54,6 +87,16 @@ on_actions = {
 
 	on_monthly = {
 		effect = {
+			if = {
+				limit = {
+					original_tag = STG
+					NOT = { has_country_flag = rss_great_war_started }
+					country_exists = CHN
+					country_exists = EQS
+					EQS = { has_war_with = CHN }
+				}
+				rss_great_war_begin = yes
+			}
 			if = {
 				limit = {
 					original_tag = STG

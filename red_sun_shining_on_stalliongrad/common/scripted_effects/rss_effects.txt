@@ -744,3 +744,114 @@ rss_midterm_resolve_congress = {
 		mark_focus_tree_layout_dirty = yes
 	}
 }
+
+# --- THE GREAT WAR: OUTBREAK AND PARTITION OF EQUESTRIA --------------------
+rss_great_war_begin = {
+	set_country_flag = rss_great_war_started
+	mark_focus_tree_layout_dirty = yes
+	country_event = { id = rss.200 days = 1 }
+}
+
+rss_gw_eqs_transfer_cores = {
+	if = { limit = { NOT = { owns_state = 154 } } transfer_state = 154 }
+	if = { limit = { NOT = { owns_state = 155 } } transfer_state = 155 }
+	if = { limit = { NOT = { owns_state = 156 } } transfer_state = 156 }
+	if = { limit = { NOT = { owns_state = 157 } } transfer_state = 157 }
+	if = { limit = { NOT = { owns_state = 158 } } transfer_state = 158 }
+	if = { limit = { NOT = { owns_state = 159 } } transfer_state = 159 }
+	if = { limit = { NOT = { owns_state = 160 } } transfer_state = 160 }
+	if = { limit = { NOT = { owns_state = 162 } } transfer_state = 162 }
+	if = { limit = { NOT = { owns_state = 164 } } transfer_state = 164 }
+	if = { limit = { NOT = { owns_state = 167 } } transfer_state = 167 }
+	if = { limit = { NOT = { owns_state = 229 } } transfer_state = 229 }
+	if = { limit = { NOT = { owns_state = 326 } } transfer_state = 326 }
+	if = { limit = { NOT = { owns_state = 653 } } transfer_state = 653 }
+	if = { limit = { NOT = { owns_state = 661 } } transfer_state = 661 }
+	if = { limit = { NOT = { owns_state = 662 } } transfer_state = 662 }
+	add_opinion_modifier = {
+		target = EQS
+		modifier = STG_EQS_accepted_core_transfer
+	}
+}
+
+rss_gw_partition_transfer = {
+	# Tier 1: the historic Equestrian-held borderlands
+	if = { limit = { NOT = { owns_state = 154 } } transfer_state = 154 }
+	if = { limit = { NOT = { owns_state = 155 } } transfer_state = 155 }
+	if = { limit = { NOT = { owns_state = 156 } } transfer_state = 156 }
+	if = { limit = { NOT = { owns_state = 157 } } transfer_state = 157 }
+	if = { limit = { NOT = { owns_state = 158 } } transfer_state = 158 }
+	if = { limit = { NOT = { owns_state = 159 } } transfer_state = 159 }
+	if = { limit = { NOT = { owns_state = 160 } } transfer_state = 160 }
+	if = { limit = { NOT = { owns_state = 162 } } transfer_state = 162 }
+	if = { limit = { NOT = { owns_state = 164 } } transfer_state = 164 }
+	if = { limit = { NOT = { owns_state = 167 } } transfer_state = 167 }
+	if = { limit = { NOT = { owns_state = 229 } } transfer_state = 229 }
+	if = { limit = { NOT = { owns_state = 326 } } transfer_state = 326 }
+	if = { limit = { NOT = { owns_state = 653 } } transfer_state = 653 }
+	if = { limit = { NOT = { owns_state = 661 } } transfer_state = 661 }
+	if = { limit = { NOT = { owns_state = 662 } } transfer_state = 662 }
+
+	# Tier 2: the northeast of Equestria
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = rss_gw_demand_tier_2
+				has_country_flag = rss_gw_demand_tier_3
+			}
+		}
+		if = { limit = { NOT = { owns_state = 241 } } transfer_state = 241 }
+		if = { limit = { NOT = { owns_state = 525 } } transfer_state = 525 }
+		if = { limit = { NOT = { owns_state = 349 } } transfer_state = 349 }
+		if = { limit = { NOT = { owns_state = 231 } } transfer_state = 231 }
+		if = { limit = { NOT = { owns_state = 228 } } transfer_state = 228 }
+		if = { limit = { NOT = { owns_state = 230 } } transfer_state = 230 }
+		if = { limit = { NOT = { owns_state = 184 } } transfer_state = 184 }
+		if = { limit = { NOT = { owns_state = 227 } } transfer_state = 227 }
+		if = { limit = { NOT = { owns_state = 187 } } transfer_state = 187 }
+		if = { limit = { NOT = { owns_state = 232 } } transfer_state = 232 }
+		if = { limit = { NOT = { owns_state = 226 } } transfer_state = 226 }
+		if = { limit = { NOT = { owns_state = 188 } } transfer_state = 188 }
+		if = { limit = { NOT = { owns_state = 185 } } transfer_state = 185 }
+		if = { limit = { NOT = { owns_state = 223 } } transfer_state = 223 }
+		if = { limit = { NOT = { owns_state = 186 } } transfer_state = 186 }
+		add_state_core = 241
+		add_state_core = 525
+		add_state_core = 349
+		add_state_core = 231
+		add_state_core = 228
+		add_state_core = 230
+		add_state_core = 184
+		add_state_core = 227
+		add_state_core = 187
+		add_state_core = 232
+		add_state_core = 226
+		add_state_core = 188
+		add_state_core = 185
+		add_state_core = 223
+		add_state_core = 186
+	}
+
+	# Tier 3: the northern plains beyond the northeast
+	if = {
+		limit = {
+			has_country_flag = rss_gw_demand_tier_3
+		}
+		if = { limit = { NOT = { owns_state = 176 } } transfer_state = 176 }
+		if = { limit = { NOT = { owns_state = 177 } } transfer_state = 177 }
+		if = { limit = { NOT = { owns_state = 178 } } transfer_state = 178 }
+		if = { limit = { NOT = { owns_state = 179 } } transfer_state = 179 }
+		if = { limit = { NOT = { owns_state = 180 } } transfer_state = 180 }
+		if = { limit = { NOT = { owns_state = 181 } } transfer_state = 181 }
+		if = { limit = { NOT = { owns_state = 182 } } transfer_state = 182 }
+		if = { limit = { NOT = { owns_state = 183 } } transfer_state = 183 }
+		add_state_core = 176
+		add_state_core = 177
+		add_state_core = 178
+		add_state_core = 179
+		add_state_core = 180
+		add_state_core = 181
+		add_state_core = 182
+		add_state_core = 183
+	}
+}

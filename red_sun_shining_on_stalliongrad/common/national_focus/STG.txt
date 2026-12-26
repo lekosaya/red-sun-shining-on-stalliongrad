@@ -1507,7 +1507,7 @@ focus_tree = {
 	focus = {
 		id = manifesto_of_materialism
 		icon = GFX_goal_socialist_science
-		cost = 8
+		cost = 6
 		allow_branch = {
 			NOT = { has_country_flag = rss_path_altidiya }
 			NOT = { has_country_flag = rss_path_sinister }
@@ -1680,7 +1680,7 @@ focus_tree = {
 	focus = {
 		id = peterhoof_academy
 		icon = GFX_goal_stg_petershoof
-		cost = 8
+		cost = 6
 		allow_branch = {
 			NOT = { has_country_flag = rss_path_altidiya }
 			NOT = { has_country_flag = rss_path_sinister }
@@ -1709,7 +1709,7 @@ focus_tree = {
 	focus = {
 		id = konzan_research_facility
 		icon = GFX_goal_stg_konzan_university
-		cost = 8
+		cost = 6
 		allow_branch = {
 			NOT = { has_country_flag = rss_path_altidiya }
 			NOT = { has_country_flag = rss_path_sinister }
@@ -1735,7 +1735,7 @@ focus_tree = {
 	focus = {
 		id = complete_electrification
 		icon = GFX_goal_stg_electricity
-		cost = 8
+		cost = 6
 		allow_branch = {
 			NOT = { has_country_flag = rss_path_altidiya }
 			NOT = { has_country_flag = rss_path_sinister }
@@ -1773,7 +1773,7 @@ focus_tree = {
 	focus = {
 		id = technological_revolution
 		icon = GFX_focus_research
-		cost = 10
+		cost = 6
 		allow_branch = {
 			NOT = { has_country_flag = rss_path_altidiya }
 			NOT = { has_country_flag = rss_path_sinister }
@@ -1798,7 +1798,7 @@ focus_tree = {
 	focus = {
 		id = rocket_technology
 		icon = GFX_goal_stg_rocketry
-		cost = 8
+		cost = 6
 		allow_branch = {
 			NOT = { has_country_flag = rss_path_altidiya }
 			NOT = { has_country_flag = rss_path_sinister }
@@ -1828,7 +1828,7 @@ focus_tree = {
 	focus = {
 		id = nuclear_research_f
 		icon = GFX_goal_stg_nukes
-		cost = 8
+		cost = 6
 		allow_branch = {
 			NOT = { has_country_flag = rss_path_altidiya }
 			NOT = { has_country_flag = rss_path_sinister }
@@ -2904,6 +2904,12 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = army_reorganization
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rss_require_skvd_victory_tt
+				has_country_flag = rss_skvd_nova_victory
+			}
 		}
 		x = 8
 		y = 26
@@ -5508,6 +5514,413 @@ focus_tree = {
 			set_country_flag = rss_vasya_second_stage_complete
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	####################################################################
+	## THE GREAT WAR - REACTING TO THE CHANGELING-EQUESTRIAN WAR
+	####################################################################
+
+	focus = {
+		id = rss_gw_outbreak
+		icon = GFX_goal_world_revolution
+		cost = 2
+		allow_branch = {
+			has_country_flag = rss_great_war_started
+		}
+		x = 72
+		y = 0
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_outbreak"
+			add_political_power = 25
+			set_country_flag = rss_gw_outbreak_done
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	# --- SUPPORT EQUESTRIA ---
+	focus = {
+		id = rss_gw_support_equestria
+		icon = GFX_goal_stg_eqs
+		cost = 4
+		allow_branch = {
+			has_country_flag = rss_great_war_started
+			NOT = { has_country_flag = rss_gw_path_neutral }
+			NOT = { has_country_flag = rss_gw_path_changeling }
+		}
+		prerequisite = {
+			focus = rss_gw_outbreak
+		}
+		x = 66
+		y = 2
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_support_equestria"
+			set_country_flag = rss_gw_path_equestria
+			add_political_power = 25
+			mark_focus_tree_layout_dirty = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_gw_eqs_arms
+		icon = GFX_goal_generic_military_equipment
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_equestria
+		}
+		prerequisite = {
+			focus = rss_gw_support_equestria
+		}
+		available = {
+			country_exists = EQS
+		}
+		x = 66
+		y = 3
+		ai_will_do = {
+			factor = 80
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_eqs_arms"
+			EQS = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = STG }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = STG }
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = STG }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	focus = {
+		id = rss_gw_eqs_defense
+		icon = GFX_goal_generic_pony_soldier
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_equestria
+		}
+		prerequisite = {
+			focus = rss_gw_eqs_arms
+		}
+		available = {
+			country_exists = EQS
+		}
+		x = 66
+		y = 4
+		ai_will_do = {
+			factor = 80
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_eqs_defense"
+			EQS = {
+				add_ideas = rss_eqs_core_defense
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_gw_eqs_join_war
+		icon = GFX_goal_stg_socialist_cooperation
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_equestria
+		}
+		prerequisite = {
+			focus = rss_gw_eqs_defense
+		}
+		available = {
+			country_exists = EQS
+			country_exists = CHN
+			EQS = { has_war_with = CHN }
+			NOT = { has_war_with = EQS }
+		}
+		x = 66
+		y = 5
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_eqs_join_war"
+			set_country_flag = rss_gw_joined_equestria
+			add_war_support = 0.05
+			custom_effect_tooltip = rss_gw_eqs_cedes_cores_tt
+			if = {
+				limit = { NOT = { has_war_with = CHN } }
+				add_to_war = {
+					targeted_alliance = EQS
+					enemy = CHN
+					hostility_reason = asked_to_join
+				}
+			}
+			hidden_effect = {
+				rss_gw_eqs_transfer_cores = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	# --- NEUTRALITY ---
+	focus = {
+		id = rss_gw_route_neutral
+		icon = GFX_goal_stg_socialist_flagwave
+		cost = 4
+		allow_branch = {
+			has_country_flag = rss_great_war_started
+			NOT = { has_country_flag = rss_gw_path_equestria }
+			NOT = { has_country_flag = rss_gw_path_changeling }
+		}
+		prerequisite = {
+			focus = rss_gw_outbreak
+		}
+		x = 72
+		y = 2
+		ai_will_do = {
+			factor = 60
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_route_neutral"
+			set_country_flag = rss_gw_path_neutral
+			add_political_power = 25
+			add_war_support = 0.02
+			mark_focus_tree_layout_dirty = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_gw_neutral_industry
+		icon = GFX_goal_industry_stg
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_neutral
+		}
+		prerequisite = {
+			focus = rss_gw_route_neutral
+		}
+		x = 72
+		y = 3
+		ai_will_do = {
+			factor = 70
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_neutral_industry"
+			add_ideas = rss_gw_wartime_industry
+			add_political_power = 25
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	}
+
+	focus = {
+		id = rss_gw_neutral_stockpile
+		icon = GFX_goal_stg_factory_production
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_neutral
+		}
+		prerequisite = {
+			focus = rss_gw_neutral_industry
+		}
+		x = 72
+		y = 4
+		ai_will_do = {
+			factor = 70
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_neutral_stockpile"
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = STG }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = STG }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = STG }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_BONUS }
+	}
+
+	focus = {
+		id = rss_gw_neutral_operations
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_neutral
+		}
+		prerequisite = {
+			focus = rss_gw_neutral_stockpile
+		}
+		x = 72
+		y = 5
+		ai_will_do = {
+			factor = 80
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_neutral_operations"
+			set_country_flag = rss_gw_neutral_operations
+			custom_effect_tooltip = rss_gw_neutral_operations_tt
+			add_war_support = 0.03
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+	}
+
+	# --- SUPPORT THE CHANGELINGS (requires kept SKVD administration in Nova Griffonia) ---
+	focus = {
+		id = rss_gw_route_changeling
+		icon = GFX_goal_stg_chn
+		cost = 4
+		allow_branch = {
+			has_country_flag = rss_great_war_started
+			NOT = { has_country_flag = rss_gw_path_equestria }
+			NOT = { has_country_flag = rss_gw_path_neutral }
+			NOT = { has_country_flag = rss_nova_supreme_soviet_installed }
+			OR = {
+				has_country_flag = rss_nova_skvd_kept
+				GRA = {
+					exists = yes
+					has_country_flag = rss_skvd_won_civil_war
+					has_country_flag = rss_skvd_administration
+				}
+			}
+		}
+		prerequisite = {
+			focus = rss_gw_outbreak
+		}
+		x = 78
+		y = 2
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_route_changeling"
+			set_country_flag = rss_gw_path_changeling
+			add_political_power = 25
+			mark_focus_tree_layout_dirty = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_gw_changeling_sabotage_supply
+		icon = GFX_goal_purge
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_changeling
+		}
+		prerequisite = {
+			focus = rss_gw_route_changeling
+		}
+		available = {
+			country_exists = EQS
+		}
+		x = 78
+		y = 3
+		ai_will_do = {
+			factor = 70
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_changeling_sabotage_supply"
+			EQS = {
+				add_ideas = rss_eqs_sabotaged_supply
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_gw_changeling_sabotage_rails
+		icon = GFX_goal_stg_worst_case
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_changeling
+		}
+		prerequisite = {
+			focus = rss_gw_changeling_sabotage_supply
+		}
+		available = {
+			country_exists = EQS
+		}
+		x = 78
+		y = 4
+		ai_will_do = {
+			factor = 70
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_changeling_sabotage_rails"
+			EQS = {
+				add_ideas = rss_eqs_sabotaged_railways
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_gw_changeling_negotiations
+		icon = GFX_goal_generic_forceful_treaty
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_changeling
+		}
+		prerequisite = {
+			focus = rss_gw_changeling_sabotage_rails
+		}
+		available = {
+			country_exists = EQS
+			country_exists = CHN
+			NOT = { has_country_flag = rss_gw_partition_deal }
+			NOT = { has_country_flag = rss_gw_negotiations_pending }
+			NOT = { has_war_with = CHN }
+		}
+		x = 78
+		y = 5
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_changeling_negotiations"
+			country_event = { id = rss.120 days = 1 }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
+
+	focus = {
+		id = rss_gw_changeling_war
+		icon = GFX_goal_stg_sinister_war_on_eqs
+		cost = 6
+		allow_branch = {
+			has_country_flag = rss_gw_path_changeling
+		}
+		prerequisite = {
+			focus = rss_gw_changeling_negotiations
+		}
+		available = {
+			has_country_flag = rss_gw_partition_deal
+			country_exists = EQS
+			NOT = { has_war_with = EQS }
+		}
+		x = 78
+		y = 6
+		ai_will_do = {
+			factor = 120
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus rss_gw_changeling_war"
+			set_country_flag = rss_gw_partition_war_started
+			add_war_support = 0.10
+			custom_effect_tooltip = rss_gw_partition_war_tt
+			hidden_effect = {
+				create_wargoal = {
+					target = EQS
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = EQS
+					type = annex_everything
+				}
+				rss_gw_partition_transfer = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
 	}
 
 }

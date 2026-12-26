@@ -65,3 +65,19 @@ rss_army_modernization_category = {
 		base = 84
 	}
 }
+rss_great_war_category = {
+	allowed = {
+		original_tag = STG
+	}
+	visible = {
+		has_country_flag = rss_great_war_started
+		OR = {
+			has_country_flag = rss_gw_neutral_operations
+			has_country_flag = rss_gw_negotiations_rejected
+		}
+	}
+	icon = hammer_and_horseshoe
+	priority = {
+		base = 86
+	}
+}

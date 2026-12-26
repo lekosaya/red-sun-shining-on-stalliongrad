@@ -696,3 +696,143 @@ country_event = {
 		add_political_power = 25
 	}
 }
+
+####################################################################
+## THE GREAT WAR: OUTBREAK AND PARTITION NEGOTIATIONS
+####################################################################
+
+country_event = {
+	id = rss.200
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.200" }
+	title = rss.200.t
+	desc = rss.200.d
+	picture = GFX_event_stg_red_army
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = rss.200.a
+	}
+}
+
+country_event = {
+	id = rss.120
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.120" }
+	title = rss.120.t
+	desc = rss.120.d
+	picture = GFX_event_stg_pairlament
+	is_triggered_only = yes
+	option = { ## Modest demands: the historic borderlands
+		name = rss.120.a
+		ai_chance = { factor = 100 }
+		set_country_flag = rss_gw_negotiations_pending
+		set_country_flag = rss_gw_demand_tier_1
+		clr_country_flag = rss_gw_demand_tier_2
+		clr_country_flag = rss_gw_demand_tier_3
+		clr_country_flag = rss_gw_negotiations_rejected
+		CHN = { country_event = { id = rss.121 days = 7 } }
+	}
+	option = { ## The Equestrian northeast
+		name = rss.120.b
+		ai_chance = { factor = 0 }
+		set_country_flag = rss_gw_negotiations_pending
+		set_country_flag = rss_gw_demand_tier_2
+		clr_country_flag = rss_gw_demand_tier_1
+		clr_country_flag = rss_gw_demand_tier_3
+		clr_country_flag = rss_gw_negotiations_rejected
+		CHN = { country_event = { id = rss.121 days = 7 } }
+	}
+	option = { ## The northeast and the northern plains
+		name = rss.120.c
+		ai_chance = { factor = 0 }
+		set_country_flag = rss_gw_negotiations_pending
+		set_country_flag = rss_gw_demand_tier_3
+		clr_country_flag = rss_gw_demand_tier_1
+		clr_country_flag = rss_gw_demand_tier_2
+		clr_country_flag = rss_gw_negotiations_rejected
+		CHN = { country_event = { id = rss.121 days = 7 } }
+	}
+}
+
+country_event = {
+	id = rss.121
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.121" }
+	title = rss.121.t
+	desc = rss.121.d
+	picture = GFX_event_stg_pairlament2
+	is_triggered_only = yes
+	option = { ## Accept the partition
+		name = rss.121.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 85
+				FROM = { has_country_flag = rss_gw_demand_tier_1 }
+			}
+			modifier = {
+				factor = 50
+				FROM = { has_country_flag = rss_gw_demand_tier_2 }
+			}
+			modifier = {
+				factor = 20
+				FROM = { has_country_flag = rss_gw_demand_tier_3 }
+			}
+		}
+		FROM = {
+			clr_country_flag = rss_gw_negotiations_pending
+			set_country_flag = rss_gw_partition_deal
+			clr_country_flag = rss_gw_negotiations_rejected
+			country_event = { id = rss.122 days = 1 }
+		}
+	}
+	option = { ## Refuse the demands
+		name = rss.121.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 15
+				FROM = { has_country_flag = rss_gw_demand_tier_1 }
+			}
+			modifier = {
+				factor = 50
+				FROM = { has_country_flag = rss_gw_demand_tier_2 }
+			}
+			modifier = {
+				factor = 80
+				FROM = { has_country_flag = rss_gw_demand_tier_3 }
+			}
+		}
+		FROM = {
+			clr_country_flag = rss_gw_negotiations_pending
+			set_country_flag = rss_gw_negotiations_rejected
+			country_event = { id = rss.123 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = rss.122
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.122" }
+	title = rss.122.t
+	desc = rss.122.d
+	picture = GFX_event_stg_pairlament
+	is_triggered_only = yes
+	option = {
+		name = rss.122.a
+		add_political_power = 25
+		custom_effect_tooltip = rss_gw_partition_deal_tt
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+country_event = {
+	id = rss.123
+	immediate = { log = "[GetDateText]: [Root.GetName]: event rss.123" }
+	title = rss.123.t
+	desc = rss.123.d
+	picture = GFX_event_stg_pairlament2
+	is_triggered_only = yes
+	option = {
+		name = rss.123.a
+		custom_effect_tooltip = rss_gw_negotiations_rejected_tt
+	}
+}

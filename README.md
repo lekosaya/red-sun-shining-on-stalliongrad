@@ -131,6 +131,11 @@ army's buffs. On either side:
 - The Balanced branch is the third mutually exclusive option, gets combined
   arms content and Grand Battleplan only.
 
+"The Crimson Army, Unbroken!" at the end of the centre trunk now waits until the
+SKVD government has won the Nova Griffonian civil war. The research chain under
+the Materialist Manifesto has also been shortened so every focus on it takes 42
+days.
+
 The navy splits into a large-fleet path (Battleship or Carrier doctrine) and a
 submarine path, with dockyards and dockyard output along the way. The air tree
 is a general package of air buffs for now; it'll get fleshed out in a later
@@ -174,6 +179,29 @@ white-peaces with the Junta, gives back the annexed land and picks up **A Proud
 Army Humiliated** — stability and war support penalties and debuffs to army
 stats — which can be removed through the Crimson Army's reclamation focuses.
 
+### The Great War
+
+When the Changeling Lands declare war on Equestria, a new Great War branch
+appears on the right of the focus tree. It opens with **The Great War Has Begun**
+and then lets you pick one of three routes:
+
+- **Stand with Equestria:** send Equestria infantry, support and artillery
+  equipment, give it a small core-defence spirit, and then join the war on its
+  side in exchange for Equestria handing over the disputed borderlands.
+- **Stalliongrad Stands Apart:** boost Stalliongrad's war production, stockpile
+  equipment for the Crimson Army, and unlock **Operation Setting Sun** (war with
+  Equestria) and **Operation Northern Storm** (war with the Changeling Lands) in
+  The Great War decision tab. Neither decision is required, and you can take
+  either one or both; each gives a 180-day attack and movement speed buff.
+- **A Deal with the Changelings:** sabotage Equestrian supply lines and railways,
+  then negotiate a partition of northeast Equestria with Queen Chrysalis's court.
+  The negotiations are an event chain with three levels of territorial demand;
+  demanding more lowers the chance that the Changelings accept. If they refuse,
+  a decision can reopen talks, and once a deal is agreed the **The Partition of
+  Equestria** focus declares war on Equestria and transfers the agreed states to
+  Stalliongrad. This route is only available if the SKVD administration in Nova
+  Griffonia was kept after the civil war (and not replaced by the Supreme Soviet).
+
 ### Odds and ends
 
 - Stalliongrad's elections are switched off at the start, so EaW's old election
@@ -214,13 +242,13 @@ To update, delete the copied `red_sun_shining_on_stalliongrad` folder and
 
 ## Where everything lives
 
-- `common/national_focus/STG.txt` — the 179-focus Stalliongrad tree. Vasiliy's
+- `common/national_focus/STG.txt` — the 193-focus Stalliongrad tree. Vasiliy's
   economy and research sit in the middle, Altidiya is on the left with
   education/research between them, Sinister and Dark Wing are on the right,
-  foreign policy is below, and the army, navy and air trees are detached
-  underneath. `allow_branch` hides paths you haven't picked, switches the
-  Crimson Army centre to the reclamation tree after a defeat, reveals the
-  post-civil-war Nova Griffonian focuses, and uses
+  foreign policy is below, the Great War branch is on the far right, and the
+  army, navy and air trees are detached underneath. `allow_branch` hides paths
+  you haven't picked, switches the Crimson Army centre to the reclamation tree
+  after a defeat, reveals the post-civil-war Nova Griffonian focuses, and uses
   `mark_focus_tree_layout_dirty = yes` so the layout updates without a reload.
 - `common/national_focus/rss_nova_griffonia.txt` — the SKVD civil-war tree,
   the SKVD post-war tree and the Nova Griffonian Supreme Soviet reconstruction
@@ -233,15 +261,16 @@ To update, delete the copied `red_sun_shining_on_stalliongrad` folder and
   `common/scripted_guis/rss_party_line_gui.txt` and
   `interface/rss_party_line_gui.gui` — the Party Line balance readouts and the
   custom support-analysis panel in the decision tab.
-- `common/decisions/rss_decisions.txt` — 37 decisions, in five categories.
-- `common/decisions/categories/rss_decision_categories.txt` — the five
+- `common/decisions/rss_decisions.txt` — 40 decisions, in six categories.
+- `common/decisions/categories/rss_decision_categories.txt` — the six
   decision categories.
-- `common/ideas/zzz_RSS_ideas.txt` — 145 new national spirits.
-- `events/rss_events.txt` — 28 events in the `rss` namespace: the intro,
+- `common/ideas/zzz_RSS_ideas.txt` — 150 new national spirits.
+- `events/rss_events.txt` — 33 events in the `rss` namespace: the intro,
   Palace, Party Congress, leader ascension, Gosplan, Operation Crimson Snow
   (`rss.70`), Nova Griffonian humiliation/victory (`rss.71`/`rss.72`),
-  famine-over, the monthly rival-campaign events (`rss.80`–`rss.83`) and the
-  mid-game Congress chain (`rss.100`–`rss.107`).
+  famine-over, the monthly rival-campaign events (`rss.80`–`rss.83`), the
+  mid-game Congress chain (`rss.100`–`rss.107`) and the Great War outbreak and
+  partition negotiation chain (`rss.120`–`rss.123`, `rss.200`).
 - `common/characters/GRF.txt`, `interface/rss_portraits.gfx` and
   `history/countries/GRF - Griffon.txt` — shadow of EaW's Nova Griffonian
   characters, adding the `skvd_state` leader roles for Danilka and the Nova
@@ -251,7 +280,8 @@ To update, delete the copied `red_sun_shining_on_stalliongrad` folder and
 - `common/ideologies/00_ideologies.txt` and
   `common/scripted_localisation/EAW_subideology_display_scripted_localisation.txt`
   — shadows of EaW's files adding the `skvd_state` subideology.
-- `common/on_actions/rss_on_actions.txt` — famine watcher, rival campaigns,
+- `common/on_actions/rss_on_actions.txt` — Great War outbreak detection (war
+  declaration, war entry and monthly fallback), famine watcher, rival campaigns,
   mid-game Congress scheduling, Nova Griffonian capitulation/victory detection
   and monthly safety nets.
 - `common/decisions/STG_decisions.txt` — shadow of EaW's Stalliongrad decisions

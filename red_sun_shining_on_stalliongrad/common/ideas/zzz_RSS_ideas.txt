@@ -2439,5 +2439,80 @@ ideas = {
 			}
 		}
 
+		# --- The Great War: neutrality, Equestrian aid, sabotage and war fervour ---
+
+		rss_gw_wartime_industry = {
+			allowed = {
+				always = no
+			}
+			available = {
+				has_government = communism
+			}
+			removal_cost = -1
+			picture = STG_stalliongrad_factory
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		rss_eqs_core_defense = {
+			allowed = {
+				always = no
+			}
+			available = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = STG_trade_relations_with_stalliongrad
+			modifier = {
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		rss_eqs_sabotaged_supply = {
+			allowed = {
+				always = no
+			}
+			available = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = STG_propaganda
+			modifier = {
+				supply_consumption_factor = 0.15
+			}
+		}
+
+		rss_eqs_sabotaged_railways = {
+			allowed = {
+				always = no
+			}
+			available = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = STG_war_communism
+			modifier = {
+				army_speed_factor = -0.10
+			}
+		}
+
+		rss_gw_war_fervour = {
+			allowed = {
+				always = no
+			}
+			available = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = STG_crusaders
+			modifier = {
+				army_attack_factor = 0.10
+				army_speed_factor = 0.10
+			}
+		}
+
 	}
 }
