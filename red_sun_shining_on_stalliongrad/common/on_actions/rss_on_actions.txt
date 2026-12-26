@@ -52,7 +52,7 @@ on_actions = {
 		}
 	}
 
-	on_monthly_pulse = {
+	on_monthly = {
 		effect = {
 			if = {
 				limit = {

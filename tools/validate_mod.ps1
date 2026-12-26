@@ -546,7 +546,8 @@ Check ($onText -notmatch 'stalliongrad\.2\b') 'Old startup event chain stalliong
 Check ($onText -notmatch 'stalliongrad\.139\b') 'Altidiya death event stalliongrad.139 is not fired'
 $rssOnPath = Join-Path $ModRoot 'common\on_actions\rss_on_actions.txt'
 $rssOnText = Remove-ScriptComments (Read-Utf8Text $rssOnPath)
-Check ($rssOnText -match '(?m)^\s*on_monthly_pulse\s*=\s*\{') 'Monthly pulse famine watcher exists'
+Check ($rssOnText -match '(?m)^\son_monthly\s*=\s*\{') 'Monthly pulse watcher exists (on_monthly)'
+Check ($rssOnText -notmatch '(?m)^\s*on_monthly_pulse\s*=') 'No invalid on_monthly_pulse hook'
 
 $planFocusRefs = New-Object System.Collections.Generic.List[string]
 foreach ($pf in @('STG_historical_strategy_plan.txt','STG_alternate_strategy_plan.txt')) {
