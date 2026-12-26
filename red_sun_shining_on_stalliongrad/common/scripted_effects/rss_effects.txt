@@ -265,6 +265,7 @@ rss_nova_skvd_keep_administration = {
 	set_country_flag = rss_skvd_administration
 	add_stability = 0.03
 	add_political_power = 25
+	add_ideas = rss_a_nation_in_ruin
 }
 
 rss_nova_install_supreme_soviet = {
