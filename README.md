@@ -297,22 +297,6 @@ To update, delete the copied `red_sun_shining_on_stalliongrad` folder and
 - `localisation/replace/english/rss_overrides_l_english.yml` — overrides for
   legacy EaW Stalliongrad text (including references to the old Red Army).
 
-## Tools
-
-Three PowerShell scripts live in `tools\`:
-
-- `validate_mod.ps1` — quick static check before a playtest. It checks the
-  descriptors, that `replace_path` isn't used, brace balance, ASCII script
-  files, localisation BOM/syntax, focus IDs and coordinates, icons, and every
-  reference between events, ideas, decisions, scripted effects and AI plans.
-  Exit code 0 means it all passed.
-- `smoke_test.ps1` — loads the game in a throwaway user directory under
-  `%TEMP%` with EaW and this submod enabled, then checks the logs to make sure
-  both mods loaded and our files parsed. It closes the game when it's done and
-  doesn't touch your normal playset.
-- `install.ps1` — optional helper that does the copying in the Installation
-  section for you.
-
 ## Known issues and placeholders
 
 - Altidiya, Sinister and Dark Wing don't have second-stage trees yet. Mid-game
